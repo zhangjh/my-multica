@@ -8,7 +8,7 @@ directory = ".open-next/assets"
 binding = "ASSETS"
 
 # The Worker runs the Next.js app for the web UI only. The browser talks to
-# the backend API/WS directly at https://api.tx-multica.zhangjh.cn (a grey
+# the backend API/WS directly at https://api.dev1-multica.zhangjh.cn (a grey
 # DNS-only record -> VPS nginx -> 127.0.0.1:8080, with a Let's Encrypt cert),
 # so REMOTE_API_URL is deliberately left unset here — server-side reverse-
 # proxying of /api,/ws,/auth,/uploads from the Worker is not used in this
@@ -20,8 +20,8 @@ binding = "ASSETS"
 # source for variables and would drop anything configured in the Dashboard).
 
 [vars]
-NEXT_PUBLIC_API_URL = "https://api.tx-multica.zhangjh.cn"
-NEXT_PUBLIC_WS_URL = "https://api.tx-multica.zhangjh.cn/ws"
+NEXT_PUBLIC_API_URL = "https://api.dev1-multica.zhangjh.cn"
+NEXT_PUBLIC_WS_URL = "https://api.dev1-multica.zhangjh.cn/ws"
 
 # services self-binding for the OpenNext Worker (see @opennextjs/cloudflare
 # get-started). Kept matching `name` above.
