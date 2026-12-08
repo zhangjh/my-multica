@@ -18,6 +18,13 @@ import (
 	"github.com/multica-ai/multica/server/pkg/taskfailure"
 )
 
+// opencodeQuotaFailurePrefix opens every run the quota preflight in
+// processEvents aborts. It must stay a prefix of the error string AND match
+// taskfailure's opencodeQuotaPrefix mirror verbatim (that classifier's rule 4
+// looks for the exact phrase) — the test TestOpencodeProcessEventsQuotaErrorFailsFast
+// pins the link, and pkg/taskfailure owns the canonical spelling.
+const opencodeQuotaFailurePrefix = "opencode quota limit"
+
 // opencodeTerminateGraceNanos optionally overrides, in nanoseconds, how long a
 // cancelled opencode process is given to exit after SIGTERM before it (and its
 // whole process group) is SIGKILLed. Zero means use the default. It is atomic
@@ -25,13 +32,6 @@ import (
 // reads it. See the cancellation handler in Execute for why termination must
 // precede closing the stdout pipe (#4533).
 var opencodeTerminateGraceNanos atomic.Int64
-
-// opencodeQuotaFailurePrefix opens every run the quota preflight in
-// processEvents aborts. It must stay a prefix of the error string AND match
-// taskfailure's opencodeQuotaPrefix mirror verbatim (that classifier's rule 4
-// looks for the exact phrase) — the test TestOpencodeProcessEventsQuotaErrorFailsFast
-// pins the link, and pkg/taskfailure owns the canonical spelling.
-const opencodeQuotaFailurePrefix = "opencode quota limit"
 
 func opencodeTerminateGrace() time.Duration {
 	if n := opencodeTerminateGraceNanos.Load(); n > 0 {
@@ -466,12 +466,6 @@ type eventResult struct {
 
 // processEvents reads JSON lines from r, dispatches events to ch, and returns
 // the accumulated result. This is the core scanner loop, extracted for testability.
-//
-// A provider quota/billing rejection hit by the preflight inside the loop is
-// delivered to ch as a MessageError whose content carries the quota prefix, and
-// the run's accumulated result is failed with that same error text — see the
-// DANTE-23 comment at the preflight for why cancellation itself stays with the
-// daemon rather than here. (DANTE-23)
 func (b *opencodeBackend) processEvents(r io.Reader, ch chan<- Message) eventResult {
 	var output strings.Builder
 	var sessionID string
@@ -518,6 +512,10 @@ func (b *opencodeBackend) processEvents(r io.Reader, ch chan<- Message) eventRes
 	// back-compat regression), and voidness is orthogonal to it.
 	stepProducedOutput := false // current step emitted text, a tool call, or reported usage
 	lastStepVoid := false       // the most recently closed step produced nothing at all
+
+	// exitIsTerminal: on 2.x the process outcome, not step bracketing, is the
+	// terminal signal. See the EOF check below for why.
+	exitIsTerminal := opencodeUsesV2Contract(b.cfg)
 
 	scanner := newAgentStreamScanner(r)
 
@@ -578,10 +576,20 @@ func (b *opencodeBackend) processEvents(r io.Reader, ch chan<- Message) eventRes
 			b.handleTextEvent(event, ch, &output)
 			if event.Part.Text != "" {
 				stepProducedOutput = true
+				// On 2.x the step this text belongs to may never close, so the
+				// void-step guard would otherwise keep judging the run by an
+				// earlier empty step it already recovered from. 1.x still waits
+				// for that step's step_finish to clear the flag.
+				if exitIsTerminal {
+					lastStepVoid = false
+				}
 			}
 		case "tool_use":
 			b.handleToolUseEvent(event, ch)
 			stepProducedOutput = true
+			if exitIsTerminal {
+				lastStepVoid = false // same recovery rule as text above
+			}
 			if event.Part.Metadata == nil || !event.Part.Metadata.ProviderExecuted {
 				stepHasContinuationTool = true
 			}
@@ -655,16 +663,11 @@ func (b *opencodeBackend) processEvents(r io.Reader, ch chan<- Message) eventRes
 	noTerminalSignal := false
 	if finalStatus == "completed" {
 		switch {
-		case openStep && opencodeV2DanglingFinalStep(b.cfg, sawStepFinish, stepProducedOutput):
-			// Fork capability (ZHANG-46): OpenCode 2.x structurally omits the
-			// step_finish closing the final step after a tool-calls continuation.
-			// A multi-step 2.x turn ending on a dangling but productive step is a
-			// normal completion.
-		case openStep:
+		case openStep && !exitIsTerminal:
 			finalStatus = "failed"
 			finalError = "opencode stream ended without a terminal signal (step still open at EOF)"
 			noTerminalSignal = true
-		case awaitingContinuation:
+		case awaitingContinuation && !exitIsTerminal:
 			finalStatus = "failed"
 			finalError = "opencode stream ended without a terminal signal (last step required a continuation that never started)"
 			noTerminalSignal = true
@@ -676,18 +679,18 @@ func (b *opencodeBackend) processEvents(r io.Reader, ch chan<- Message) eventRes
 	}
 
 	return eventResult{
-		status:            finalStatus,
-		errMsg:            finalError,
-		output:            output.String(),
-		sessionID:         sessionID,
-		usage:             usage,
-		noTerminalSignal:  noTerminalSignal,
-		quotaWitness:      quotaWitness,
+		status:           finalStatus,
+		errMsg:           finalError,
+		output:           output.String(),
+		sessionID:        sessionID,
+		usage:            usage,
+		noTerminalSignal: noTerminalSignal,
+		quotaWitness:     quotaWitness,
 		// On 2.x a step_finish proves only that an intermediate step closed —
 		// the final one routinely never reports — so the stream never carries
 		// positive proof of completion there, and a failed prompt write must
 		// keep failing the run (Execute keys that on this field).
-		sawTerminalSignal: sawStepFinish && !noTerminalSignal,
+		sawTerminalSignal: sawStepFinish && !noTerminalSignal && !exitIsTerminal,
 	}
 }
 

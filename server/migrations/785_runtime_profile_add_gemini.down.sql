@@ -1,4 +1,6 @@
--- Reverse migration 535: remove gemini from the protocol_family CHECK whitelist.
+-- Reverse migration 785: remove gemini from the protocol_family CHECK
+-- whitelist, keeping the families upstream added after this migration's
+-- original position (muse, devin, zcode, droid, amp).
 ALTER TABLE runtime_profile DROP CONSTRAINT IF EXISTS runtime_profile_protocol_family_check;
 
 ALTER TABLE runtime_profile ADD CONSTRAINT runtime_profile_protocol_family_check
@@ -26,6 +28,11 @@ ALTER TABLE runtime_profile ADD CONSTRAINT runtime_profile_protocol_family_check
         'qwen',
         'qwenpaw',
         'mcode',
+        'muse',
         'dim',
-        'zeroclaw'
+        'zeroclaw',
+        'devin',
+        'zcode',
+        'droid',
+        'amp'
     )) NOT VALID;

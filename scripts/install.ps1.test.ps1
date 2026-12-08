@@ -365,8 +365,13 @@ try {
         @{ Label = "env-file PORT"; Env = @{ MULTICA_TEST_COMPOSE_CONFIG = "1" }; Mutation = @{ PORT = $held }; Setting = "PORT=<free port>" }
         @{ Label = "ambient PORT beats .env"; Env = @{ MULTICA_TEST_COMPOSE_CONFIG = "1"; PORT = $held }; Mutation = $null; Setting = "PORT=<free port>" }
         @{ Label = "env-file BACKEND_PORT"; Env = @{ MULTICA_TEST_COMPOSE_CONFIG = "1" }; Mutation = @{ BACKEND_PORT = $held }; Setting = "PORT=<free port>" }
-        @{ Label = "env-file FRONTEND_PORT"; Env = @{ MULTICA_TEST_COMPOSE_CONFIG = "1" }; Mutation = @{ FRONTEND_PORT = $held }; Setting = "FRONTEND_PORT=<free port>" }
     )
+    # This fork's self-host stack publishes no frontend container (the web app
+    # runs on Cloudflare Workers), so FRONTEND_PORT is never a conflict here.
+    # Keep the case only while the compose file defines the service.
+    if (Select-String -Path (Join-Path $RepoRoot "docker-compose.selfhost.yml") -Pattern '^  frontend:' -Quiet) {
+        $occupiedCases += @{ Label = "env-file FRONTEND_PORT"; Env = @{ MULTICA_TEST_COMPOSE_CONFIG = "1" }; Mutation = @{ FRONTEND_PORT = $held }; Setting = "FRONTEND_PORT=<free port>" }
+    }
     foreach ($case in $occupiedCases) {
         $result = Invoke-InstallerCase -Case $case
         if ($result.ExitCode -eq 0) {
