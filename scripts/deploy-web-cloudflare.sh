@@ -11,11 +11,11 @@
 #   - either CLOUDFLARE_API_TOKEN + CLOUDFLARE_ACCOUNT_ID env vars, or an
 #     active `wrangler login` session
 #
-# Prereq (one time): Cloudflare tunnel api.dev1-multica.zhangjh.cn -> dev1 127.0.0.1:8080,
+# Prereq (one time): Cloudflare tunnel api.multica.zhangjh.cn -> dev1 127.0.0.1:8080,
 # backend env updated (see the printed checklist).
 set -euo pipefail
 
-API_BASE="${API_BASE:-https://api.dev1-multica.zhangjh.cn}"
+API_BASE="${API_BASE:-https://api.multica.zhangjh.cn}"
 REPO_ROOT="$(git rev-parse --show-toplevel 2>/dev/null || pwd)"
 cd "$REPO_ROOT"
 
@@ -50,19 +50,19 @@ cat <<'EOF'
 ==> Deployed. One-time set-up still required:
 
 1. Web custom domain: Cloudflare dashboard -> Workers & Pages -> multica-web
-   -> Settings -> Domains -> Add custom domain: dev1-multica.zhangjh.cn
+   -> Settings -> Domains -> Add custom domain: tx-multica.zhangjh.cn
    (the zhangjh.cn zone is already on Cloudflare DNS, so it just needs the
    existing grey record switched to "Proxied", or remove the proxy and let
    the custom domain take over.)
 
-2. API tunnel: api.dev1-multica.zhangjh.cn -> dev1 127.0.0.1:8080
+2. API tunnel: api.multica.zhangjh.cn -> dev1 127.0.0.1:8080
    (configured in the Cloudflare dashboard, not a DNS A record)
 
 3. On dev1, the tunnel is already configured; no certbot/nginx step is needed
 
 4. Backend env in dev1 .env (then restart backend):
-   CORS_ALLOWED_ORIGINS=https://dev1-multica.zhangjh.cn
+   CORS_ALLOWED_ORIGINS=https://tx-multica.zhangjh.cn
    COOKIE_DOMAIN=.zhangjh.cn
-   FRONTEND_ORIGIN=https://dev1-multica.zhangjh.cn
-   MULTICA_PUBLIC_URL=https://api.dev1-multica.zhangjh.cn
+   FRONTEND_ORIGIN=https://tx-multica.zhangjh.cn
+   MULTICA_PUBLIC_URL=https://api.multica.zhangjh.cn
 EOF
