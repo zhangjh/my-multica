@@ -1,0 +1,31 @@
+# 前端服务叠加编排：Next.js standalone 跑在宿主机常驻 Node 进程里。
+#
+# 由 scripts/deploy-all.sh 推送到 VPS 的 ~/multica-server/docker-compose.web.yml，
+# 与那里的 docker-compose.yml 叠加使用：
+#   docker compose -f docker-compose.yml -f docker-compose.web.yml up -d
+#
+# 为什么不在 Cloudflare Workers：免费版每请求 10 ms CPU，这个应用稳定超预算
+# （连 24 KB 的登录页都有约 17% 的请求返回 503）。VPS 上没有 CPU 配额。
+services:
+  frontend:
+    image: ${MULTICA_WEB_IMAGE:-ghcr.io/zhangjh/multica-web}:${MULTICA_IMAGE_TAG:-latest}
+    restart: unless-stopped
+    # 只监听回环地址，由 nginx 终结 TLS 后反代。不要改成 0.0.0.0。
+    ports:
+      - "127.0.0.1:3000:3000"
+    environment:
+      NODE_ENV: production
+      HOSTNAME: 0.0.0.0
+      PORT: "3000"
+      # Next 的 afterFiles rewrites 把 /api /v1 /ws /collab /auth /health 送到
+      # 这里。nginx 已经把 /v1 /ws /collab /health 直接转给 backend，这条是
+      # 兜底：/api/* 和 /auth/* 由 Next 处理（它自己拥有 /api/upload-file 和
+      # /auth/callback），再由此转发。
+      REMOTE_API_URL: http://backend:8080
+      # 这台机器只有 1.7 GB 内存，V8 默认堆上限偏高；压到 512 MB，让 GC 在
+      # 触到 mem_limit 之前先动手，避免被 OOM kill。
+      NODE_OPTIONS: --max-old-space-size=512
+    depends_on:
+      - backend
+    # 真撑不住时只杀掉前端，别把 postgres 和 backend 一起拖进 OOM。
+    mem_limit: 768m

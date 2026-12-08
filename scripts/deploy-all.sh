@@ -10,6 +10,7 @@
 #   scripts/deploy-all.sh --latest
 #   scripts/deploy-all.sh --dry-run        # 只打印计划
 #   scripts/deploy-all.sh --skip-runtime   # 只部署后端，不动 daemon
+#   scripts/deploy-all.sh --web-only       # 只发布前端（不备份 DB、不重启 backend）
 #   scripts/deploy-all.sh --wait           # CI 还在构建就等它跑完
 #
 # 环境变量：
@@ -28,6 +29,7 @@ TAG=""
 DRY_RUN=0
 WAIT=0
 SKIP_RUNTIME=0
+WEB_ONLY=0
 
 while [ $# -gt 0 ]; do
   case "$1" in
@@ -36,10 +38,18 @@ while [ $# -gt 0 ]; do
     --dry-run) DRY_RUN=1; shift ;;
     --wait) WAIT=1; shift ;;
     --skip-runtime) SKIP_RUNTIME=1; shift ;;
+    --web-only) WEB_ONLY=1; shift ;;
     -h|--help) awk 'NR>1 && /^#/ {sub(/^# ?/,""); print; next} NR>1 {exit}' "$0"; exit 0 ;;
     *) echo "未知参数: $1（--help 看用法）" >&2; exit 2 ;;
   esac
 done
+
+# --web-only 要发的是前端镜像，闸门换成前端那条流水线，也不动 runtime CLI。
+WORKFLOW="build-image.yml"
+if [ "$WEB_ONLY" = 1 ]; then
+  WORKFLOW="build-web-image.yml"
+  SKIP_RUNTIME=1
+fi
 
 SSH="ssh -o BatchMode=yes -o ConnectTimeout=15"
 sum_of() { sha256sum "$1" | cut -d' ' -f1 | tr -d '\\\r'; }
@@ -61,14 +71,13 @@ if [ -z "$TAG" ]; then
 
   short="${head_sha:0:7}"
   echo "==> 查询 CI 构建（commit ${short}）"
-  run_id="$(gh run list -R "$REPO" --workflow=build-image.yml --limit 30 \
+  run_id="$(gh run list -R "$REPO" --workflow="$WORKFLOW" --limit 30 \
            --json headSha,databaseId \
            --jq "[.[] | select(.headSha | startswith(\"$short\"))][0].databaseId // empty")"
 
   if [ -z "$run_id" ]; then
-    echo "!! 这个 commit 没有触发过镜像构建" >&2
-    echo "   build-image.yml 只在改动 server/**、Dockerfile、docker/** 时运行；" >&2
-    echo "   若只是改了别的路径，线上镜像已是最新，无需发布。" >&2
+    echo "!! 这个 commit 没有触发过镜像构建（$WORKFLOW）" >&2
+    echo "   该流水线只对相关路径生效；若本次改动不涉及它，线上镜像已是最新。" >&2
     echo "   确实要发别的镜像就用 --tag。" >&2
     exit 1
   fi
@@ -107,8 +116,13 @@ fi
 echo
 echo "==> 计划"
 echo "    目标: $ALI_HOST:$REMOTE_DIR"
-echo "    镜像: $TAG"
-[ "$SKIP_RUNTIME" = 0 ] && echo "    随后: 同步 runtime CLI" || echo "    跳过: runtime CLI 同步"
+echo "    镜像: $TAG ($WORKFLOW)"
+if [ "$WEB_ONLY" = 1 ]; then
+  echo "    范围: 仅前端"
+else
+  echo "    范围: backend + frontend"
+  [ "$SKIP_RUNTIME" = 0 ] && echo "    随后: 同步 runtime CLI" || echo "    跳过: runtime CLI 同步"
+fi
 echo
 
 if [ "$DRY_RUN" = 1 ]; then
@@ -116,7 +130,7 @@ if [ "$DRY_RUN" = 1 ]; then
   exit 0
 fi
 
-# --- 2. 同步部署脚本到 VPS ----------------------------------------------
+# --- 2. 同步部署脚本与前端编排到 VPS ------------------------------------
 local_sum="$(sum_of scripts/remote-deploy.sh)"
 remote_sum="$($SSH "$ALI_HOST" "sha256sum $REMOTE_DIR/deploy.sh 2>/dev/null | cut -d' ' -f1" | tr -d '\\\r' || true)"
 
@@ -128,9 +142,20 @@ else
   echo "==> VPS 上的 deploy.sh 已是最新"
 fi
 
+# 前端编排文件必须和仓库一致，否则 VPS 上那份丢失/漂移后无法重建。
+web_sum="$(sum_of docker/docker-compose.web.yml)"
+remote_web_sum="$($SSH "$ALI_HOST" "sha256sum $REMOTE_DIR/docker-compose.web.yml 2>/dev/null | cut -d' ' -f1" | tr -d '\\\r' || true)"
+
+if [ "$web_sum" != "$remote_web_sum" ]; then
+  echo "==> 更新 VPS 上的 docker-compose.web.yml"
+  scp -q docker/docker-compose.web.yml "$ALI_HOST:$REMOTE_DIR/docker-compose.web.yml"
+else
+  echo "==> VPS 上的 docker-compose.web.yml 已是最新"
+fi
+
 # --- 3. 部署 -------------------------------------------------------------
-echo "==> 部署 $TAG"
-if ! $SSH "$ALI_HOST" "cd $REMOTE_DIR && ./deploy.sh $TAG"; then
+echo "==> 部署 $TAG$([ "$WEB_ONLY" = 1 ] && echo '（仅前端）')"
+if ! $SSH "$ALI_HOST" "cd $REMOTE_DIR && ./deploy.sh $TAG$([ "$WEB_ONLY" = 1 ] && echo ' --web-only')"; then
   echo "!! 部署失败。deploy.sh 失败时会自动回滚镜像，" >&2
   echo "   schema 回滚需要手工做：见 deploy.sh 输出里的 pg_restore 提示。" >&2
   exit 1
