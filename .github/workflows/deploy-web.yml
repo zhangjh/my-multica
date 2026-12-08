@@ -10,8 +10,8 @@ name: Deploy web to Cloudflare Workers
 # 25 MiB per-file limit. Workers allow bundles up to 64 MiB uncompressed.
 #
 # The Worker runs the Next.js app for the web UI only. The browser talks to
-# the backend API/WS directly at https://api.multica.zhangjh.cn (a Cloudflare tunnel
-# -> dev1 127.0.0.1:8080).
+# the backend API/WS directly at https://api.multica.zhangjh.cn (an A record to
+# the VPS, where nginx terminates TLS and proxies 127.0.0.1:8080).
 # NEXT_PUBLIC_API_URL / NEXT_PUBLIC_WS_URL are NEXT_PUBLIC_* vars: Next
 # inlines them at build time, so they are set below on the Build step (each
 # appears again in wrangler.toml [vars] so the deployed Worker config and any

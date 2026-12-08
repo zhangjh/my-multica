@@ -11,8 +11,9 @@
 #   - either CLOUDFLARE_API_TOKEN + CLOUDFLARE_ACCOUNT_ID env vars, or an
 #     active `wrangler login` session
 #
-# Prereq (one time): Cloudflare tunnel api.multica.zhangjh.cn -> dev1 127.0.0.1:8080,
-# backend env updated (see the printed checklist).
+# Prereq (one time, already in place): api.multica.zhangjh.cn resolves straight
+# to the VPS, where nginx terminates TLS (certbot) and proxies 127.0.0.1:8080.
+# Backend env is set on the VPS (see the printed checklist).
 set -euo pipefail
 
 API_BASE="${API_BASE:-https://api.multica.zhangjh.cn}"
@@ -31,8 +32,8 @@ pnpm install
 echo "==> Building + deploying to Cloudflare Workers"
 # DEPLOY_TARGET switches next.config.ts to images.unoptimized (Cloudflare
 # Workers has no sharp). NEXT_PUBLIC_API_URL is inlined by Next at build time
-# so the browser talks to the backend directly at the api subdomain (which is
-# a Cloudflare tunnel -> dev1 127.0.0.1:8080).
+# so the browser talks to the backend directly at the api subdomain (nginx on
+# the VPS terminating TLS in front of 127.0.0.1:8080).
 export DEPLOY_TARGET=cloudflare
 export NEXT_PUBLIC_API_URL="$API_BASE"
 
@@ -55,12 +56,14 @@ cat <<'EOF'
    existing grey record switched to "Proxied", or remove the proxy and let
    the custom domain take over.)
 
-2. API tunnel: api.multica.zhangjh.cn -> dev1 127.0.0.1:8080
-   (configured in the Cloudflare dashboard, not a DNS A record)
+2. API: api.multica.zhangjh.cn is a plain A record to the VPS (47.95.243.253),
+   so the API bypasses Cloudflare and is served by nginx + certbot there
 
-3. On dev1, the tunnel is already configured; no certbot/nginx step is needed
+3. On the VPS, nginx proxies https://api.multica.zhangjh.cn -> 127.0.0.1:8080
+   (/etc/nginx/conf.d/api.multica.zhangjh.cn.conf); renew the cert with
+   `certbot renew`
 
-4. Backend env in dev1 .env (then restart backend):
+4. Backend env in the VPS .env (then restart backend):
    CORS_ALLOWED_ORIGINS=https://tx-multica.zhangjh.cn
    COOKIE_DOMAIN=.zhangjh.cn
    FRONTEND_ORIGIN=https://tx-multica.zhangjh.cn
