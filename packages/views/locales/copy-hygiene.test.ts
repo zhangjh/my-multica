@@ -34,7 +34,11 @@ function placeholdersOf(text: string): string[] {
 }
 
 const PLURAL_SUFFIX_RE = /_(zero|one|two|few|many|other)$/;
-const FORBIDDEN_INTERNAL_TERMS = /\b(Composio|Bohan|PersonalAgent)\b|Богдан/i;
+// `Composio` is the third-party service this fork's toolkit panel connects to,
+// and `PersonalAgent` is the product term used by the Lark installer flow, so
+// neither is treated as an internal codename here. Bohan / Богдан are teammate
+// names and must never reach user-facing copy.
+const FORBIDDEN_INTERNAL_TERMS = /\bBohan\b|Богдан/i;
 const RAW_SNAKE_STATUS_RE = /\b(in_progress|in_review)\b/;
 const RAW_CJK_RU_STATUS_RE = /\b(backlog|todo|in_progress|in_review|blocked|cancelled|unstarted)\b/;
 const CJK_AND_RU_LOCALES = new Set<string>(["zh-Hans", "zh-Hant", "ja", "ko", "ru"]);

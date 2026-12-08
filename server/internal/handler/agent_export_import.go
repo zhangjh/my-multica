@@ -269,11 +269,8 @@ func (h *Handler) ExportAgents(w http.ResponseWriter, r *http.Request) {
 				entry.ConversationStarters = starters
 			}
 		}
-		if len(a.CustomArgs) > 0 {
-			var args []string
-			if json.Unmarshal(a.CustomArgs, &args) == nil && len(args) > 0 {
-				entry.CustomArgs = args
-			}
+		if args, err := h.agentCustomArgs(*a); err == nil && len(args) > 0 {
+			entry.CustomArgs = args
 		}
 		// Owner/admin can read every plaintext secret in the workspace, so an
 		// export never carries a redaction note.
@@ -281,8 +278,8 @@ func (h *Handler) ExportAgents(w http.ResponseWriter, r *http.Request) {
 		if len(entry.CustomEnv) == 0 {
 			entry.CustomEnv = nil
 		}
-		if len(a.McpConfig) > 0 {
-			entry.McpConfig = json.RawMessage(append([]byte(nil), a.McpConfig...))
+		if mc, err := h.agentMcpConfig(*a); err == nil && len(mc) > 0 {
+			entry.McpConfig = mc
 		}
 
 		for _, s := range bound[uuidToString(a.ID)] {
@@ -632,23 +629,39 @@ func resolveImportSkillIDs(names []string, skillIDByName map[string]string) ([]p
 // migration is authorized). Invocation permission carries its mode only; the
 // allow-list is deliberately left empty and derived visibility stays private.
 func (h *Handler) insertAgentFromExport(ctx context.Context, wsUUID pgtype.UUID, ownerID string, runtime db.AgentRuntime, name string, e *agentExportEntry, starters []AgentConversationStarter, maxCT int32, skillIDs []pgtype.UUID) (db.Agent, error) {
-	ce := []byte("{}")
+	ceRaw := []byte("{}")
 	if e.CustomEnv != nil {
 		if b, err := json.Marshal(e.CustomEnv); err == nil {
-			ce = b
+			ceRaw = b
 		}
 	}
-	ca := []byte("[]")
+	// The importer writes through the same seal helpers as the create path:
+	// the plain column holds only a placeholder once a secret is sealed, so
+	// writing the export file verbatim would lose the value on read-back.
+	ce, ceSealed, err := h.sealAgentCustomEnv(wsUUID, ceRaw)
+	if err != nil {
+		return db.Agent{}, err
+	}
+
+	caRaw := []byte("[]")
 	if e.CustomArgs != nil {
 		if b, err := json.Marshal(e.CustomArgs); err == nil {
-			ca = b
+			caRaw = b
 		}
+	}
+	ca, caSealed, err := h.sealAgentCustomArgs(wsUUID, caRaw)
+	if err != nil {
+		return db.Agent{}, err
 	}
 	sp, _ := json.Marshal(starters)
 
-	var mc []byte
+	var mcRaw []byte
 	if len(e.McpConfig) > 0 {
-		mc = append([]byte(nil), e.McpConfig...)
+		mcRaw = append([]byte(nil), e.McpConfig...)
+	}
+	mc, mcSealed, err := h.sealAgentMcpConfig(wsUUID, mcRaw)
+	if err != nil {
+		return db.Agent{}, err
 	}
 
 	permMode := "private"
@@ -687,8 +700,11 @@ func (h *Handler) insertAgentFromExport(ctx context.Context, wsUUID pgtype.UUID,
 		OwnerID:                  parseUUID(ownerID),
 		Instructions:             e.Instructions,
 		CustomEnv:                ce,
+		CustomEnvSealed:          ceSealed,
 		CustomArgs:               ca,
+		CustomArgsSealed:         caSealed,
 		McpConfig:                mc,
+		McpConfigSealed:          mcSealed,
 		Model:                    model,
 		ThinkingLevel:            thinking,
 		ServiceTier:              tier,

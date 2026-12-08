@@ -14,7 +14,7 @@
     },
     "tagline": "AI teammates that pick up issues, comment, and update status.",
     "learn_more": "Learn more →",
-    "search_placeholder": "Search agents…",
+    "search_placeholder": "Search agents...",
     "of_total": "{{visible}} of {{total}}"
   },
   "scope": {
@@ -513,7 +513,7 @@
     "instructions": {
       "label": "Instructions",
       "editor_placeholder": "Write what this agent should do, what to focus on, what to avoid...",
-      "placeholder_blank": "Click to write instructions…",
+      "placeholder_blank": "Click to write instructions...",
       "placeholder_duplicate": "Click to view or edit the duplicated instructions",
       "collapse": "Collapse"
     },
@@ -884,13 +884,13 @@
     },
     "composio_mcp": {
       "subtitle": "Check a toolkit to let this agent mount it as an MCP server — but only when you (its creator) are the one who triggered the run, directly or down a sub-agent chain.",
-      "loading": "Loading your connections…",
+      "loading": "Loading your connections...",
       "load_failed": "Couldn't load your connected apps. Try again shortly.",
       "empty_title": "No connected apps yet",
       "empty_link_to_settings": "Connect one in Settings → Integrations",
       "connected": "Connected",
       "toggle_aria": "Allow {{toolkit}} for this agent",
-      "saving": "Saving…",
+      "saving": "Saving...",
       "save_failed_toast": "Couldn't save — please try again",
       "redacted_title": "Configured — hidden from your view",
       "redacted_hint": "Only the agent's creator can view or change which apps it may use.",
@@ -1271,7 +1271,7 @@
   "export_import": {
     "menu": "Import / Export",
     "export_action": "Export agents",
-    "export_downloading": "Exporting…",
+    "export_downloading": "Exporting...",
     "export_error": "Export failed: {{message}}",
     "export_dialog_title": "Export agents",
     "export_dialog_description": "Choose the agents to write into the export file. Custom environment variables and MCP config are exported in plaintext, so treat the file like a credential.",
@@ -1284,7 +1284,7 @@
     "export_list_no_match": "No agents match your search.",
     "export_submit_one": "Export {{count}} agent",
     "export_submit_other": "Export {{count}} agents",
-    "export_submitting": "Exporting…",
+    "export_submitting": "Exporting...",
     "export_done_one": "Exported {{count}} agent",
     "export_done_other": "Exported {{count}} agents",
     "export_none_to_export": "There was nothing to export.",
@@ -1304,7 +1304,7 @@
     "import_runtime_label": "Default runtime (optional)",
     "import_runtime_placeholder": "Use each agent's own runtime",
     "import_submit": "Import {{count}} agents",
-    "import_submitting": "Importing…",
+    "import_submitting": "Importing...",
     "import_report_title": "Import results",
     "import_report_done": "Done",
     "import_status_created": "Created",

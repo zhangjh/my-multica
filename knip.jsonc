@@ -27,7 +27,9 @@
     },
 
     "apps/web": {
-      "entry": ["eslint.config.mjs"],
+      // open-next.config.ts is loaded by `opennextjs-cloudflare build` by
+      // filename convention, not by an import, so knip sees no edge to it.
+      "entry": ["eslint.config.mjs", "open-next.config.ts"],
       // Referenced only by the `@type {import('postcss-load-config').Config}`
       // JSDoc annotation in postcss.config.mjs. Declaring it would add a
       // runtime dependency to satisfy a type comment.

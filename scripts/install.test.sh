@@ -707,8 +707,15 @@ test_with_server_refuses_ports_already_in_use() {
   # label | .env mutation (sed) | ambient env | expected setting in the message
   local cases="env-file PORT|s/^PORT=8080/PORT=$held/||PORT=<free port>
 ambient PORT beats .env||PORT=$held|PORT=<free port>
-env-file BACKEND_PORT|s/^# BACKEND_PORT=8080/BACKEND_PORT=$held/||PORT=<free port>
+env-file BACKEND_PORT|s/^# BACKEND_PORT=8080/BACKEND_PORT=$held/||PORT=<free port>"
+
+  # This fork's self-host stack publishes no frontend container (the web app
+  # runs on Cloudflare Workers), so FRONTEND_PORT is never a conflict here.
+  # Keep the case only while the compose file defines the service.
+  if grep -q "^  frontend:" "$ROOT_DIR/docker-compose.selfhost.yml"; then
+    cases="$cases
 env-file FRONTEND_PORT|s/^FRONTEND_PORT=3000/FRONTEND_PORT=$held/||FRONTEND_PORT=<free port>"
+  fi
 
   local label mutation ambient setting
   while IFS='|' read -r label mutation ambient setting; do

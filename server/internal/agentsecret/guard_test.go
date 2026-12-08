@@ -40,6 +40,10 @@ var paramWriterFiles = map[string]bool{
 	"internal/handler/agent.go":             true,
 	"internal/handler/agent_env.go":         true,
 	"internal/handler/workspace_mcp_api.go": true,
+	// The fork's workspace export/import path creates agents from an export
+	// file. It seals through the same helpers as the create path before
+	// handing the parameters to CreateAgent, so it is a legitimate writer.
+	"internal/handler/agent_export_import.go": true,
 }
 
 func allowedAccess(file, typeName string) bool {
