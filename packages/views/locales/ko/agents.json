@@ -9,7 +9,13 @@
     "of_total": "{{total}}개 중 {{visible}}개",
     "list_load_failed": "에이전트 목록을 불러오지 못했습니다",
     "list_load_failed_default": "에이전트 목록을 가져오는 중 문제가 발생했습니다.",
-    "try_again": "다시 시도"
+    "try_again": "다시 시도",
+    "search": "에이전트 검색",
+    "scope_title": {
+      "mine": "내 에이전트",
+      "all": "모든 에이전트",
+      "archived": "보관된 에이전트"
+    }
   },
   "scope": {
     "mine": "내 것",
@@ -44,7 +50,15 @@
   },
   "empty": {
     "title": "아직 에이전트가 없습니다",
-    "description": "에이전트를 만든 후 태스크를 할당하세요."
+    "description": "에이전트를 만든 후 태스크를 할당하세요.",
+    "setup": {
+      "label": "설정 단계",
+      "runtime": "런타임 연결하기",
+      "agent": "에이전트 만들기",
+      "issue": "태스크 할당하기",
+      "done": "(완료)",
+      "connect_runtime": "연결"
+    }
   },
   "no_matches": {
     "title": "일치하는 결과 없음",
@@ -102,7 +116,6 @@
     "archive": "보관",
     "set_access": "접근 범위 설정",
     "set_access_dialog_title": "접근 범위 설정",
-    "set_access_applies_to": "{{count}}개 agent에 적용됩니다.",
     "set_access_skipped": "{{count}}개 건너뜀(본인 소유 아님).",
     "set_access_dialog_confirm": "적용",
     "set_access_bulk_partial": "{{succeeded}}개 적용, {{failed}}개 실패(현재 상태 유지).",
@@ -125,7 +138,9 @@
     "archive_dialog_title": "\"{{name}}\"을(를) 보관할까요?",
     "archive_dialog_description": "이 에이전트는 할당하거나 멘션할 수 없고, 활성 실행은 모두 취소됩니다. 기록은 유지되며 나중에 복원할 수 있습니다.",
     "archive_dialog_cancel": "취소",
-    "archive_dialog_confirm": "보관"
+    "archive_dialog_confirm": "보관",
+    "archive_dialog_mika_note": " Mika를 복원하기 전까지 'Mika와 시작' 안내가 다시 표시되지 않습니다.",
+    "set_access_applies_to_other": "{{count}}개 agent에 적용됩니다."
   },
   "detail": {
     "back_to_agents": "에이전트",
@@ -157,7 +172,12 @@
     "runtime_required_toast": "이 에이전트를 실행하기 전에 런타임을 연결하세요.",
     "assign_work": "작업 할당",
     "more_actions_aria": "에이전트 작업",
-    "updated": "{{when}} 업데이트됨"
+    "updated": "{{when}} 업데이트됨",
+    "settings": "설정",
+    "copy_link": "링크 복사",
+    "copy_id": "에이전트 ID 복사",
+    "link_copied_toast": "링크를 복사했습니다",
+    "id_copied_toast": "에이전트 ID를 복사했습니다"
   },
   "inspector": {
     "section_profile": "프로필",
@@ -190,7 +210,8 @@
     "edit_description_title": "설명 수정",
     "description_placeholder": "이 에이전트는 무엇을 하나요?",
     "save": "저장",
-    "cancel": "취소"
+    "cancel": "취소",
+    "qoder_execution_note": "모델, 도구, 스킬은 Qoder Cloud Agents의 에이전트에서 설정합니다."
   },
   "overview": {
     "agent_context": "에이전트",
@@ -272,7 +293,8 @@
     "discard_dialog_title": "저장하지 않은 변경사항을 버릴까요?",
     "discard_dialog_description": "이 탭에 저장하지 않은 변경사항이 있습니다. 지금 나가면 변경사항이 사라집니다.",
     "discard_keep": "계속 편집",
-    "discard_confirm": "변경사항 버리기"
+    "discard_confirm": "변경사항 버리기",
+    "qoder_agent": "Qoder Cloud Agents"
   },
   "create_dialog": {
     "title_create": "에이전트 만들기",
@@ -349,13 +371,21 @@
     "incomplete": "각 제안을 완성하거나 삭제한 후 저장하세요.",
     "remove": "추천 {{number}} 삭제",
     "preview_label": "새 채팅 미리보기",
-    "preview_defaults": "지금은 기본 예시입니다. 위에서 하나를 추가하면 세 개 모두 교체됩니다."
+    "preview_defaults": "지금은 기본 예시입니다. 위에서 하나를 추가하면 세 개 모두 교체됩니다.",
+    "create_hint": "선택 사항입니다. 이 에이전트와의 새 채팅에 표시됩니다.",
+    "edit": "추천 {{number}} 편집",
+    "remove_short": "삭제",
+    "done": "완료",
+    "untitled": "제목 없는 추천",
+    "customize": "사용자 지정",
+    "defaults_summary_other": "기본 추천 {{count}}개 사용 중"
   },
   "tab_body": {
     "common": {
       "save": "저장",
       "add": "추가",
-      "unsaved_changes": "저장하지 않은 변경사항"
+      "unsaved_changes": "저장하지 않은 변경사항",
+      "discard": "변경 취소"
     },
     "instructions": {
       "intro": "모든 실행에 사용할 System Prompt를 설정하세요. Markdown을 지원합니다.",
@@ -367,7 +397,12 @@
       "system_layer_hide": "접기",
       "workspace_notes_label": "워크스페이스 메모",
       "workspace_notes_intro": "팀의 컨텍스트와 선호를 아래에 추가하세요. Multica가 이 에이전트를 위해 관리하는 지침 위에 적용됩니다. Markdown을 지원합니다.",
-      "workspace_notes_placeholder": "이 에이전트가 항상 알아야 할 내용을 적으세요.\n\n# 예시\n메인 저장소는 github.com/acme/platform입니다.\n채팅은 한국어로 해도 태스크는 영어로 작성하세요.\n금요일에는 배포하지 않습니다."
+      "workspace_notes_placeholder": "이 에이전트가 항상 알아야 할 내용을 적으세요.\n\n# 예시\n메인 저장소는 github.com/acme/platform입니다.\n채팅은 한국어로 해도 태스크는 영어로 작성하세요.\n금요일에는 배포하지 않습니다.",
+      "mode_aria": "편집 모드",
+      "mode_write": "작성",
+      "mode_preview": "미리보기",
+      "preview_empty": "아직 미리 볼 내용이 없습니다.",
+      "char_count_other": "{{count}}자"
     },
     "env": {
       "intro_readonly": "에이전트 프로세스가 시작될 때 주입됩니다. 워크스페이스 소유자와 관리자만 값을 읽거나 수정할 수 있으며, 모든 공개와 수정은 워크스페이스 감사 로그에 기록됩니다.",
@@ -397,7 +432,8 @@
       "reveal_action": "공개하고 수정",
       "revealing": "공개하는 중...",
       "reveal_failed_toast": "환경 변수 값을 불러오지 못했습니다",
-      "empty_editable": "설정된 환경 변수가 없습니다."
+      "empty_editable": "설정된 환경 변수가 없습니다.",
+      "bulk_invalid_key_toast": "일괄 편집은 API_KEY 같은 변수 이름만 지원합니다. \"{{key}}\"은(는) 개별 편집에서 수정하세요"
     },
     "custom_args": {
       "intro": "에이전트를 시작할 때 전달할 CLI 인자를 추가하세요.",
@@ -549,7 +585,10 @@
       "tls_label": "TLS 사용",
       "tls_hint": "http:// 대신 https://로 다이얼",
       "saved_toast": "라우팅 설정이 저장되었습니다",
-      "save_failed_toast": "라우팅 설정 저장 실패"
+      "save_failed_toast": "라우팅 설정 저장 실패",
+      "model_override_label": "기본 모델 재정의",
+      "model_override_hint": "변경하거나 비울 때까지 이 에이전트가 가져오는 모든 실행에 적용됩니다. 비우면 OpenClaw 에이전트의 정체성은 그대로 유지하면서 연결된 모델을 사용합니다.",
+      "model_override_placeholder": "openrouter/@preset/agent-reasoning"
     },
     "skills": {
       "assigned_title": "에이전트에 할당됨",
@@ -648,7 +687,26 @@
       "cancel_failed_toast": "실행을 취소하지 못했습니다",
       "started_prefix": "{{when}} 시작됨",
       "dispatched_prefix": "{{when}} 디스패치됨",
-      "queued_prefix": "{{when}} 대기 시작"
+      "queued_prefix": "{{when}} 대기 시작",
+      "source_doc": "문서",
+      "source_doc_comment": "문서 댓글"
+    },
+    "connected_apps": {
+      "loading": "앱을 불러오는 중…",
+      "load_failed": "이 에이전트의 앱을 불러오지 못했습니다.",
+      "empty": "연결된 앱이 없습니다.",
+      "level": "계정 범위",
+      "team_admin_only": "에이전트에 팀 계정을 부여할 수 있는 사람은 워크스페이스 관리자뿐입니다.",
+      "team_shared_warning": "이 에이전트를 실행할 수 있는 사람은 누구나 이 팀 계정으로 작업할 수 있습니다.",
+      "manage_link": "앱 → 계정에서 계정 관리",
+      "save_failed_toast": "저장하지 못했습니다. 다시 시도하세요",
+      "team_help": "관리자가 연결하는 워크스페이스 공용 계정입니다.",
+      "personal_help": "실행을 시작한 사람의 계정을 사용합니다. 각자 계정을 연결해야 합니다.",
+      "available_accounts": "사용 가능: {{accounts}}",
+      "enable": "{{app}} 활성화",
+      "account_for": "{{app}} 계정",
+      "connect_hint": "필요한 앱이 없나요? 설정에서 계정을 연결하세요.",
+      "available_personal": "내 계정"
     }
   },
   "char_counter": {
@@ -696,7 +754,11 @@
     "public_group": "공개 액세스",
     "owner_only_readonly": "이 에이전트를 실행할 수 있는 대상은 소유자만 변경할 수 있습니다.",
     "members_empty": "선택할 워크스페이스 구성원이 없습니다",
-    "composio_switch_hint": "참고 — 이 에이전트에는 Composio 앱이 활성화되어 있습니다. 공유하면 접근 권한이 있는 모든 사람이 이 에이전트를 통해 해당 앱을 사용할 수 있습니다."
+    "composio_switch_hint": "참고 — 이 에이전트에는 Composio 앱이 활성화되어 있습니다. 공유하면 접근 권한이 있는 모든 사람이 이 에이전트를 통해 해당 앱을 사용할 수 있습니다.",
+    "trigger_members_count_other": "{{count}}명",
+    "run_logs_title": "실행 로그",
+    "restrict_tool_details_label": "도구 세부 정보 제한",
+    "restrict_tool_details_desc": "실행 중 도구의 입력과 출력은 에이전트 소유자와 워크스페이스 관리자만 볼 수 있습니다. 다른 멤버에게는 어떤 도구가 실행되었고 얼마나 걸렸는지만 표시됩니다."
   },
   "profile_card": {
     "unavailable": "에이전트를 사용할 수 없습니다",
@@ -798,7 +860,62 @@
     "tool_kind_command": "명령",
     "tool_kind_write": "편집",
     "tool_kind_read": "읽기",
-    "tool_kind_misc": "기타"
+    "tool_kind_misc": "기타",
+    "trigger_text": "트리거",
+    "trigger_doc_comment": "문서 댓글에서",
+    "purge_log": "실행 로그 지우기",
+    "purge_confirm_title": "이 실행의 로그를 지울까요?",
+    "purge_confirm_body": "모든 단계, 도구 입력과 출력, 에이전트의 최종 출력이 삭제되어 누구도 볼 수 없게 됩니다. 실행 상태, 소요 시간, 사용량은 유지됩니다. 이 작업은 되돌릴 수 없습니다.",
+    "purge_confirm_action": "로그 지우기",
+    "purge_cancel": "취소",
+    "purge_done": "실행 로그를 지웠습니다",
+    "purge_failed": "실행 로그를 지우지 못했습니다",
+    "purged_by": "{{name}} 님이 실행 로그를 지웠습니다 · {{time}}",
+    "kind_text": "에이전트",
+    "trigger_wakeup": "깨우기",
+    "context_receipt_title": "받은 컨텍스트",
+    "context_receipt_summary_other": "소스 {{count}}개",
+    "context_receipt_model": "모델",
+    "context_receipt_session": "세션",
+    "context_receipt_session_resumed": "이전 세션을 재개함 (그 기록도 컨텍스트에 포함)",
+    "context_receipt_session_new": "새 세션",
+    "context_receipt_session_fresh_retry": "재개가 거부되어 새 세션 사용",
+    "context_receipt_mcp": "MCP 서버",
+    "context_receipt_mcp_none": "없음",
+    "context_receipt_warning": "{{source}}: {{status}}",
+    "context_receipt_col_source": "소스",
+    "context_receipt_col_size": "크기",
+    "context_receipt_col_delivery": "전달 방식",
+    "context_receipt_col_load": "로드",
+    "context_receipt_same_as_brief": "런타임 안내와 동일",
+    "context_receipt_footnote": "에이전트 시작 전에 daemon이 기록합니다. 크기와 짧은 해시만 저장하며 내용은 저장하지 않습니다. \"검증됨\"은 이 런타임 버전이 파일을 읽는지 테스트했음을 뜻합니다. skill 크기와 해시는 기록된 전체 패키지를 포함하며 파일 바이트 수는 모델이 실제로 읽은 내용을 뜻하지 않습니다.",
+    "context_source_runtime_brief": "런타임 안내",
+    "context_source_agent_instructions": "에이전트 지침",
+    "context_source_project_description": "프로젝트 설명",
+    "context_source_existing_instructions": "저장소 지침",
+    "context_source_task_prompt": "이번 턴 프롬프트",
+    "context_source_skill": "스킬: {{name}}",
+    "context_delivery_file": "파일",
+    "context_delivery_inline": "시스템 프롬프트",
+    "context_delivery_prompt": "턴 입력",
+    "context_delivery_embedded": "런타임 안내 안",
+    "context_delivery_none": "전달 경로 없음",
+    "context_load_delivered": "전달됨",
+    "context_load_verified": "검증됨",
+    "context_load_verified_other_version": "{{version}}에서만 검증됨",
+    "context_load_unverified": "검증 안 됨",
+    "context_load_not_delivered": "전달 안 됨",
+    "context_receipt_direct_bytes": "직접 입력: {{size}}",
+    "context_receipt_file_bytes": "디스크 파일: {{size}}",
+    "context_receipt_package": "패키지",
+    "context_receipt_instruction_file_bytes": "지침 파일: {{size}}",
+    "context_receipt_skill_package_bytes": "스킬 패키지: {{size}}",
+    "context_receipt_other_file_bytes": "기타 파일: {{size}}",
+    "tool_details_hidden_value": "숨김",
+    "tool_details_hidden_title": "도구 입력과 출력이 숨겨져 있습니다",
+    "tool_details_hidden_body": "이 에이전트의 소유자와 워크스페이스 관리자만 볼 수 있습니다.",
+    "tool_details_hidden_toolbar": "도구 세부 정보 숨김",
+    "tool_details_restricted_toolbar": "도구 세부 정보는 소유자와 관리자에게만 표시"
   },
   "task_failure": {
     "cancelled_by_system": "시스템에서 취소함",
@@ -839,7 +956,12 @@
       "agent_error": "에이전트 실행 오류",
       "codex_semantic_inactivity": "Codex 의미 진행 없음 시간 초과",
       "manual": "사용자가 취소함",
-      "user_cancelled": "사용자가 취소함"
+      "user_cancelled": "사용자가 취소함",
+      "runtime_access_revoked": "런타임 접근이 취소됨",
+      "cleanup_unconfirmed": "에이전트 프로세스 종료를 확인하지 못함",
+      "cleanup_blocked": "이전 실행이 남아 있을 수 있음. 수동 재실행",
+      "agent_error_provider_content_filter": "공급자 콘텐츠 필터에 의해 차단됨",
+      "local_directory_missing": "프로젝트의 로컬 폴더가 더 이상 없음"
     }
   },
   "last_active": {
@@ -934,7 +1056,9 @@
       "prompt_assistant": "팀의 프로젝트 계획과 작성 지원",
       "thinking": "초안 업데이트 중…",
       "placeholder": "필요한 에이전트를 설명하세요…",
-      "send": "메시지 보내기"
+      "send": "메시지 보내기",
+      "draft_parse_failed": "이 응답으로 양식을 채울 수 없습니다. 에이전트에게 초안을 다시 생성하도록 요청하거나 직접 입력하세요.",
+      "conversation_tab": "대화"
     },
     "live_draft": "에이전트 설정",
     "live_draft_hint": "초안을 직접 수정할 수 있습니다.",
@@ -954,7 +1078,75 @@
       "discard_title": "이 생성을 취소할까요?",
       "discard_cancel": "계속 편집",
       "banner": "미완료 초안이 {{count}}개 있습니다",
-      "pick_hint": "이어서 진행할 항목을 선택하세요."
+      "pick_hint": "이어서 진행할 항목을 선택하세요.",
+      "banner_other": "미완료 초안이 {{count}}개 있습니다"
+    },
+    "create_agent": "에이전트 만들기",
+    "close": "닫기",
+    "steps": {
+      "runtime": "런타임 선택",
+      "configure": "구성",
+      "done": "완료",
+      "aria": "에이전트 생성 단계",
+      "progress": "{{total}}단계 중 {{current}}단계"
+    },
+    "configure_title": "에이전트 구성",
+    "ask_ai": "AI에게 작성 맡기기",
+    "change_runtime": "변경",
+    "runtime_label": "런타임",
+    "runtime_loading": "런타임을 불러오는 중…",
+    "runtime_missing": "이 런타임은 더 이상 사용할 수 없습니다.",
+    "cloud_fields_note": "Skills, MCP, 대화 시작 문구는 로컬 및 원격 런타임에서만 사용할 수 있습니다.",
+    "done": {
+      "loading": "마무리하는 중…",
+      "title": "{{name}} 준비 완료",
+      "runs_on": "{{runtime}}에서 실행",
+      "joined_squad": "스쿼드 {{squad}}에 추가됨",
+      "next": "다음 단계",
+      "assign_title": "첫 작업 할당하기",
+      "mention_title": "이슈에서 멘션하기",
+      "squad_title": "스쿼드에 추가",
+      "open_squad_title": "{{squad}} 열기",
+      "open_agent": "에이전트 열기",
+      "back_to_list": "에이전트 목록으로"
+    },
+    "runtime_step": {
+      "title": "이 에이전트를 어디서 실행할까요?",
+      "search_placeholder": "런타임 또는 머신 검색",
+      "groups": {
+        "machines": "머신",
+        "cloud": "클라우드 서비스"
+      },
+      "this_machine": "이 머신",
+      "owner_you": "나",
+      "custom_badge": "사용자 지정",
+      "web_local_title": "데스크톱 앱에서 이 컴퓨터의 런타임 사용하기",
+      "download_desktop": "데스크톱 앱 다운로드",
+      "harness_count_other": "런타임 {{count}}개",
+      "local_starting": "로컬 데몬을 시작하는 중…",
+      "local_empty_title": "이 머신에서 에이전트 CLI를 찾지 못했습니다",
+      "local_empty_hint": "Claude Code나 Codex 같은 CLI를 설치하면 여기에 표시됩니다.",
+      "more_harnesses_other": "{{count}}개 더: {{names}}",
+      "add_remote": "머신 연결",
+      "hidden_remote_other": "소유자만 사용할 수 있는 머신 {{count}}대는 표시하지 않습니다",
+      "remote_warning": "작업은 {{owner}}의 머신에서 실행되고, 그 머신의 파일을 읽고 쓰며, 사용량은 {{owner}}의 계정에 집계됩니다.",
+      "no_match": "“{{query}}”와 일치하는 항목이 없습니다",
+      "hosted_by": "제공: {{vendor}}",
+      "coming_soon": "출시 예정",
+      "qoder_status": {
+        "not_configured": "연결 안 됨",
+        "starting": "시작 중",
+        "ready": "연결됨",
+        "error": "오류",
+        "stopped": "일시 중지됨"
+      },
+      "connect": "연결",
+      "settings": "설정",
+      "member_connect": "관리자에게 연결을 요청하세요",
+      "member_fix": "관리자에게 해결을 요청하세요",
+      "footer_selected": "선택됨:",
+      "cancel": "취소",
+      "next": "다음"
     }
   },
   "actions": {
@@ -1002,5 +1194,84 @@
     "import_status_failed": "실패",
     "import_error": "가져오기 실패: {{message}}",
     "import_cancel": "취소"
+  },
+  "sections": {
+    "runs_count_other": "실행 {{count}}개",
+    "recent_this_week_other": "이번 주 {{count}}개",
+    "view_all": "모두 보기",
+    "open": "열기",
+    "edit": "편집",
+    "add": "추가",
+    "manage": "관리",
+    "instructions_empty": "아직 지침이 없습니다."
+  },
+  "panel": {
+    "status": "상태",
+    "runs_7d": "실행 (7일)",
+    "edit_access_aria": "접근 권한: {{value}}. 접근 권한 변경",
+    "all_settings": "모든 설정",
+    "apps": "앱",
+    "apps_needs_account_other": "{{count}}개에 내 계정 필요",
+    "apps_count_other": "앱 {{count}}개",
+    "apps_none": "없음",
+    "apps_aria": "앱: {{value}}. 앱 보기"
+  },
+  "intro": {
+    "title": "첫 AI 팀원을 맞이하세요",
+    "description": "에이전트는 팀원처럼 태스크를 맡습니다. 런타임에서 Claude Code, Codex 같은 도구로 작업하고, 끝나면 댓글로 결과를 전달합니다.",
+    "slides": {
+      "describe": {
+        "title": "할 일을 한 문장으로",
+        "description": "역할을 설명하고 런타임과 모델을 고르면 만들 수 있습니다. 지침 수정이나 skill 추가는 언제든 가능합니다."
+      },
+      "assign": {
+        "title": "동료처럼 일을 맡기세요",
+        "description": "어떤 태스크든 담당자로 선택하세요. 알아서 작업을 시작하니 지켜볼 필요가 없습니다."
+      },
+      "deliver": {
+        "title": "작업을 보고, 댓글로 받으세요",
+        "description": "실행 과정을 실시간으로 볼 수 있습니다. 끝나면 결과와 PR을 태스크 댓글로 전달합니다."
+      }
+    },
+    "art": {
+      "prompt": "프런트엔드 PR을 리뷰하고 접근성과 성능을 중점으로 본 뒤, 결론을 PR 댓글로 남겨 주세요.",
+      "issue_title": "요금 페이지 모바일 레이아웃 깨짐",
+      "comment": "수정했습니다. 375px 이하에서 요금 카드가 한 열로 바뀝니다. PR을 열었고 테스트도 통과했습니다.",
+      "step_read": "{{file}} 읽기"
+    }
+  },
+  "apps_section": {
+    "title": "앱",
+    "empty": "이 에이전트는 아직 앱을 사용하지 않습니다.",
+    "connect_yours": "내 계정 연결",
+    "reconnect": "다시 연결",
+    "connect_team": "팀 계정 연결",
+    "acts_as_team": "팀 계정으로 동작",
+    "acts_as_starter": "실행을 시작한 사람의 계정으로 동작"
+  },
+  "add_app_dialog": {
+    "title": "{{agent}}에 앱 추가",
+    "description": "개인 계정 앱은 에이전트를 시작한 사람의 계정을 사용하므로, 내 계정이 없어도 추가할 수 있습니다.",
+    "search_other": "앱 {{count}}개 검색",
+    "search_label": "앱 검색",
+    "curated": "엄선",
+    "recommended_team": "보통 팀 계정",
+    "recommended_personal": "보통 개인 계정",
+    "team_connected": "팀 계정 연결됨",
+    "add": "추가",
+    "add_aria": "{{app}} 추가",
+    "empty": "일치하는 앱이 없습니다.",
+    "load_failed": "앱을 불러오지 못했습니다.",
+    "added_toast": "{{agent}}에 {{app}}을(를) 추가했습니다."
+  },
+  "app_requests": {
+    "title_adds_app": "{{agent}}이(가) {{app}} 사용을 요청합니다",
+    "new_app": "이 에이전트의 새 앱",
+    "adds_app_note": "응답하면 이후 실행부터 {{agent}}이(가) {{app}}을(를) 사용할 수 있습니다.",
+    "add_to_agent": "{{agent}}에 {{app}} 추가"
+  },
+  "lifecycle": {
+    "danger_zone": "위험 영역",
+    "restore_label": "에이전트 복원"
   }
 }

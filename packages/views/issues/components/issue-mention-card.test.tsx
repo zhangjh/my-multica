@@ -9,14 +9,21 @@ import {
   CurrentIssueRenderContextProvider,
   type CurrentIssueRenderContextValue,
 } from "../current-issue-render-context";
+import {
+  IssuePeekActionsContext,
+  IssuePeekIdContext,
+  type IssuePeekActions,
+} from "../surface/peek-context";
 
 vi.mock("@multica/core/paths", () => ({
+  issueRouteRef: (issue: { id: string; identifier?: string | null }) => issue.identifier || issue.id,
   useWorkspacePaths: () => ({
     issueDetail: (id: string) => `/acme/issues/${id}`,
   }),
 }));
 
 vi.mock("./issue-chip", () => ({
+  useChipIssue: () => undefined,
   IssueChip: ({
     fallbackLabel,
     children,
@@ -48,24 +55,33 @@ function makeAdapter(
   };
 }
 
+function makePeek(): IssuePeekActions {
+  return { open: vi.fn(), toggle: vi.fn(), close: vi.fn(), publishColumns: vi.fn() };
+}
+
 function renderCard(
   adapter: NavigationAdapter,
   context?: CurrentIssueRenderContextValue,
   issueId = "issue-1",
+  peek?: IssuePeekActions,
 ) {
-  const card = (
+  let card = (
     <IssueMentionCard issueId={issueId} fallbackLabel="MUL-7" />
   );
+  if (context) {
+    card = (
+      <CurrentIssueRenderContextProvider value={context}>
+        {card}
+      </CurrentIssueRenderContextProvider>
+    );
+  }
+  if (peek) {
+    card = (
+      <IssuePeekActionsContext.Provider value={peek}>{card}</IssuePeekActionsContext.Provider>
+    );
+  }
   return renderWithI18n(
-    <NavigationProvider value={adapter}>
-      {context ? (
-        <CurrentIssueRenderContextProvider value={context}>
-          {card}
-        </CurrentIssueRenderContextProvider>
-      ) : (
-        card
-      )}
-    </NavigationProvider>,
+    <NavigationProvider value={adapter}>{card}</NavigationProvider>,
   );
 }
 
@@ -107,7 +123,7 @@ describe("IssueMentionCard", () => {
 
     const trigger = screen
       .getByTestId("issue-chip")
-      .closest('[data-slot="hover-card-trigger"]');
+      .closest('[data-trigger="hover-card"]');
     expect(trigger).toBeInTheDocument();
     // A span, not the trigger's default anchor: the link is inside it, and
     // nested anchors would break both the DOM and the assertions above.
@@ -121,7 +137,7 @@ describe("IssueMentionCard", () => {
     const anchor = screen.getByTestId("issue-chip").closest("a");
     expect(anchor).toHaveAttribute("href", "/acme/issues/issue-1");
     expect(
-      anchor?.closest('[data-slot="hover-card-trigger"]'),
+      anchor?.closest('[data-trigger="hover-card"]'),
     ).toBeInTheDocument();
 
     fireEvent.click(screen.getByTestId("issue-chip"));
@@ -151,5 +167,82 @@ describe("IssueMentionCard", () => {
     renderCard(makeAdapter(), { id: "issue-2", identifier: "MUL-7" });
 
     expect(screen.getByTestId("issue-chip")).toHaveAttribute("data-current", "false");
+  });
+
+  describe("inside a peek host", () => {
+    it("shift-click opens the mentioned issue in the side peek instead of navigating", () => {
+      const push = vi.fn();
+      const openInNewTab = vi.fn();
+      const peek = makePeek();
+      renderCard(makeAdapter({ push, openInNewTab }), undefined, "issue-1", peek);
+
+      const defaultNotPrevented = fireEvent.click(screen.getByTestId("issue-chip"), {
+        shiftKey: true,
+      });
+      expect(defaultNotPrevented).toBe(false);
+      // The peek grows out of the chip that was clicked.
+      expect(peek.toggle).toHaveBeenCalledWith("issue-1", {
+        origin: expect.objectContaining({ width: expect.any(Number), height: expect.any(Number) }),
+      });
+      expect(push).not.toHaveBeenCalled();
+      expect(openInNewTab).not.toHaveBeenCalled();
+    });
+
+    it("marks the chip while its issue is the peeked one", () => {
+      renderWithI18n(
+        <NavigationProvider value={makeAdapter()}>
+          <IssuePeekActionsContext.Provider value={makePeek()}>
+            <IssuePeekIdContext.Provider value="issue-1">
+              <IssueMentionCard issueId="issue-1" fallbackLabel="MUL-7" />
+              <IssueMentionCard issueId="issue-2" fallbackLabel="MUL-8" />
+            </IssuePeekIdContext.Provider>
+          </IssuePeekActionsContext.Provider>
+        </NavigationProvider>,
+      );
+
+      const [open, other] = screen.getAllByRole("link");
+      expect(open).toHaveAttribute("data-peeked");
+      expect(other).not.toHaveAttribute("data-peeked");
+    });
+
+    it("keeps shift-mousedown from extending the text selection", () => {
+      renderCard(makeAdapter(), undefined, "issue-1", makePeek());
+
+      expect(
+        fireEvent.mouseDown(screen.getByTestId("issue-chip"), { shiftKey: true }),
+      ).toBe(false);
+      expect(fireEvent.mouseDown(screen.getByTestId("issue-chip"))).toBe(true);
+    });
+
+    it("plain click still navigates to the issue page", () => {
+      const push = vi.fn();
+      const peek = makePeek();
+      renderCard(makeAdapter({ push }), undefined, "issue-1", peek);
+
+      fireEvent.click(screen.getByTestId("issue-chip"));
+      expect(push).toHaveBeenCalledWith("/acme/issues/issue-1");
+      expect(peek.toggle).not.toHaveBeenCalled();
+    });
+
+    it("cmd+shift-click still opens a tab, not the peek", () => {
+      const openInNewTab = vi.fn();
+      const peek = makePeek();
+      renderCard(makeAdapter({ openInNewTab }), undefined, "issue-1", peek);
+
+      fireEvent.click(screen.getByTestId("issue-chip"), { shiftKey: true, metaKey: true });
+      expect(openInNewTab).toHaveBeenCalled();
+      expect(peek.toggle).not.toHaveBeenCalled();
+    });
+  });
+
+  it("shift-click outside a peek host keeps the browser's own handling (web)", () => {
+    const push = vi.fn();
+    renderCard(makeAdapter({ push }));
+
+    const defaultNotPrevented = fireEvent.click(screen.getByTestId("issue-chip"), {
+      shiftKey: true,
+    });
+    expect(defaultNotPrevented).toBe(true);
+    expect(push).not.toHaveBeenCalled();
   });
 });

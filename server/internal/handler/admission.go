@@ -37,8 +37,9 @@ const (
 	// DispatchDeferred: admitted but intentionally not started yet (e.g. a
 	// backlog issue parked until promotion, or suppress_run).
 	DispatchDeferred DispatchStatus = "deferred"
-	// DispatchSteering: the comment was durably assigned to the current turn.
-	DispatchSteering DispatchStatus = "steering"
+	// DispatchSteered: the comment was bound to the target's running turn
+	// instead of starting a run. Only returned when the author asked to steer.
+	DispatchSteered DispatchStatus = "steered"
 	// DispatchBlocked: the run was refused. ReasonCode carries why.
 	DispatchBlocked DispatchStatus = "blocked"
 )
@@ -55,7 +56,8 @@ const (
 	ReasonQueued                = dispatch.ReasonQueued
 	ReasonCoalesced             = dispatch.ReasonCoalesced
 	ReasonDeferred              = dispatch.ReasonDeferred
-	ReasonSteering              = dispatch.ReasonSteering
+	ReasonRunSuppressed         = dispatch.ReasonRunSuppressed
+	ReasonSteered               = dispatch.ReasonSteered
 	ReasonInvocationNotAllowed  = dispatch.ReasonInvocationNotAllowed
 	ReasonTargetUnavailable     = dispatch.ReasonTargetUnavailable
 	ReasonRuntimeOffline        = dispatch.ReasonRuntimeOffline
@@ -67,6 +69,8 @@ const (
 	ReasonAlreadyActive         = dispatch.ReasonAlreadyActive
 	ReasonSelfTriggerSuppressed = dispatch.ReasonSelfTriggerSuppressed
 	ReasonIssueInTriage         = dispatch.ReasonIssueInTriage
+	ReasonProjectAccessBlocked  = dispatch.ReasonProjectAccessBlocked
+	ReasonHandedToLeader        = dispatch.ReasonHandedToLeader
 	ReasonInternalError         = dispatch.ReasonInternalError
 )
 
@@ -137,6 +141,8 @@ func dispatchBlockedFallbackMessage(code DispatchReasonCode) string {
 		return "a run is already active for this target"
 	case ReasonIssueInTriage:
 		return "the issue is in Triage and has no owner to run yet; accept it out of Triage first"
+	case ReasonProjectAccessBlocked:
+		return "the agent's owner is not a member of this private project"
 	default:
 		return "the run was blocked"
 	}

@@ -8,10 +8,13 @@ dist
 .turbo
 .next
 .open-next
+# Written by next dev / build / typegen, with paths that differ between them.
+next-env.d.ts
 out
 build
 bin
 dist-electron
+storybook-static
 *.tsbuildinfo
 # ...except electron-builder's source resources dir, which holds tracked
 # config files (entitlements, icons) — not build output.
@@ -55,7 +58,8 @@ apps/web/test-results/
 # context (agent workspace)
 .context
 .agent_context/
-.multica/
+.multica/*
+!.multica/environments.toml
 
 # local settings
 .claude/
@@ -80,3 +84,5 @@ data/
 __pycache__/
 *.pyc
 perf-report/
+# The production example is a tracked template; `.env*` above would hide it.
+!apps/mobile/.env.production.example

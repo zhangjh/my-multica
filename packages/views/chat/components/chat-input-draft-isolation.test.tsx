@@ -94,6 +94,28 @@ vi.mock("../../editor/attachment-download-context", () => ({
   AttachmentDownloadProvider: ({ children }: { children: React.ReactNode }) => <>{children}</>,
 }));
 
+vi.mock("../../editor/use-open-attachment-link", () => ({
+  useOpenAttachmentLink: () => ({ resolve: () => undefined, open: () => false, modal: null }),
+}));
+
+const mockDocs = new Map<string, object>();
+function mockDoc(markdown: string) {
+  let doc = mockDocs.get(markdown);
+  if (!doc) {
+    doc = {
+      content: { size: 0 },
+      toJSON: () => ({ markdown }),
+      descendants: (cb: (node: { attrs: { uploading?: boolean } }) => boolean | void) => {
+        for (const node of editorState.uploadingNodes) {
+          if (cb(node) === false) break;
+        }
+      },
+    };
+    mockDocs.set(markdown, doc);
+  }
+  return doc;
+}
+
 vi.mock("@tiptap/react", () => ({
   useEditor: (options: {
     onCreate?: (args: { editor: unknown }) => void;
@@ -118,6 +140,7 @@ vi.mock("@tiptap/react", () => ({
           setTextSelection: vi.fn(),
         },
         getMarkdown: () => editorState.markdown,
+        markdown: { serialize: (json: { markdown: string }) => json.markdown },
         on: (event: string, cb: () => void) => {
           if (event === "transaction") transactionListeners.current.push(cb);
         },
@@ -130,13 +153,10 @@ vi.mock("@tiptap/react", () => ({
           get tr() {
             return { __emptyTransaction: true };
           },
-          doc: {
-            content: { size: 0 },
-            descendants: (cb: (node: { attrs: { uploading?: boolean } }) => boolean | void) => {
-              for (const node of editorState.uploadingNodes) {
-                if (cb(node) === false) break;
-              }
-            },
+          // ProseMirror documents are immutable, and the editor caches
+          // serialization per document: hand out a new one per content.
+          get doc() {
+            return mockDoc(editorState.markdown);
           },
           selection: { empty: true, from: 0, to: 0 },
         },
@@ -286,6 +306,40 @@ describe("ChatInput draft isolation across a composer switch (real debounce)", (
 
   afterEach(() => {
     vi.useRealTimers();
+  });
+
+  it("preserves unflushed typing when a starter is clicked inside the debounce window", async () => {
+    const onSend = vi.fn().mockResolvedValue(false);
+    const { rerender } = render(element({ onSend }));
+    type("unfinished local text");
+    const prompt = "Review the release pull request.";
+
+    rerender(element({ onSend, conversationStarterRequest: { id: 1, content: prompt } }));
+    await act(async () => {});
+    expect(onSend).not.toHaveBeenCalled();
+    expect(editorState.markdown).toBe("unfinished local text");
+
+    act(() => { vi.advanceTimersByTime(1000); });
+    expect(store().inputDrafts["__new__"]).toBe("unfinished local text");
+    expect(onSend).not.toHaveBeenCalled();
+  });
+
+  it("allows a starter after the user clears the draft before its debounce fires", async () => {
+    mockSetContent.mockImplementationOnce((markdown: string) => {
+      editorState.markdown = markdown;
+    });
+    const onSend = vi.fn().mockResolvedValue(false);
+    const { rerender } = render(element({ onSend }));
+    type("unfinished local text");
+    act(() => { vi.advanceTimersByTime(1000); });
+    expect(store().inputDrafts["__new__"]).toBe("unfinished local text");
+    type("");
+    const prompt = "Review the release pull request.";
+
+    rerender(element({ onSend, conversationStarterRequest: { id: 1, content: prompt } }));
+    await act(async () => {});
+    expect(onSend).toHaveBeenCalledWith(prompt, undefined, expect.any(Function), []);
+    expect(store().inputDrafts["__new__"]).toBe(prompt);
   });
 
   it("files unflushed keystrokes under the session they were typed in, never the one switched to", () => {

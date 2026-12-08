@@ -84,6 +84,9 @@ if [ "$mode" = "build" ]; then
 else
   echo "Image: ${MULTICA_BACKEND_IMAGE:-ghcr.io/multica-ai/multica-backend}:${MULTICA_IMAGE_TAG:-latest}"
 fi
+case ",${COMPOSE_PROFILES:-}," in
+  *,collab,*) echo "Live doc co-editing: on (collab service)" ;;
+esac
 echo ""
 echo "Log in: configure RESEND_API_KEY in .env for email codes,"
 echo "        or read the generated code from backend logs when Resend is unset."

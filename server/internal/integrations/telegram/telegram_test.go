@@ -202,21 +202,27 @@ func TestInboundGroupHumanReplyUsesCaptionAndHandlesNonText(t *testing.T) {
 		name   string
 		reply  *Message
 		wanted string
+		file   string // the quoted file carried for the resolver, if any
 	}{
 		{
 			name: "caption",
 			reply: &Message{MessageID: 9, From: &User{ID: 222, Username: "ada"},
-				Caption: "diagram caption", Photo: []any{struct{}{}},
+				Caption: "diagram caption", Photo: []PhotoSize{{FileID: "p1"}},
 			},
-			wanted: "diagram caption",
+			wanted: "[Image]\ndiagram caption",
+			file:   "p1",
 		},
 		{
-			name: "empty non-text",
+			name: "file without caption",
 			reply: &Message{MessageID: 9, From: &User{ID: 222, Username: "ada"},
-				Document: &struct {
-					FileName string `json:"file_name"`
-				}{FileName: "notes.txt"},
+				Document: &FileRef{FileID: "d1", FileName: "notes.txt"},
 			},
+			wanted: "[File: notes.txt]",
+			file:   "d1",
+		},
+		{
+			name:   "empty non-text",
+			reply:  &Message{MessageID: 9, From: &User{ID: 222, Username: "ada"}, Sticker: &struct{}{}},
 			wanted: "[empty or non-text message]",
 		},
 	} {
@@ -229,6 +235,14 @@ func TestInboundGroupHumanReplyUsesCaptionAndHandlesNonText(t *testing.T) {
 			if !ok || !msg.AddressedToBot || msg.CommandText != "inspect this" ||
 				!strings.Contains(msg.Text, "sender=\"ada\"") || !strings.Contains(msg.Text, tc.wanted) {
 				t.Fatalf("message = %+v", msg)
+			}
+			raw, _ := decodeTelegramRaw(msg)
+			file := ""
+			if len(raw.Media) == 1 {
+				file = raw.Media[0].FileID
+			}
+			if file != tc.file || len(raw.Media) > 1 {
+				t.Fatalf("media = %+v, want quoted file %q", raw.Media, tc.file)
 			}
 		})
 	}
@@ -611,7 +625,7 @@ func TestDispatchUnsupportedMediaInAddressedGroupPreservesTopicAndReply(t *testi
 	}
 	base := Message{
 		MessageID: 21, From: &User{ID: 3, FirstName: "U"}, Chat: Chat{ID: -42, Type: "supergroup"},
-		Photo: []any{struct{}{}}, IsTopicMessage: true, MessageThreadID: 8,
+		Sticker: &struct{}{}, IsTopicMessage: true, MessageThreadID: 8,
 	}
 	if err := c.dispatch(context.Background(), Update{UpdateID: 1, Message: &base}); err != nil {
 		t.Fatal(err)
@@ -619,8 +633,9 @@ func TestDispatchUnsupportedMediaInAddressedGroupPreservesTopicAndReply(t *testi
 	if len(got) != 0 {
 		t.Fatalf("unaddressed group media produced notice: %+v", got)
 	}
-	base.Caption = "@my_bot look"
-	base.CaptionEntities = []MessageEntity{{Type: "mention", Offset: 0, Length: 7}}
+	// A sticker cannot carry a caption, so replying to the bot is how it is
+	// addressed in a group.
+	base.ReplyToMessage = &Message{MessageID: 5, From: &User{ID: 999, IsBot: true}}
 	if err := c.dispatch(context.Background(), Update{UpdateID: 2, Message: &base}); err != nil {
 		t.Fatal(err)
 	}
@@ -710,5 +725,174 @@ func TestInboundBareControlKeepsSelectedXMLContext(t *testing.T) {
 				t.Fatalf("XML quote not preserved: %q", msg.Text)
 			}
 		}
+	}
+}
+
+func TestDispatchForwardsBareControlCommands(t *testing.T) {
+	ada := &User{ID: 111, FirstName: "Ada"}
+	bob := &User{ID: 222, FirstName: "Bob"}
+
+	cases := []struct {
+		name           string
+		chat           Chat
+		seedRecent     bool
+		text           string
+		entities       []MessageEntity
+		wantHandled    bool
+		wantCommand    string
+		wantText       string
+		wantForceFresh bool
+		wantRecent     bool
+	}{
+		{
+			name:        "private bare /new",
+			chat:        Chat{ID: 555, Type: "private"},
+			text:        "/new",
+			wantHandled: true,
+			wantCommand: "/new",
+			wantText:    "",
+		},
+		{
+			name:        "private /new with bot suffix",
+			chat:        Chat{ID: 555, Type: "private"},
+			text:        "/new@my_bot",
+			wantHandled: true,
+			wantCommand: "/new",
+			wantText:    "",
+		},
+		{
+			name:           "private bare /clear",
+			chat:           Chat{ID: 555, Type: "private"},
+			text:           "/clear",
+			wantHandled:    true,
+			wantCommand:    "/clear",
+			wantText:       "",
+			wantForceFresh: true,
+		},
+		{
+			name:           "private /clear with bot suffix",
+			chat:           Chat{ID: 555, Type: "private"},
+			text:           "/clear@my_bot",
+			wantHandled:    true,
+			wantCommand:    "/clear",
+			wantText:       "",
+			wantForceFresh: true,
+		},
+		{
+			name:        "group /new with bot suffix and recent context",
+			chat:        Chat{ID: -100200, Type: "supergroup"},
+			seedRecent:  true,
+			text:        "/new@my_bot",
+			entities:    []MessageEntity{{Type: "bot_command", Offset: 0, Length: len("/new@my_bot")}},
+			wantHandled: true,
+			wantCommand: "/new",
+			wantText:    "",
+		},
+		{
+			name:        "group @mention bare /new",
+			chat:        Chat{ID: -100200, Type: "supergroup"},
+			seedRecent:  true,
+			text:        "@my_bot /new",
+			entities:    []MessageEntity{{Type: "mention", Offset: 0, Length: len("@my_bot")}},
+			wantHandled: true,
+			wantCommand: "/new",
+			wantText:    "",
+		},
+		{
+			name:           "group bare /clear without recent context",
+			chat:           Chat{ID: -100200, Type: "supergroup"},
+			text:           "/clear@my_bot",
+			entities:       []MessageEntity{{Type: "bot_command", Offset: 0, Length: len("/clear@my_bot")}},
+			wantHandled:    true,
+			wantCommand:    "/clear",
+			wantText:       "",
+			wantForceFresh: true,
+		},
+		{
+			name:           "group bare /clear does not attach ambient recent context",
+			chat:           Chat{ID: -100200, Type: "supergroup"},
+			seedRecent:     true,
+			text:           "@my_bot /clear",
+			entities:       []MessageEntity{{Type: "mention", Offset: 0, Length: len("@my_bot")}},
+			wantHandled:    true,
+			wantCommand:    "/clear",
+			wantText:       "",
+			wantForceFresh: true,
+		},
+		{
+			name:           "group /clear with body still attaches ambient recent context",
+			chat:           Chat{ID: -100200, Type: "supergroup"},
+			seedRecent:     true,
+			text:           "@my_bot /clear check staging",
+			entities:       []MessageEntity{{Type: "mention", Offset: 0, Length: len("@my_bot")}},
+			wantHandled:    true,
+			wantCommand:    "/clear check staging",
+			wantForceFresh: true,
+			wantRecent:     true,
+		},
+		{
+			name:        "group bare @mention without command or text is still dropped",
+			chat:        Chat{ID: -100200, Type: "supergroup"},
+			text:        "@my_bot",
+			entities:    []MessageEntity{{Type: "mention", Offset: 0, Length: len("@my_bot")}},
+			wantHandled: false,
+		},
+	}
+
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			var seen []channel.InboundMessage
+			c := &telegramChannel{
+				botID:       999,
+				botUsername: "my_bot",
+				handler: func(_ context.Context, msg channel.InboundMessage) error {
+					seen = append(seen, msg)
+					return nil
+				},
+				logger: testLogger(),
+				recent: newRecentContextBuffer(DefaultRecentContextSize),
+			}
+			ctx := context.Background()
+			if tc.seedRecent {
+				if err := c.dispatch(ctx, Update{UpdateID: 1, Message: &Message{
+					MessageID: 1, From: bob, Chat: tc.chat, Text: "earlier group chatter",
+				}}); err != nil {
+					t.Fatal(err)
+				}
+				seen = nil
+			}
+			u := Update{UpdateID: 2, Message: &Message{
+				MessageID: 2, From: ada, Chat: tc.chat, Text: tc.text, Entities: tc.entities,
+			}}
+			if err := c.dispatch(ctx, u); err != nil {
+				t.Fatal(err)
+			}
+			if !tc.wantHandled {
+				if len(seen) != 0 {
+					t.Fatalf("expected drop, got %+v", seen)
+				}
+				return
+			}
+			if len(seen) != 1 {
+				t.Fatalf("handler calls = %d, want 1", len(seen))
+			}
+			got := seen[0]
+			if !got.AddressedToBot {
+				t.Fatalf("AddressedToBot = false, want true")
+			}
+			if got.CommandText != tc.wantCommand {
+				t.Fatalf("CommandText = %q, want %q", got.CommandText, tc.wantCommand)
+			}
+			if got.ForceFresh != tc.wantForceFresh {
+				t.Fatalf("ForceFresh = %v, want %v", got.ForceFresh, tc.wantForceFresh)
+			}
+			if tc.wantRecent {
+				if !strings.Contains(got.Text, "<recent_context") || !strings.Contains(got.Text, "check staging") {
+					t.Fatalf("Text = %q, want recent context and instruction body", got.Text)
+				}
+			} else if got.Text != tc.wantText {
+				t.Fatalf("Text = %q, want %q", got.Text, tc.wantText)
+			}
+		})
 	}
 }

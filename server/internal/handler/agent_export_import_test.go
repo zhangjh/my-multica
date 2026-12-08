@@ -293,8 +293,9 @@ func TestAgentImport_RestoresAgentSecretsAndSkills(t *testing.T) {
 	if err != nil {
 		t.Fatalf("load imported agent: %v", err)
 	}
-	if got := unmarshalCustomEnv(stored)["SECRET"]; got != "hunter2" {
-		t.Errorf("custom_env SECRET = %q, want hunter2", got)
+	gotEnv, _ := testHandler.agentCustomEnv(stored)
+	if gotEnv["SECRET"] != "hunter2" {
+		t.Errorf("custom_env SECRET = %q, want hunter2", gotEnv["SECRET"])
 	}
 	if !bytes.Contains(stored.McpConfig, []byte("https://x")) {
 		t.Errorf("mcp_config not restored: %s", stored.McpConfig)

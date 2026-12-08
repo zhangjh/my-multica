@@ -10,17 +10,21 @@ import (
 	"net/http/httptest"
 	"os"
 	"strings"
+	"sync"
 	"testing"
 	"time"
 
 	"github.com/golang-jwt/jwt/v5"
 	"github.com/gorilla/websocket"
 	"github.com/jackc/pgx/v5/pgxpool"
+	"github.com/redis/go-redis/v9"
 
 	"github.com/multica-ai/multica/server/internal/analytics"
 	"github.com/multica-ai/multica/server/internal/auth"
 	"github.com/multica-ai/multica/server/internal/events"
 	"github.com/multica-ai/multica/server/internal/realtime"
+	"github.com/multica-ai/multica/server/internal/service"
+	db "github.com/multica-ai/multica/server/pkg/db/generated"
 )
 
 var (
@@ -29,7 +33,21 @@ var (
 	testToken       string
 	testUserID      string
 	testWorkspaceID string
+
+	integrationSentCodesMu sync.Mutex
+	integrationSentCodes   = map[string]string{}
 )
+
+func lastIntegrationSentCode(t *testing.T, email string) string {
+	t.Helper()
+	integrationSentCodesMu.Lock()
+	code := integrationSentCodes[strings.ToLower(strings.TrimSpace(email))]
+	integrationSentCodesMu.Unlock()
+	if code == "" {
+		t.Fatalf("no verification code captured for %s", email)
+	}
+	return code
+}
 
 // jwtSecret is resolved at runtime via auth.JWTSecret() so it respects
 // the JWT_SECRET env var (set in .env) and stays in sync with the server.
@@ -71,7 +89,18 @@ func TestMain(m *testing.M) {
 
 	bus := events.New()
 	registerListeners(bus, hub)
-	router := NewRouter(pool, hub, bus, analytics.NoopClient{}, nil)
+	// Same wiring as main.go: HTTP writes through the test server log activity.
+	registerActivityListeners(bus, db.New(pool))
+	emailSvc := service.NewEmailService()
+	emailSvc.SetVerificationCodeSender(func(to, code string) error {
+		integrationSentCodesMu.Lock()
+		integrationSentCodes[strings.ToLower(strings.TrimSpace(to))] = code
+		integrationSentCodesMu.Unlock()
+		return nil
+	})
+	router, _ := NewRouterWithOptions(pool, hub, bus, analytics.NoopClient{}, nil, RouterOptions{
+		EmailService: emailSvc,
+	})
 	testServer = httptest.NewServer(router)
 
 	// Generate a JWT token directly for the test user
@@ -314,12 +343,19 @@ func TestSendCodeAndVerify(t *testing.T) {
 	}
 	resp.Body.Close()
 
-	// Read code from DB
-	var code string
-	err = testPool.QueryRow(ctx, `SELECT code FROM verification_code WHERE email = $1 ORDER BY created_at DESC LIMIT 1`, email).Scan(&code)
+	// Confirm plaintext code is not stored in DB and read delivered code from email hook.
+	var storedCode, storedHash string
+	err = testPool.QueryRow(ctx, `SELECT code, code_hash FROM verification_code WHERE email = $1 ORDER BY created_at DESC LIMIT 1`, email).Scan(&storedCode, &storedHash)
 	if err != nil {
-		t.Fatalf("failed to read code from DB: %v", err)
+		t.Fatalf("failed to read code row from DB: %v", err)
 	}
+	if storedCode != "" {
+		t.Fatalf("expected empty plaintext code column in DB, got %q", storedCode)
+	}
+	if storedHash == "" {
+		t.Fatal("expected non-empty code_hash in DB")
+	}
+	code := lastIntegrationSentCode(t, email)
 
 	// Step 2: Verify code
 	body, _ = json.Marshal(map[string]string{"email": email, "code": code})
@@ -380,12 +416,19 @@ func TestVerifyCodeNewUserHasNoWorkspace(t *testing.T) {
 	}
 	resp.Body.Close()
 
-	// Read code from DB
-	var code string
-	err = testPool.QueryRow(ctx, `SELECT code FROM verification_code WHERE email = $1 ORDER BY created_at DESC LIMIT 1`, email).Scan(&code)
+	// Confirm plaintext code is not stored in DB and read delivered code from email hook.
+	var storedCode, storedHash string
+	err = testPool.QueryRow(ctx, `SELECT code, code_hash FROM verification_code WHERE email = $1 ORDER BY created_at DESC LIMIT 1`, email).Scan(&storedCode, &storedHash)
 	if err != nil {
-		t.Fatalf("failed to read code from DB: %v", err)
+		t.Fatalf("failed to read code row from DB: %v", err)
 	}
+	if storedCode != "" {
+		t.Fatalf("expected empty plaintext code column in DB, got %q", storedCode)
+	}
+	if storedHash == "" {
+		t.Fatal("expected non-empty code_hash in DB")
+	}
+	code := lastIntegrationSentCode(t, email)
 
 	// Verify code
 	body, _ = json.Marshal(map[string]string{"email": email, "code": code})
@@ -423,6 +466,49 @@ func TestVerifyCodeNewUserHasNoWorkspace(t *testing.T) {
 
 	if len(workspaces) != 0 {
 		t.Fatalf("expected 0 workspaces for new user, got %d", len(workspaces))
+	}
+}
+
+func TestAuthRoutesFailClosedWhenRedisUnavailable(t *testing.T) {
+	brokenRedis := redis.NewClient(&redis.Options{
+		Addr:        "127.0.0.1:1",
+		DialTimeout: 50 * time.Millisecond,
+		ReadTimeout: 50 * time.Millisecond,
+		MaxRetries:  0,
+	})
+	defer brokenRedis.Close()
+
+	hub := realtime.NewHub()
+	go hub.Run()
+	bus := events.New()
+	emailSvc := service.NewEmailService()
+	emailSvc.SetVerificationCodeSender(func(to, code string) error { return nil })
+
+	router, _ := NewRouterWithOptions(testPool, hub, bus, analytics.NoopClient{}, brokenRedis, RouterOptions{
+		EmailService: emailSvc,
+	})
+	srv := httptest.NewServer(router)
+	defer srv.Close()
+
+	for _, tc := range []struct {
+		path    string
+		payload map[string]string
+	}{
+		{"/auth/send-code", map[string]string{"email": "redis-down@multica.ai"}},
+		{"/auth/verify-code", map[string]string{"email": "redis-down@multica.ai", "code": "123456"}},
+	} {
+		t.Run(tc.path, func(t *testing.T) {
+			body, _ := json.Marshal(tc.payload)
+			resp, err := http.Post(srv.URL+tc.path, "application/json", bytes.NewReader(body))
+			if err != nil {
+				t.Fatalf("POST %s failed: %v", tc.path, err)
+			}
+			defer resp.Body.Close()
+			if resp.StatusCode != http.StatusServiceUnavailable {
+				respBody, _ := io.ReadAll(resp.Body)
+				t.Fatalf("POST %s with unavailable Redis: expected 503, got %d: %s", tc.path, resp.StatusCode, respBody)
+			}
+		})
 	}
 }
 
@@ -1370,8 +1456,9 @@ func TestUnarchiveInboxRejectsForeignItem(t *testing.T) {
 	}
 }
 
-// An issue's inbox notifications are deduplicated per issue: opening the issue
-// marks only the NEWEST item read, leaving older siblings unread. The summary
+// An issue's inbox notifications are deduplicated per issue. Opening the issue
+// used to mark only the NEWEST item read, leaving older siblings unread, and
+// rows from then are still in the database (MUL-8618 reads them lazily). The summary
 // must mirror the inbox UI (issue is read when its newest item is read), so a
 // read-newest / unread-older issue must NOT light the switcher dot (MUL-3695).
 func TestInboxUnreadSummaryDedupesByIssue(t *testing.T) {
@@ -1518,21 +1605,8 @@ func TestWebSocketIntegration(t *testing.T) {
 	readJSON(t, resp, &issue)
 	issueID := issue["id"].(string)
 
-	// Read the WebSocket message
-	conn.SetReadDeadline(time.Now().Add(3 * time.Second))
-	_, msg, err := conn.ReadMessage()
-	if err != nil {
-		t.Fatalf("WebSocket read error: %v", err)
-	}
-
-	// Verify the message contains the issue event
-	var wsMsg map[string]any
-	if err := json.Unmarshal(msg, &wsMsg); err != nil {
-		t.Fatalf("failed to parse WebSocket message: %v", err)
-	}
-	if wsMsg["type"] != "issue:created" {
-		t.Fatalf("expected type 'issue:created', got '%s'", wsMsg["type"])
-	}
+	// Verify the broadcast carries the issue event
+	readWSMessageOfType(t, conn, "issue:created")
 
 	// Update the issue — should trigger another broadcast
 	resp = authRequest(t, "PUT", "/api/issues/"+issueID, map[string]any{
@@ -1540,29 +1614,36 @@ func TestWebSocketIntegration(t *testing.T) {
 	})
 	resp.Body.Close()
 
-	conn.SetReadDeadline(time.Now().Add(3 * time.Second))
-	_, msg, err = conn.ReadMessage()
-	if err != nil {
-		t.Fatalf("WebSocket read error on update: %v", err)
-	}
-	var updateMsg map[string]any
-	json.Unmarshal(msg, &updateMsg)
-	if updateMsg["type"] != "issue:updated" {
-		t.Fatalf("expected type 'issue:updated', got '%s'", updateMsg["type"])
-	}
+	readWSMessageOfType(t, conn, "issue:updated")
 
 	// Delete the issue — should trigger another broadcast
 	resp = authRequest(t, "DELETE", "/api/issues/"+issueID, nil)
 	resp.Body.Close()
 
-	conn.SetReadDeadline(time.Now().Add(3 * time.Second))
-	_, msg, err = conn.ReadMessage()
-	if err != nil {
-		t.Fatalf("WebSocket read error on delete: %v", err)
-	}
-	var deleteMsg map[string]any
-	json.Unmarshal(msg, &deleteMsg)
-	if deleteMsg["type"] != "issue:deleted" {
-		t.Fatalf("expected type 'issue:deleted', got '%s'", deleteMsg["type"])
+	readWSMessageOfType(t, conn, "issue:deleted")
+}
+
+// readWSMessageOfType reads frames until one of the wanted type arrives. The
+// activity listeners are wired like production, so an activity:created frame
+// for the same write can land before or after the issue event itself.
+func readWSMessageOfType(t *testing.T, conn *websocket.Conn, wantType string) map[string]any {
+	t.Helper()
+	deadline := time.Now().Add(3 * time.Second)
+	for {
+		conn.SetReadDeadline(deadline)
+		_, msg, err := conn.ReadMessage()
+		if err != nil {
+			t.Fatalf("WebSocket read error waiting for %s: %v", wantType, err)
+		}
+		var wsMsg map[string]any
+		if err := json.Unmarshal(msg, &wsMsg); err != nil {
+			t.Fatalf("failed to parse WebSocket message: %v", err)
+		}
+		if wsMsg["type"] == wantType {
+			return wsMsg
+		}
+		if wsMsg["type"] != "activity:created" {
+			t.Fatalf("expected type '%s', got '%s'", wantType, wsMsg["type"])
+		}
 	}
 }

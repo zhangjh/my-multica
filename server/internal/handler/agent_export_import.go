@@ -277,7 +277,7 @@ func (h *Handler) ExportAgents(w http.ResponseWriter, r *http.Request) {
 		}
 		// Owner/admin can read every plaintext secret in the workspace, so an
 		// export never carries a redaction note.
-		entry.CustomEnv = unmarshalCustomEnv(*a)
+		entry.CustomEnv, _ = h.agentCustomEnv(*a)
 		if len(entry.CustomEnv) == 0 {
 			entry.CustomEnv = nil
 		}
@@ -482,7 +482,7 @@ func (h *Handler) ImportAgents(w http.ResponseWriter, r *http.Request) {
 			continue
 		}
 		res.Runtime = uuidToString(rt.ID)
-		if !canUseRuntimeForAgent(member, rt) {
+		if !h.canUseRuntimeForAgent(r, member, rt) {
 			res.Status = "failed"
 			res.Error = "this runtime is private; only its owner can create agents on it"
 			results = append(results, res)

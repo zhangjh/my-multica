@@ -12,3 +12,9 @@ services:
         VERSION: ${VERSION:-dev}
         COMMIT: ${COMMIT:-unknown}
         DATE: ${DATE:-unknown}
+
+  collab:
+    image: multica-collab:dev
+    build:
+      context: .
+      dockerfile: Dockerfile.collab

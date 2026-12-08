@@ -34,6 +34,10 @@ export interface Comment {
   resolved_at: string | null;
   resolved_by_type: CommentAuthorType | null;
   resolved_by_id: string | null;
+  /** Pinned to the top of the issue (MUL-10636). Older servers omit these. */
+  pinned_at?: string | null;
+  pinned_by_type?: CommentAuthorType | null;
+  pinned_by_id?: string | null;
   source_task_id?: string | null;
   // The quick action that produced this comment (MUL-5465). A quick action
   // posts an ORDINARY comment and marks it with this id; the collapsed card
@@ -47,24 +51,35 @@ export interface Comment {
   // Per-target result of every explicit @agent / @squad mention in this comment
   // (MUL-4525 §2). Present only on create/edit responses; older servers omit it.
   trigger_outcomes?: CommentTriggerOutcome[];
-  agent_deliveries?: CommentAgentDelivery[];
+  /** Every running turn this comment steered, one receipt per run. */
+  supplements?: CommentSupplementReceipt[];
+  /** Mirrors the first receipt; servers that predate `supplements` send only these. */
+  supplement_task_id?: string;
+  supplement_status?: "pending" | "delivering" | "delivered" | "failed";
+  supplement_failure_reason?: string;
+  supplement_delivered_at?: string;
 }
 
-export interface CommentAgentDelivery {
-  agent_id: string;
-  agent_name: string;
-  status: "pending" | "delivered" | "follow_up" | string;
-  delivered_at?: string | null;
+export type CommentSupplementStatus = "pending" | "delivering" | "delivered" | "failed";
+
+/** Delivery receipt of a comment that steered one agent's running turn. */
+export interface CommentSupplementReceipt {
+  task_id: string;
+  agent_id?: string;
+  status: CommentSupplementStatus;
+  failure_reason?: string;
+  delivered_at?: string;
 }
 
 // The domain result of one explicitly-mentioned trigger target. Success-shaped
-// statuses (queued/coalesced/deferred) mean the mention was handled; `blocked`
+// statuses (queued/coalesced/deferred/steered) mean the mention was handled;
+// `steered` means the comment went into the target's running turn. `blocked`
 // means it was refused with an enumeration-safe reason_code.
 export type CommentTriggerStatus =
   | "queued"
   | "coalesced"
   | "deferred"
-  | "steering"
+  | "steered"
   | "blocked";
 
 export interface CommentTriggerOutcome {
@@ -85,7 +100,6 @@ export interface CommentTriggerPreviewAgent {
   avatar_url?: string;
   source: CommentTriggerSource | string;
   reason: string;
-  delivery?: "current_run" | "follow_up" | string;
 }
 
 export interface CommentTriggerPreview {

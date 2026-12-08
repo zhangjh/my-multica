@@ -9,7 +9,13 @@
     "of_total": "{{visible}} sur {{total}}",
     "list_load_failed": "Impossible de charger les agents",
     "list_load_failed_default": "Une erreur est survenue lors de la récupération de la liste des agents.",
-    "try_again": "Réessayer"
+    "try_again": "Réessayer",
+    "search": "Rechercher des agents",
+    "scope_title": {
+      "mine": "Mes agents",
+      "all": "Tous les agents",
+      "archived": "Agents archivés"
+    }
   },
   "scope": {
     "mine": "Les miens",
@@ -45,7 +51,15 @@
   },
   "empty": {
     "title": "Aucun agent pour l'instant",
-    "description": "Créez un agent, puis assignez-lui des tâches."
+    "description": "Créez un agent, puis assignez-lui des tâches.",
+    "setup": {
+      "label": "Étapes de configuration",
+      "runtime": "Connecter un runtime",
+      "agent": "Créer un agent",
+      "issue": "Lui assigner une tâche",
+      "done": "(fait)",
+      "connect_runtime": "Connecter"
+    }
   },
   "no_matches": {
     "title": "Aucune correspondance",
@@ -107,7 +121,6 @@
     "archive": "Archiver",
     "set_access": "Définir la portée d'accès",
     "set_access_dialog_title": "Définir la portée d'accès",
-    "set_access_applies_to": "S'applique à {{count}} agents.",
     "set_access_skipped": "{{count}} ignorés (dont vous n'êtes pas propriétaire).",
     "set_access_dialog_confirm": "Appliquer",
     "set_access_bulk_partial": "Appliqué à {{succeeded}} ; {{failed}} en échec (conservés dans leur état actuel).",
@@ -134,7 +147,10 @@
     "archive_dialog_title": "Archiver « {{name}} » ?",
     "archive_dialog_description": "L'agent ne pourra plus être assigné ni mentionné, et ses exécutions actives seront annulées. Tout l'historique sera conservé et vous pourrez le restaurer plus tard.",
     "archive_dialog_cancel": "Annuler",
-    "archive_dialog_confirm": "Archiver"
+    "archive_dialog_confirm": "Archiver",
+    "archive_dialog_mika_note": " L'invite « Commencer avec Mika » ne réapparaîtra pas tant que Mika n'est pas restaurée.",
+    "set_access_applies_to_one": "S'applique à {{count}} agent.",
+    "set_access_applies_to_other": "S'applique à {{count}} agents."
   },
   "detail": {
     "back_to_agents": "Agents",
@@ -166,7 +182,12 @@
     "runtime_required_toast": "Associez un runtime avant d'exécuter cet agent.",
     "assign_work": "Assigner du travail",
     "more_actions_aria": "Actions de l'agent",
-    "updated": "Mis à jour {{when}}"
+    "updated": "Mis à jour {{when}}",
+    "settings": "Paramètres",
+    "copy_link": "Copier le lien",
+    "copy_id": "Copier l'ID de l'agent",
+    "link_copied_toast": "Lien copié",
+    "id_copied_toast": "ID de l'agent copié"
   },
   "inspector": {
     "section_profile": "Profil",
@@ -199,7 +220,8 @@
     "edit_description_title": "Modifier la description",
     "description_placeholder": "Que fait cet agent ?",
     "save": "Enregistrer",
-    "cancel": "Annuler"
+    "cancel": "Annuler",
+    "qoder_execution_note": "Le modèle, les outils et les skills se configurent sur l’agent dans Qoder Cloud Agents."
   },
   "overview": {
     "agent_context": "Agent",
@@ -282,7 +304,8 @@
     "discard_dialog_title": "Abandonner les modifications non enregistrées ?",
     "discard_dialog_description": "Cet onglet contient des modifications non enregistrées. Les quitter maintenant les abandonnera.",
     "discard_keep": "Continuer à modifier",
-    "discard_confirm": "Abandonner les modifications"
+    "discard_confirm": "Abandonner les modifications",
+    "qoder_agent": "Qoder Cloud Agents"
   },
   "creation_studio": {
     "title": "Créer un agent",
@@ -355,7 +378,9 @@
       "prompt_assistant": "Aider notre équipe à planifier et rédiger des projets",
       "thinking": "Mise à jour du brouillon…",
       "placeholder": "Décrivez l'agent dont vous avez besoin…",
-      "send": "Envoyer le message"
+      "send": "Envoyer le message",
+      "draft_parse_failed": "Cette réponse n’a pas permis de remplir le formulaire. Demandez à l’agent de générer à nouveau le brouillon ou remplissez le formulaire manuellement.",
+      "conversation_tab": "Conversation"
     },
     "live_draft": "Configuration de l'agent",
     "live_draft_hint": "Vous pouvez modifier le brouillon directement.",
@@ -375,7 +400,79 @@
       "discard_title": "Abandonner ce brouillon ?",
       "discard_cancel": "Continuer à modifier",
       "banner": "Vous avez {{count}} brouillon(s) inachevé(s)",
-      "pick_hint": "Choisissez-en un pour continuer."
+      "pick_hint": "Choisissez-en un pour continuer.",
+      "banner_one": "Vous avez {{count}} brouillon non terminé",
+      "banner_other": "Vous avez {{count}} brouillon(s) inachevé(s)"
+    },
+    "create_agent": "Créer l'agent",
+    "close": "Fermer",
+    "steps": {
+      "runtime": "Choisir le runtime",
+      "configure": "Configurer",
+      "done": "Terminé",
+      "aria": "Étapes de création de l'agent",
+      "progress": "Étape {{current}} sur {{total}}"
+    },
+    "configure_title": "Configurer l'agent",
+    "ask_ai": "Laisser l'IA rédiger",
+    "change_runtime": "Changer",
+    "runtime_label": "Runtime",
+    "runtime_loading": "Chargement du runtime…",
+    "runtime_missing": "Ce runtime n'est plus disponible.",
+    "cloud_fields_note": "Les Skills, le MCP et les amorces de conversation ne sont disponibles que sur les runtimes locaux et distants.",
+    "done": {
+      "loading": "Finalisation…",
+      "title": "{{name}} est prêt",
+      "runs_on": "S'exécute sur {{runtime}}",
+      "joined_squad": "Ajouté à l'escouade {{squad}}",
+      "next": "Et ensuite",
+      "assign_title": "Lui confier une première tâche",
+      "mention_title": "Le mentionner dans un ticket",
+      "squad_title": "L'ajouter à une escouade",
+      "open_squad_title": "Ouvrir {{squad}}",
+      "open_agent": "Ouvrir l'agent",
+      "back_to_list": "Retour aux agents"
+    },
+    "runtime_step": {
+      "title": "Où cet agent doit-il s'exécuter ?",
+      "search_placeholder": "Rechercher des runtimes ou des machines",
+      "groups": {
+        "machines": "Machines",
+        "cloud": "Services cloud"
+      },
+      "this_machine": "Cette machine",
+      "owner_you": "Vous",
+      "custom_badge": "Personnalisé",
+      "web_local_title": "Utilisez les runtimes de cet ordinateur avec l'application de bureau",
+      "download_desktop": "Télécharger l'application de bureau",
+      "harness_count_one": "{{count}} runtime",
+      "harness_count_other": "{{count}} runtimes",
+      "local_starting": "Démarrage du démon local…",
+      "local_empty_title": "Aucun CLI d'agent trouvé sur cette machine",
+      "local_empty_hint": "Installez une CLI comme Claude Code ou Codex et elle apparaîtra ici.",
+      "more_harnesses_one": "{{count}} de plus : {{names}}",
+      "more_harnesses_other": "{{count}} de plus : {{names}}",
+      "add_remote": "Connecter une machine",
+      "hidden_remote_one": "{{count}} autre machine n'est utilisable que par son propriétaire",
+      "hidden_remote_other": "{{count}} autres machines ne sont utilisables que par leur propriétaire",
+      "remote_warning": "Les tâches s'exécutent sur la machine de {{owner}}, y lisent et écrivent des fichiers, et l'usage est imputé au compte de {{owner}}.",
+      "no_match": "Aucun résultat pour « {{query}} »",
+      "hosted_by": "Par {{vendor}}",
+      "coming_soon": "Bientôt disponible",
+      "qoder_status": {
+        "not_configured": "Non connecté",
+        "starting": "Démarrage",
+        "ready": "Connecté",
+        "error": "Erreur",
+        "stopped": "En pause"
+      },
+      "connect": "Connecter",
+      "settings": "Paramètres",
+      "member_connect": "Demandez à un admin de le connecter",
+      "member_fix": "Demandez à un admin de corriger",
+      "footer_selected": "Sélection :",
+      "cancel": "Annuler",
+      "next": "Suivant"
     }
   },
   "create_dialog": {
@@ -454,13 +551,22 @@
     "incomplete": "Complétez ou supprimez chaque suggestion avant d'enregistrer.",
     "remove": "Supprimer la suggestion {{number}}",
     "preview_label": "Aperçu d'une nouvelle discussion",
-    "preview_defaults": "Voici les suggestions par défaut. Ajoutez une suggestion ci-dessus pour remplacer les trois."
+    "preview_defaults": "Voici les suggestions par défaut. Ajoutez une suggestion ci-dessus pour remplacer les trois.",
+    "create_hint": "Facultatif. Affichées dans une nouvelle discussion avec cet agent.",
+    "edit": "Modifier la suggestion {{number}}",
+    "remove_short": "Supprimer",
+    "done": "Terminé",
+    "untitled": "Suggestion sans titre",
+    "customize": "Personnaliser",
+    "defaults_summary_one": "{{count}} suggestion intégrée utilisée",
+    "defaults_summary_other": "{{count}} suggestions intégrées utilisées"
   },
   "tab_body": {
     "common": {
       "save": "Enregistrer",
       "add": "Ajouter",
-      "unsaved_changes": "Modifications non enregistrées"
+      "unsaved_changes": "Modifications non enregistrées",
+      "discard": "Annuler les modifications"
     },
     "instructions": {
       "intro": "Définissez le prompt système utilisé à chaque exécution. Markdown est pris en charge.",
@@ -472,7 +578,13 @@
       "system_layer_hide": "Masquer",
       "workspace_notes_label": "Notes de l'espace de travail",
       "workspace_notes_intro": "Ajoutez ci-dessous le contexte et les préférences de votre équipe. Ils s'appliquent par-dessus les instructions que Multica maintient pour cet agent. Le Markdown est pris en charge.",
-      "workspace_notes_placeholder": "Ajoutez le contexte que cet agent doit toujours avoir.\n\n# Exemple\nNotre dépôt principal est github.com/acme/platform.\nRédige les tâches en anglais même quand nous discutons en français.\nNous ne déployons pas le vendredi."
+      "workspace_notes_placeholder": "Ajoutez le contexte que cet agent doit toujours avoir.\n\n# Exemple\nNotre dépôt principal est github.com/acme/platform.\nRédige les tâches en anglais même quand nous discutons en français.\nNous ne déployons pas le vendredi.",
+      "mode_aria": "Mode de l'éditeur",
+      "mode_write": "Écrire",
+      "mode_preview": "Aperçu",
+      "preview_empty": "Rien à prévisualiser pour l'instant.",
+      "char_count_one": "{{count}} caractère",
+      "char_count_other": "{{count}} caractères"
     },
     "env": {
       "intro_readonly": "Injectées dans le processus de l'agent au lancement. Seuls les propriétaires et administrateurs de l'espace de travail peuvent lire ou modifier les valeurs ; chaque affichage et chaque modification sont consignés dans le journal d'audit de l'espace de travail.",
@@ -503,7 +615,8 @@
       "reveal_action": "Afficher et modifier",
       "revealing": "Affichage…",
       "reveal_failed_toast": "Échec du chargement des valeurs d'environnement",
-      "empty_editable": "Aucune variable d’environnement configurée."
+      "empty_editable": "Aucune variable d’environnement configurée.",
+      "bulk_invalid_key_toast": "L'édition groupée n'accepte que des noms comme API_KEY — modifiez « {{key}} » en ligne"
     },
     "custom_args": {
       "intro": "Ajoutez des arguments CLI transmis au démarrage de cet agent.",
@@ -655,7 +768,10 @@
       "tls_label": "Utiliser TLS",
       "tls_hint": "Composer en https:// plutôt qu'en http://",
       "saved_toast": "Configuration de routage enregistrée",
-      "save_failed_toast": "Échec de l'enregistrement de la configuration de routage"
+      "save_failed_toast": "Échec de l'enregistrement de la configuration de routage",
+      "model_override_label": "Surcharge du modèle sous-jacent",
+      "model_override_hint": "S'applique à toutes les exécutions prises en charge par cet agent jusqu'à modification ou effacement. Videz ce champ pour utiliser le modèle lié à l'agent OpenClaw sélectionné, sans changer son identité.",
+      "model_override_placeholder": "openrouter/@preset/agent-reasoning"
     },
     "skills": {
       "assigned_title": "Assignés à l'agent",
@@ -757,7 +873,26 @@
       "cancel_failed_toast": "Échec de l'annulation de l'exécution",
       "started_prefix": "Démarrée {{when}}",
       "dispatched_prefix": "Envoyée {{when}}",
-      "queued_prefix": "Mise en file d'attente {{when}}"
+      "queued_prefix": "Mise en file d'attente {{when}}",
+      "source_doc": "Document",
+      "source_doc_comment": "Commentaire de document"
+    },
+    "connected_apps": {
+      "loading": "Chargement des apps…",
+      "load_failed": "Impossible de charger les apps de cet agent.",
+      "empty": "Aucune app connectée disponible.",
+      "level": "Portée du compte",
+      "team_admin_only": "Seuls les admins de l'espace peuvent donner un compte d'équipe à un agent.",
+      "team_shared_warning": "Toute personne pouvant exécuter cet agent peut utiliser ce compte d’équipe par son intermédiaire.",
+      "manage_link": "Gérer les comptes dans Apps → Comptes",
+      "save_failed_toast": "Échec de l'enregistrement, veuillez réessayer",
+      "team_help": "Compte partagé de l’espace de travail, connecté par les administrateurs.",
+      "personal_help": "Chaque exécution utilise le compte de la personne qui la déclenche. Chacun doit connecter son compte.",
+      "available_accounts": "Disponible : {{accounts}}",
+      "enable": "Activer {{app}}",
+      "account_for": "Compte pour {{app}}",
+      "connect_hint": "Vous ne trouvez pas l’app souhaitée ? Connectez un compte dans les paramètres.",
+      "available_personal": "Votre compte"
     }
   },
   "char_counter": {
@@ -805,7 +940,12 @@
     "public_group": "Accès public",
     "owner_only_readonly": "Seul le propriétaire de l'agent peut modifier qui peut l'exécuter.",
     "members_empty": "Aucun membre de l'espace de travail à choisir",
-    "composio_switch_hint": "Attention — cet agent a des applications Composio activées. Le partager permet à toute personne y ayant accès d'utiliser ces applications via cet agent."
+    "composio_switch_hint": "Attention — cet agent a des applications Composio activées. Le partager permet à toute personne y ayant accès d'utiliser ces applications via cet agent.",
+    "trigger_members_count_one": "{{count}} personne",
+    "trigger_members_count_other": "{{count}} personnes",
+    "run_logs_title": "Journaux d'exécution",
+    "restrict_tool_details_label": "Restreindre les détails des outils",
+    "restrict_tool_details_desc": "Seuls le propriétaire de l'agent et les administrateurs de l'espace de travail peuvent voir les entrées et sorties des outils dans ses exécutions. Les autres voient quels outils ont été lancés et leur durée."
   },
   "profile_card": {
     "unavailable": "Agent indisponible",
@@ -911,7 +1051,63 @@
     "tool_kind_command": "Commandes",
     "tool_kind_write": "Modifications",
     "tool_kind_read": "Lectures",
-    "tool_kind_misc": "Autres"
+    "tool_kind_misc": "Autres",
+    "trigger_text": "Déclencheur",
+    "trigger_doc_comment": "Depuis un commentaire de document",
+    "purge_log": "Effacer le journal de l'exécution",
+    "purge_confirm_title": "Effacer le journal de cette exécution ?",
+    "purge_confirm_body": "Chaque étape, les entrées et sorties des outils et la sortie finale de l'agent sont supprimées pour tout le monde. Le statut, la durée et la consommation de l'exécution sont conservés. Cette action est irréversible.",
+    "purge_confirm_action": "Effacer le journal",
+    "purge_cancel": "Annuler",
+    "purge_done": "Journal de l'exécution effacé",
+    "purge_failed": "Impossible d'effacer le journal de l'exécution",
+    "purged_by": "Journal effacé par {{name}} · {{time}}",
+    "kind_text": "Agent",
+    "trigger_wakeup": "Réveil",
+    "context_receipt_title": "Contexte reçu",
+    "context_receipt_summary_one": "{{count}} source",
+    "context_receipt_summary_other": "{{count}} sources",
+    "context_receipt_model": "Modèle",
+    "context_receipt_session": "Session",
+    "context_receipt_session_resumed": "Session précédente reprise (son historique est aussi dans le contexte)",
+    "context_receipt_session_new": "Nouvelle session",
+    "context_receipt_session_fresh_retry": "Nouvelle session après le refus de la reprise",
+    "context_receipt_mcp": "Serveurs MCP",
+    "context_receipt_mcp_none": "Aucun",
+    "context_receipt_warning": "{{source}} : {{status}}",
+    "context_receipt_col_source": "Source",
+    "context_receipt_col_size": "Taille",
+    "context_receipt_col_delivery": "Transmis via",
+    "context_receipt_col_load": "Chargé",
+    "context_receipt_same_as_brief": "Comme les instructions d'exécution",
+    "context_receipt_footnote": "Enregistré par le daemon avant le démarrage de l’agent. Seuls les tailles et les hachages courts sont conservés, jamais le contenu. « Vérifié » signifie que le chargement du fichier a été testé avec cette version du runtime. La taille et le hachage des skills couvrent le paquet écrit complet ; les octets des fichiers ne disent pas ce que le modèle a lu.",
+    "context_source_runtime_brief": "Instructions d'exécution",
+    "context_source_agent_instructions": "Instructions de l'agent",
+    "context_source_project_description": "Description du projet",
+    "context_source_existing_instructions": "Instructions du dépôt",
+    "context_source_task_prompt": "Prompt du tour",
+    "context_source_skill": "Skill : {{name}}",
+    "context_delivery_file": "Fichier",
+    "context_delivery_inline": "Prompt système",
+    "context_delivery_prompt": "Entrée du tour",
+    "context_delivery_embedded": "Dans les instructions d'exécution",
+    "context_delivery_none": "Aucun canal",
+    "context_load_delivered": "Transmis",
+    "context_load_verified": "Vérifié",
+    "context_load_verified_other_version": "Vérifié en {{version}} seulement",
+    "context_load_unverified": "Non vérifié",
+    "context_load_not_delivered": "Non transmis",
+    "context_receipt_direct_bytes": "Entrée directe : {{size}}",
+    "context_receipt_file_bytes": "Fichiers sur disque : {{size}}",
+    "context_receipt_package": "Paquet",
+    "context_receipt_instruction_file_bytes": "Fichiers d’instructions : {{size}}",
+    "context_receipt_skill_package_bytes": "Paquets de skills : {{size}}",
+    "context_receipt_other_file_bytes": "Autres fichiers : {{size}}",
+    "tool_details_hidden_value": "Masqué",
+    "tool_details_hidden_title": "L'entrée et la sortie de l'outil sont masquées",
+    "tool_details_hidden_body": "Seuls le propriétaire de cet agent et les administrateurs de l'espace de travail peuvent les voir.",
+    "tool_details_hidden_toolbar": "Détails des outils masqués",
+    "tool_details_restricted_toolbar": "Détails des outils visibles par le propriétaire et les administrateurs uniquement"
   },
   "task_failure": {
     "cancelled_by_system": "Annulée par le système",
@@ -952,7 +1148,12 @@
       "agent_error": "Erreur d'exécution de l'agent",
       "codex_semantic_inactivity": "Délai d'inactivité sémantique de Codex dépassé",
       "manual": "Annulée par l'utilisateur",
-      "user_cancelled": "Annulée par l'utilisateur"
+      "user_cancelled": "Annulée par l'utilisateur",
+      "runtime_access_revoked": "Accès au runtime révoqué",
+      "cleanup_unconfirmed": "Impossible de confirmer l'arrêt du processus de l'agent",
+      "cleanup_blocked": "Exécution précédente peut-être en cours ; relancez",
+      "agent_error_provider_content_filter": "Bloqué par le filtre de contenu du fournisseur",
+      "local_directory_missing": "Le dossier local du projet n'existe plus"
     }
   },
   "last_active": {
@@ -1028,5 +1229,89 @@
     "import_status_failed": "Échoué",
     "import_error": "Échec de l'importation : {{message}}",
     "import_cancel": "Annuler"
+  },
+  "sections": {
+    "runs_count_one": "{{count}} exécution",
+    "runs_count_other": "{{count}} exécutions",
+    "recent_this_week_one": "{{count}} cette semaine",
+    "recent_this_week_other": "{{count}} cette semaine",
+    "view_all": "Tout afficher",
+    "open": "Ouvrir",
+    "edit": "Modifier",
+    "add": "Ajouter",
+    "manage": "Gérer",
+    "instructions_empty": "Aucune instruction pour l'instant."
+  },
+  "panel": {
+    "status": "Statut",
+    "runs_7d": "Exécutions (7 j)",
+    "edit_access_aria": "Accès : {{value}}. Modifier l'accès",
+    "all_settings": "Tous les paramètres",
+    "apps": "Apps",
+    "apps_needs_account_one": "{{count}} requiert votre compte",
+    "apps_needs_account_other": "{{count}} requièrent votre compte",
+    "apps_count_one": "{{count}} app",
+    "apps_count_other": "{{count}} apps",
+    "apps_none": "Aucune",
+    "apps_aria": "Apps : {{value}}. Afficher les apps"
+  },
+  "intro": {
+    "title": "Recrutez votre premier coéquipier IA",
+    "description": "Les agents prennent des tâches comme un membre de l'équipe : ils travaillent sur votre runtime avec Claude Code, Codex et d'autres outils, puis livrent dans les commentaires.",
+    "slides": {
+      "describe": {
+        "title": "Décrivez son rôle en une phrase",
+        "description": "Décrivez la mission, choisissez un runtime et un modèle, puis créez-le. Modifiez ses instructions ou ajoutez des skills quand vous voulez."
+      },
+      "assign": {
+        "title": "Confiez-lui du travail comme à un collègue",
+        "description": "Choisissez-le comme responsable de n'importe quelle tâche. Il s'y met tout seul, sans surveillance."
+      },
+      "deliver": {
+        "title": "Suivez son travail, recevez le résultat en commentaire",
+        "description": "Chaque étape est visible pendant l'exécution. Une fois terminé, il publie le résultat et la PR sur la tâche."
+      }
+    },
+    "art": {
+      "prompt": "Relire les PR frontend en priorité pour l'accessibilité et les performances, et publier les conclusions en commentaire de PR.",
+      "issue_title": "Mise en page de la page tarifs cassée sur mobile",
+      "comment": "Corrigé : sous 375px, les cartes tarifs passent sur une colonne. PR ouverte, tests au vert.",
+      "step_read": "Lecture de {{file}}"
+    }
+  },
+  "apps_section": {
+    "title": "Apps",
+    "empty": "Cet agent n'utilise encore aucune app.",
+    "connect_yours": "Connecter le vôtre",
+    "reconnect": "Reconnecter",
+    "connect_team": "Connecter un compte d'équipe",
+    "acts_as_team": "Agit avec le compte d'équipe",
+    "acts_as_starter": "Agit avec le compte de la personne qui lance l'exécution"
+  },
+  "add_app_dialog": {
+    "title": "Ajouter une app à {{agent}}",
+    "description": "Une app avec compte personnel utilise le compte de la personne qui lance l'agent : vous pouvez donc l'ajouter sans avoir votre propre compte.",
+    "search_one": "Rechercher parmi {{count}} app",
+    "search_other": "Rechercher parmi {{count}} apps",
+    "search_label": "Rechercher une app",
+    "curated": "Sélection",
+    "recommended_team": "Souvent un compte d'équipe",
+    "recommended_personal": "Souvent un compte personnel",
+    "team_connected": "Compte d'équipe connecté",
+    "add": "Ajouter",
+    "add_aria": "Ajouter {{app}}",
+    "empty": "Aucune app ne correspond.",
+    "load_failed": "Impossible de charger les apps.",
+    "added_toast": "{{app}} ajoutée à {{agent}}."
+  },
+  "app_requests": {
+    "title_adds_app": "{{agent}} veut utiliser {{app}}",
+    "new_app": "Nouvelle app pour cet agent",
+    "adds_app_note": "Répondre ajoute {{app}} à {{agent}} pour les prochaines exécutions.",
+    "add_to_agent": "Ajouter {{app}} à {{agent}}"
+  },
+  "lifecycle": {
+    "danger_zone": "Zone de danger",
+    "restore_label": "Restaurer l'agent"
   }
 }
