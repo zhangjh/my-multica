@@ -84,7 +84,12 @@
     "workflow_usage_other": "Используется в {{count}} рабочего процесса",
     "workflow_usage_none": "Не используется в рабочих процессах",
     "workflow_usage_few": "Используется в {{count}} рабочих процессах",
-    "workflow_usage_many": "Используется в {{count}} рабочих процессах"
+    "workflow_usage_many": "Используется в {{count}} рабочих процессах",
+    "built_in_dialog": {
+      "confirm": "Got it",
+      "title": "Built-in status cannot be changed",
+      "description": "Built-in statuses are used by Multica and cannot be edited or archived. You can still change their order within the category."
+    }
   },
   "quick_actions": {
     "title": "Быстрые действия",
@@ -195,7 +200,17 @@
       "quick": "Создание с агентом",
       "manual": "Ручное создание",
       "unsupported": "Недоступно при создании с агентом"
-    }
+    },
+    "issue_title": "Issue creation",
+    "device_hint": "Saved on this device.",
+    "issue_scope": "These preferences apply to this workspace on this device. They only change which fields you see when creating an issue.",
+    "theme": {
+      "light": "Light",
+      "title": "Theme",
+      "system": "System",
+      "dark": "Dark"
+    },
+    "general_title": "General"
   },
   "appearance": {
     "reset": "Сбросить настройки",
@@ -627,7 +642,8 @@
     "floating_hint": "Показывать кнопку плавающего чата на каждой странице.",
     "ask_agent_label": "Агент для «Спросить Multica»",
     "ask_agent_hint": "Агент, с которым начинается новый чат из нижней панели в этом рабочем пространстве.",
-    "ask_agent_last_used": "Последний использованный"
+    "ask_agent_last_used": "Последний использованный",
+    "floating_title": "Floating window"
   },
   "issue": {
     "opening": {
@@ -646,7 +662,9 @@
       "project": "Проект",
       "due_date": "Срок выполнения",
       "start_date": "Дата начала"
-    }
+    },
+    "quick_create_title": "Create with agent toolbar fields",
+    "manual_create_title": "Manual create toolbar fields"
   },
   "mcp": {
     "description": "После добавления сервера назначьте его на вкладке MCP агента.",
@@ -675,7 +693,9 @@
     "removed_toast": "Общий MCP-сервер удалён",
     "save_failed_toast": "Не удалось сохранить общий MCP-сервер",
     "rename_failed_toast": "Не удалось переименовать общий MCP-сервер",
-    "remove_failed_toast": "Не удалось удалить общий MCP-сервер"
+    "remove_failed_toast": "Не удалось удалить общий MCP-сервер",
+    "admin_only_note": "Only workspace owners and admins can change the shared MCP servers.",
+    "title": "MCP"
   },
   "page": {
     "title": "Настройки",
@@ -702,7 +722,10 @@
       "code": "Код",
       "channels": "Мессенджеры",
       "workflows": "Рабочие процессы",
-      "voice_input": "Голосовой ввод"
+      "voice_input": "Голосовой ввод",
+      "integrations": "Integrations",
+      "repositories": "Repositories",
+      "chat": "Chat"
     },
     "groups": {
       "personal": "Личное",
@@ -719,7 +742,9 @@
     "search_results_other": "{{count}} результата",
     "admin_only": "Изменить это могут только владельцы и администраторы",
     "search_results_few": "{{count}} результата",
-    "search_results_many": "{{count}} результатов"
+    "search_results_many": "{{count}} результатов",
+    "my_account": "My Account",
+    "device_scope": "This device"
   },
   "plugins": {
     "title": "Плагины",
@@ -812,7 +837,9 @@
       "installed_version": "Используется",
       "review_install": "Проверить и установить",
       "review_upgrade": "Проверить и обновить"
-    }
+    },
+    "read_only": "Read-only access",
+    "read_only_description": "Workspace owners and admins can install, configure, and remove Plugins."
   },
   "properties": {
     "title": "Свойства",
@@ -933,7 +960,8 @@
       "description_one": "Удалить «{{name}}»? Она будет удалена из {{count}} ресурса. Это действие нельзя отменить.",
       "description_few": "Удалить «{{name}}»? Она будет удалена из {{count}} ресурсов. Это действие нельзя отменить.",
       "description_many": "Удалить «{{name}}»? Она будет удалена из {{count}} ресурсов. Это действие нельзя отменить.",
-      "description_other": "Удалить «{{name}}»? Она будет удалена из {{count}} ресурсов. Это действие нельзя отменить."
+      "description_other": "Удалить «{{name}}»? Она будет удалена из {{count}} ресурсов. Это действие нельзя отменить.",
+      "description": "Delete \"{{name}}\"? It will be removed from {{count}} resources. This can't be undone."
     }
   },
   "account": {
@@ -1001,7 +1029,9 @@
         "submit": "Удалить аккаунт навсегда",
         "deleting": "Удаление..."
       }
-    }
+    },
+    "toast_avatar_updated": "Avatar updated",
+    "toast_profile_updated": "Profile updated"
   },
   "notifications": {
     "title": "Входящие",
@@ -1056,7 +1086,8 @@
     "toast_failed": "Не удалось обновить настройки уведомлений",
     "system": {
       "title": "Системные уведомления",
-      "label": "Показывать системные уведомления, когда Multica работает в фоне"
+      "label": "Показывать системные уведомления, когда Multica работает в фоне",
+      "description": "Show system notifications when Multica is in the background."
     },
     "browser": {
       "label": "Уведомления браузера",
@@ -1151,7 +1182,16 @@
       "done": "Готово"
     },
     "purpose": "Авторизация CLI и API.",
-    "usage_help": "Использование"
+    "usage_help": "Использование",
+    "toast_reveal_failed": "Failed to show token",
+    "reveal_aria": "Show token for {{name}}",
+    "reveal_dialog": {
+      "copy_tooltip": "Copy token",
+      "warning": "Treat this token like a password — never share it with anyone.",
+      "title": "{{name}} API token",
+      "done": "Done"
+    },
+    "reveal_tooltip": "Show token"
   },
   "workspace": {
     "section_general": "Данные рабочего пространства",
@@ -1198,7 +1238,12 @@
     "prefix_new_label": "Новый префикс",
     "prefix_rule": "Только буквы и цифры, до 10 символов.",
     "prefix_confirm_action": "Изменить на {{prefix}}",
-    "prefix_external_warning": "Старые идентификаторы вроде {{oldExample}} в заголовках PR, названиях веток, документации и чате не обновятся, поэтому такие ссылки перестанут работать."
+    "prefix_external_warning": "Старые идентификаторы вроде {{oldExample}} в заголовках PR, названиях веток, документации и чате не обновятся, поэтому такие ссылки перестанут работать.",
+    "toast_logo_updated": "Workspace logo updated",
+    "prefix_confirm_title": "Change issue prefix?",
+    "prefix_confirm_description": "All issues will be renumbered from {{oldPrefix}}-N to {{newPrefix}}-N. External references — pull request titles, branch names, links in docs and chat — that use {{oldPrefix}}-N will stop resolving.",
+    "toast_saved": "Workspace settings saved",
+    "manage_hint": "Only admins and owners can update workspace settings."
   },
   "delete_workspace_dialog": {
     "title": "Удалить это рабочее пространство?",
@@ -1210,7 +1255,9 @@
     "deleting": "Удаление..."
   },
   "labs": {
-    "toast_failed": "Не удалось обновить настройку"
+    "toast_failed": "Не удалось обновить настройку",
+    "section_placeholder_description": "Experimental settings will land here as they ship. Today this tab is intentionally empty.",
+    "section_placeholder_title": "No experiments yet"
   },
   "github": {
     "master_description_off": "Функции GitHub приостановлены. Существующие данные сохраняются.",
@@ -1252,7 +1299,21 @@
       "bad_workspace": "Рабочее пространство для подключения не найдено. Откройте нужное пространство и повторите попытку в Настройки → Код.",
       "verification_failed": "Не удалось проверить ваш доступ к установке GitHub. Повторите попытку; если ошибка повторяется, попросите оператора Multica проверить настройки GitHub App.",
       "persist_failed": "Не удалось сохранить подключение GitHub. Повторите попытку в Настройки → Код; если ошибка повторяется, обратитесь к оператору Multica."
-    }
+    },
+    "repositories_shortcut_link": "Manage repositories →",
+    "connection_description_prefix": "Link issues to pull requests automatically. A PR links when",
+    "read_only_hint": "Read-only view. Only workspace admins and owners can connect or disconnect GitHub.",
+    "connection_title": "GitHub App",
+    "repositories_shortcut_label": "Repository URLs live in the Repositories tab",
+    "section_master": "Enable GitHub features",
+    "section_repositories": "Repositories",
+    "master_description_on": "Turning this off pauses GitHub features and keeps existing data.",
+    "section_connection": "Connection",
+    "section_features": "Features",
+    "connection_identifier_example": "MUL-123",
+    "connection_description_done": "Done",
+    "connection_description_suffix": "is in its branch name or title, or its body says Closes MUL-123. Merging a PR with that closing keyword also moves the issue to",
+    "connect_disabled_tooltip": "GitHub App is not configured on this server"
   },
   "vcs": {
     "section_title": "Git (self-hosted)",
@@ -1295,7 +1356,9 @@
     "hosts_hint": "GitLab, Gitea или Forgejo.",
     "connect_another": "Подключить ещё один",
     "connection_actions": "Действия для {{url}}",
-    "webhook_done": "Я сохранил его"
+    "webhook_done": "Я сохранил его",
+    "toast_connected": "Provider connected",
+    "toast_rotated": "Webhook secret regenerated"
   },
   "lark": {
     "section_title": "Lark",
@@ -1329,7 +1392,47 @@
     "install_error_installer_bind": "Бот установлен, но не удалось привязать вашу учётную запись Lark. Попробуйте снова или обратитесь в поддержку.",
     "install_error_session_lost": "Сессия установки истекла или была потеряна. Отсканируйте снова, чтобы начать заново.",
     "install_error_forbidden": "У вас больше нет прав устанавливать ботов Lark в этом рабочем пространстве. Попросите администратора рабочего пространства продолжить.",
-    "install_error_generic": "Установка не удалась. Попробуйте снова."
+    "install_error_generic": "Установка не удалась. Попробуйте снова.",
+    "bind_button_lark": "Bind to Lark",
+    "empty_description_prefix": "Open an Agent in this workspace and click",
+    "install_dialog_description_lark": "Open Lark on your phone and scan the code below to create a PersonalAgent Bot.",
+    "install_success_toast_lark": "Lark Bot installed",
+    "install_success": "Install complete — your Bot is online.",
+    "agent_bot_connected_label": "Connected to Lark",
+    "not_enabled_description_suffix": "on the server to enable Lark Bot installations.",
+    "agent_bot_manage_tooltip_feishu": "Open this Bot's app page in Feishu — manage scopes, edit display name, request additional permissions.",
+    "agent_bot_manage_link": "Manage in Lark",
+    "region_lark": "Lark",
+    "install_open_link_fallback": "Or tap here to open in Lark",
+    "agent_bot_connected_label_lark": "Connected to Lark",
+    "agent_bot_disconnect_tooltip": "Unbind this Lark Bot from the Agent. The Bot will stop receiving Lark messages.",
+    "install_dialog_description": "Open Lark on your phone and scan the code below to create a PersonalAgent Bot.",
+    "install_dialog_title_feishu": "Bind to Feishu",
+    "bind_button_feishu": "Bind to Feishu",
+    "install_dialog_title": "Bind to Lark",
+    "install_success_toast": "Lark Bot installed",
+    "install_dialog_description_for_agent": "Open Lark on your phone and scan the code below to create a Bot for {{agent}}.",
+    "install_dialog_description_for_agent_lark": "Open Lark on your phone and scan the code below to create a Bot for {{agent}}.",
+    "agent_bot_manage_tooltip_lark": "Open this Bot's app page in Lark — manage scopes, edit display name, request additional permissions.",
+    "install_dialog_description_feishu": "Open Feishu on your phone and scan the code below to create a PersonalAgent Bot.",
+    "not_enabled_title": "Lark integration not enabled",
+    "revoked_badge": "revoked",
+    "agent_bot_manage_tooltip": "Open this Bot's app page in Lark — manage scopes, edit display name, request additional permissions.",
+    "install_success_toast_feishu": "Feishu Bot installed",
+    "install_scan_hint": "Lark → Scan → authorize the new PersonalAgent.",
+    "empty_description_suffix": "to install a Bot for it.",
+    "install_dialog_description_for_agent_feishu": "Open Feishu on your phone and scan the code below to create a Bot for {{agent}}.",
+    "bind_button_lark_title": "Bind {{agent}} to a Lark (international) Bot",
+    "not_enabled_description_prefix": "Set",
+    "bind_button": "Bind to Lark",
+    "bind_button_feishu_title": "Bind {{agent}} to a Feishu (mainland) Bot",
+    "not_enabled_self_host_hint": "Self-hosters: see the project README for details.",
+    "install_dialog_title_lark": "Bind to Lark",
+    "empty_description_cta": "Bind to Lark",
+    "installed_at_label": "Installed {{when}}",
+    "agent_bot_connected_label_feishu": "Connected to Feishu",
+    "connected_bots": "Connected bots",
+    "bind_button_title": "Bind {{agent}} to a Lark Bot"
   },
   "slack": {
     "section_title": "Slack",
@@ -1348,7 +1451,31 @@
     "connecting": "Открытие Slack…",
     "byo_dialog_title": "Подключить бота Slack",
     "byo_bot_token_label": "Токен бота (xoxb-)",
-    "byo_app_token_label": "Токен уровня приложения (xapp-)"
+    "byo_app_token_label": "Токен уровня приложения (xapp-)",
+    "agent_bot_connected_label": "Connected to Slack",
+    "bind_button": "Connect Slack",
+    "byo_failed_toast": "Could not connect the Slack bot",
+    "empty_description_prefix": "Open an Agent in this workspace and click",
+    "byo_submitting": "Connecting…",
+    "agent_bot_manage_link": "Open in Slack",
+    "not_enabled_self_host_hint": "Self-hosters: see the project README for details.",
+    "byo_cancel": "Cancel",
+    "byo_success_toast": "Slack bot connected",
+    "installed_at_label": "Installed {{when}}",
+    "connected_bots": "Connected bots",
+    "empty_description_cta": "Connect Slack",
+    "empty_description_suffix": "to install a bot for it.",
+    "agent_bot_disconnect_tooltip": "Unbind this Slack bot from the Agent. The bot will stop receiving Slack messages.",
+    "not_enabled_description_suffix": "on the server to enable Slack bot installations.",
+    "connect_failed_toast": "Could not start the Slack install",
+    "bind_button_title": "Connect {{agent}} to a Slack bot",
+    "byo_docs_link": "Step-by-step: connect your Multica agent to Slack",
+    "byo_video_cta": "Watch the setup walkthrough",
+    "revoked_badge": "revoked",
+    "not_enabled_title": "Slack integration not enabled",
+    "not_enabled_description_prefix": "Set",
+    "byo_submit": "Connect",
+    "agent_bot_manage_tooltip": "Open this bot's Slack workspace."
   },
   "dingtalk": {
     "section_title": "DingTalk",
@@ -1391,7 +1518,30 @@
     "byo_appkey_label": "AppKey (client id)",
     "byo_appsecret_label": "AppSecret (client secret)",
     "group_mentions_few": "{{count}} упоминания",
-    "group_mentions_many": "{{count}} упоминаний"
+    "group_mentions_many": "{{count}} упоминаний",
+    "not_enabled_title": "DingTalk integration not enabled",
+    "not_enabled_description_suffix": "on the server to enable DingTalk robot installations.",
+    "not_enabled_self_host_hint": "Self-hosters: see the project README for details.",
+    "byo_failed_toast": "Could not connect the DingTalk bot",
+    "bind_button_title": "Connect {{agent}} to a DingTalk bot",
+    "connections_title": "Connections",
+    "not_enabled_description_prefix": "Set",
+    "byo_submit": "Connect",
+    "bind_button": "Connect DingTalk",
+    "byo_cancel": "Cancel",
+    "agent_bot_disconnect_tooltip": "Unbind this DingTalk bot from the Agent. The bot will stop receiving DingTalk messages.",
+    "revoked_badge": "revoked",
+    "empty_description_cta": "Connect DingTalk",
+    "empty_description_suffix": "to install a robot for it.",
+    "agent_bot_connected_label": "Connected bot:",
+    "empty_description_prefix": "Open an Agent in this workspace and click",
+    "installed_at_label": "Installed {{when}}",
+    "identity_label": "Linked staff ID: {{identity}}",
+    "byo_docs_link": "Step-by-step: connect your Multica agent to DingTalk",
+    "byo_success_toast": "DingTalk bot connected",
+    "agent_page_description": "Chat with this agent in DingTalk or use /issue to create an issue.",
+    "groups_count": "{{count}}",
+    "byo_submitting": "Connecting…"
   },
   "wecom": {
     "section_title": "WeCom",
@@ -1479,7 +1629,49 @@
     "disconnect_confirm_cancel": "Отмена",
     "toast_disconnected": "Бот Telegram отключён",
     "toast_disconnect_failed": "Не удалось отключить",
-    "bot_token_label": "Токен бота"
+    "bot_token_label": "Токен бота",
+    "master_key_title": "Enable Telegram",
+    "agent_bot_manage_tooltip": "Open a chat with this bot in Telegram.",
+    "toast_disable_failed": "Could not disable Telegram",
+    "disable_confirm_description": "The master key is cleared and every Telegram bot is disconnected. Chat history in Multica is kept; you can reconnect bots after enabling Telegram again.",
+    "not_enabled_description_prefix": "Set",
+    "empty_description_suffix": "to install a bot for it.",
+    "master_key_label": "Master key",
+    "master_key_saving": "Enabling…",
+    "connect_submitting": "Connecting…",
+    "connect_dialog_title": "Connect a Telegram bot",
+    "revoked_badge": "revoked",
+    "agent_bot_disconnect_tooltip": "Unbind this Telegram bot from the Agent. The bot will stop receiving Telegram messages.",
+    "connect_cancel": "Cancel",
+    "disable_description": "Clear the deployment master key and stop every connected bot. Bots are disconnected but chat history is kept.",
+    "disable_action": "Disable",
+    "master_key_save": "Enable Telegram",
+    "agent_bot_connected_label": "Connected to Telegram",
+    "master_key_saved_toast": "Telegram enabled",
+    "connected_bots": "Connected bots",
+    "disable_title": "Disable Telegram",
+    "master_key_save_failed": "Could not enable Telegram",
+    "not_enabled_self_host_hint": "Self-hosters: see the project README for details.",
+    "installed_at_label": "Installed {{when}}",
+    "connect_dialog_description": "Create a bot with @BotFather in Telegram, then paste its token below. The token is verified live and stored encrypted.",
+    "bind_button": "Connect Telegram",
+    "master_key_hint": "Generate one with: openssl rand -base64 32",
+    "disable_confirm_cancel": "Cancel",
+    "empty_description_cta": "Connect Telegram",
+    "connect_failed_toast": "Could not connect the Telegram bot",
+    "disable_confirm_title": "Disable Telegram?",
+    "toast_disabled": "Telegram disabled",
+    "connect_submit": "Connect",
+    "admin_only_hint": "Telegram is not enabled for this workspace. Ask a workspace owner or admin to configure the deployment master key.",
+    "not_enabled_description_suffix": "on the server to enable Telegram bot installations.",
+    "master_key_description": "Telegram needs a deployment master key to encrypt each bot token at rest. Paste a base64-encoded 32-byte key; it is stored and applied immediately.",
+    "agent_bot_manage_link": "Open in Telegram",
+    "disabling": "Disabling…",
+    "connect_docs_link": "Step-by-step: connect your Multica agent to Telegram",
+    "bind_button_title": "Connect {{agent}} to a Telegram bot",
+    "connect_success_toast": "Telegram bot connected",
+    "not_enabled_title": "Telegram integration not enabled",
+    "empty_description_prefix": "Open an Agent in this workspace and click"
   },
   "repositories": {
     "section_title": "Репозитории",
@@ -1527,7 +1719,14 @@
     "url_label": "URL репозитория",
     "description_label": "Описание",
     "duplicate": "Этот репозиторий уже добавлен.",
-    "actions_aria": "Действия для {{url}}"
+    "actions_aria": "Действия для {{url}}",
+    "github_not_configured": "GitHub connection is not configured for this deployment.",
+    "toast_saved": "Repositories saved",
+    "saved_hint": "All changes saved",
+    "complete_manual_entry_first": "Complete or remove the empty manual repository before importing.",
+    "cancel_aria": "Cancel edit",
+    "url_empty": "(empty URL)",
+    "delete_aria": "Delete repository"
   },
   "desktop": {
     "tabs": {
@@ -1800,13 +1999,30 @@
     "save_projects": "Сохранить",
     "toast_projects_updated": "Проекты обновлены",
     "revoke_invitation_confirm": "Отозвать приглашение",
-    "remove_member_confirm": "Удалить участника"
+    "remove_member_confirm": "Удалить участника",
+    "role_field": "Role:",
+    "pending_status": "Pending",
+    "expiry_field": "Expiry:",
+    "share_links_title": "Share links",
+    "revoke_invitation_tooltip": "Revoke invitation",
+    "cannot_demote_last_owner": "Cannot demote the last owner",
+    "pending_title": "Pending invitations ({{count}})",
+    "section_title": "Members ({{count}})"
   },
   "integrations": {
     "status_connected": "Подключено",
     "status_not_connected": "Не подключено",
     "status_loading": "Проверка...",
-    "status_unknown": "Статус недоступен"
+    "status_unknown": "Статус недоступен",
+    "messaging_title": "Messaging channels",
+    "github_hint": "Connect GitHub and configure pull request linking.",
+    "apps_hint": "Authorize apps for your agents through Composio.",
+    "channel_hint": "Chat with agents and create issues from {{channel}}.",
+    "apps_title": "Your connected apps",
+    "apps_scope": "These app connections belong to your account. Workspace channel connections are managed above.",
+    "back": "All integrations",
+    "code_title": "Code & repositories",
+    "vcs_hint": "Connect GitLab, Gitea, or Forgejo."
   },
   "pr_merge_status": {
     "label": "После слияния PR переносить задачу в",
@@ -2363,5 +2579,35 @@
     "cancel": "Отмена",
     "toast_joined": "Вы присоединились к {{title}}",
     "toast_failed": "Не удалось присоединиться к проекту."
+  },
+  "composio": {
+    "toast_disconnected": "Disconnected",
+    "section_title": "Composio",
+    "disconnect": "Disconnect",
+    "not_enabled_title": "Composio integration not enabled",
+    "not_enabled_description_prefix": "Set",
+    "connections_load_failed": "Couldn't load your existing connections, so connected status may be incomplete.",
+    "disconnect_confirm_title": "Disconnect this app?",
+    "load_failed": "Failed to load Composio toolkits.",
+    "disconnect_failed": "Couldn't disconnect. Please try again.",
+    "connected": "Connected",
+    "last_used": "Last used {{when}}",
+    "empty_description": "No toolkit has an enabled auth config in your Composio project yet. Enable one in the Composio dashboard to make it available here.",
+    "page_description": "Connect apps your agents can use.",
+    "connect_failed": "Couldn't start the connection. Please try again.",
+    "expired": "Token expired",
+    "connect": "Connect",
+    "empty_title": "No connectable apps yet",
+    "search_placeholder": "Search toolkits…",
+    "disconnect_confirm_cancel": "Cancel",
+    "not_enabled_description_suffix": "on the server to enable Composio toolkit connections.",
+    "toast_connect_failed": "Couldn't complete the connection. Please try again.",
+    "disconnecting": "Disconnecting…",
+    "disconnect_confirm_description": "Your connected account will be revoked at Composio and your agents will lose access to this toolkit. You can reconnect later.",
+    "last_used_never": "Never used",
+    "toast_connected": "Connected",
+    "reconnect": "Reconnect",
+    "loading": "Loading toolkits…",
+    "connecting": "Connecting…"
   }
 }

@@ -519,10 +519,6 @@ func (b *opencodeBackend) processEvents(r io.Reader, ch chan<- Message) eventRes
 	stepProducedOutput := false // current step emitted text, a tool call, or reported usage
 	lastStepVoid := false       // the most recently closed step produced nothing at all
 
-	// exitIsTerminal: on 2.x the process outcome, not step bracketing, is the
-	// terminal signal. See the EOF check below for why.
-	exitIsTerminal := opencodeUsesV2Contract(b.cfg)
-
 	scanner := newAgentStreamScanner(r)
 
 	for scanner.Scan() {
@@ -582,20 +578,10 @@ func (b *opencodeBackend) processEvents(r io.Reader, ch chan<- Message) eventRes
 			b.handleTextEvent(event, ch, &output)
 			if event.Part.Text != "" {
 				stepProducedOutput = true
-				// On 2.x the step this text belongs to may never close, so the
-				// void-step guard would otherwise keep judging the run by an
-				// earlier empty step it already recovered from. 1.x still waits
-				// for that step's step_finish to clear the flag.
-				if exitIsTerminal {
-					lastStepVoid = false
-				}
 			}
 		case "tool_use":
 			b.handleToolUseEvent(event, ch)
 			stepProducedOutput = true
-			if exitIsTerminal {
-				lastStepVoid = false // same recovery rule as text above
-			}
 			if event.Part.Metadata == nil || !event.Part.Metadata.ProviderExecuted {
 				stepHasContinuationTool = true
 			}
@@ -669,11 +655,16 @@ func (b *opencodeBackend) processEvents(r io.Reader, ch chan<- Message) eventRes
 	noTerminalSignal := false
 	if finalStatus == "completed" {
 		switch {
-		case openStep && !exitIsTerminal:
+		case openStep && opencodeV2DanglingFinalStep(b.cfg, sawStepFinish, stepProducedOutput):
+			// Fork capability (ZHANG-46): OpenCode 2.x structurally omits the
+			// step_finish closing the final step after a tool-calls continuation.
+			// A multi-step 2.x turn ending on a dangling but productive step is a
+			// normal completion.
+		case openStep:
 			finalStatus = "failed"
 			finalError = "opencode stream ended without a terminal signal (step still open at EOF)"
 			noTerminalSignal = true
-		case awaitingContinuation && !exitIsTerminal:
+		case awaitingContinuation:
 			finalStatus = "failed"
 			finalError = "opencode stream ended without a terminal signal (last step required a continuation that never started)"
 			noTerminalSignal = true
@@ -696,7 +687,7 @@ func (b *opencodeBackend) processEvents(r io.Reader, ch chan<- Message) eventRes
 		// the final one routinely never reports — so the stream never carries
 		// positive proof of completion there, and a failed prompt write must
 		// keep failing the run (Execute keys that on this field).
-		sawTerminalSignal: sawStepFinish && !noTerminalSignal && !exitIsTerminal,
+		sawTerminalSignal: sawStepFinish && !noTerminalSignal,
 	}
 }
 

@@ -81,7 +81,12 @@
     "built_in_locked": "內建狀態驅動系統行為，不能編輯或歸檔，但可以調整順序。",
     "builtin_badge": "內建",
     "workflow_usage_other": "{{count}} 個工作流在用",
-    "workflow_usage_none": "未被工作流使用"
+    "workflow_usage_none": "未被工作流使用",
+    "built_in_dialog": {
+      "confirm": "Got it",
+      "title": "Built-in status cannot be changed",
+      "description": "Built-in statuses are used by Multica and cannot be edited or archived. You can still change their order within the category."
+    }
   },
   "quick_actions": {
     "title": "快捷操作",
@@ -192,7 +197,17 @@
       "quick": "AI 代理建立",
       "manual": "手動建立",
       "unsupported": "AI 代理建立時不支援此欄位"
-    }
+    },
+    "issue_title": "Issue creation",
+    "device_hint": "Saved on this device.",
+    "issue_scope": "These preferences apply to this workspace on this device. They only change which fields you see when creating an issue.",
+    "theme": {
+      "light": "Light",
+      "title": "Theme",
+      "system": "System",
+      "dark": "Dark"
+    },
+    "general_title": "General"
   },
   "appearance": {
     "reset": "恢復預設",
@@ -609,7 +624,8 @@
     "floating_hint": "在每個頁面顯示懸浮聊天按鈕。",
     "ask_agent_label": "「問 Multica」的 AI 代理",
     "ask_agent_hint": "在此工作區從底部列發起新對話時使用的 AI 代理。",
-    "ask_agent_last_used": "上次使用的"
+    "ask_agent_last_used": "上次使用的",
+    "floating_title": "Floating window"
   },
   "issue": {
     "opening": {
@@ -628,7 +644,9 @@
       "project": "專案",
       "due_date": "截止日期",
       "start_date": "開始日期"
-    }
+    },
+    "quick_create_title": "Create with agent toolbar fields",
+    "manual_create_title": "Manual create toolbar fields"
   },
   "mcp": {
     "description": "新增後需在 AI 代理的 MCP 頁面分配。",
@@ -657,7 +675,9 @@
     "removed_toast": "已移除共享 MCP Server",
     "save_failed_toast": "無法儲存共享 MCP Server",
     "rename_failed_toast": "無法重新命名共享 MCP Server",
-    "remove_failed_toast": "無法移除共享 MCP Server"
+    "remove_failed_toast": "無法移除共享 MCP Server",
+    "admin_only_note": "Only workspace owners and admins can change the shared MCP servers.",
+    "title": "MCP"
   },
   "page": {
     "title": "設定",
@@ -684,7 +704,10 @@
       "code": "程式碼",
       "channels": "訊息渠道",
       "workflows": "工作流",
-      "voice_input": "語音輸入"
+      "voice_input": "語音輸入",
+      "integrations": "Integrations",
+      "repositories": "Repositories",
+      "chat": "Chat"
     },
     "groups": {
       "personal": "個人",
@@ -698,7 +721,9 @@
     "search_clear": "清除搜尋",
     "search_empty": "沒有匹配的設定",
     "search_results_other": "{{count}} 個結果",
-    "admin_only": "只有所有者和管理員可以修改"
+    "admin_only": "只有所有者和管理員可以修改",
+    "my_account": "My Account",
+    "device_scope": "This device"
   },
   "plugins": {
     "title": "外掛",
@@ -788,7 +813,9 @@
       "installed_version": "使用中",
       "review_install": "檢視並安裝",
       "review_upgrade": "檢視並升級"
-    }
+    },
+    "read_only": "Read-only access",
+    "read_only_description": "Workspace owners and admins can install, configure, and remove Plugins."
   },
   "properties": {
     "title": "屬性",
@@ -903,7 +930,8 @@
       "cancel": "取消",
       "confirm": "刪除標籤",
       "failed": "無法刪除標籤",
-      "description_other": "確認刪除 \"{{name}}\"？它將從 {{count}} 個資源中移除。此操作無法撤銷。"
+      "description_other": "確認刪除 \"{{name}}\"？它將從 {{count}} 個資源中移除。此操作無法撤銷。",
+      "description": "Delete \"{{name}}\"? It will be removed from {{count}} resources. This can't be undone."
     }
   },
   "account": {
@@ -971,7 +999,9 @@
         "submit": "永久刪除帳號",
         "deleting": "正在刪除..."
       }
-    }
+    },
+    "toast_avatar_updated": "Avatar updated",
+    "toast_profile_updated": "Profile updated"
   },
   "notifications": {
     "title": "收件箱",
@@ -1067,7 +1097,8 @@
     },
     "system": {
       "title": "系統通知",
-      "label": "Multica 在背景時顯示系統通知"
+      "label": "Multica 在背景時顯示系統通知",
+      "description": "Show system notifications when Multica is in the background."
     },
     "browser": {
       "label": "瀏覽器通知",
@@ -1121,7 +1152,16 @@
       "done": "完成"
     },
     "purpose": "用於 CLI 和 API 身份驗證。",
-    "usage_help": "使用方法"
+    "usage_help": "使用方法",
+    "toast_reveal_failed": "Failed to show token",
+    "reveal_aria": "Show token for {{name}}",
+    "reveal_dialog": {
+      "copy_tooltip": "Copy token",
+      "warning": "Treat this token like a password — never share it with anyone.",
+      "title": "{{name}} API token",
+      "done": "Done"
+    },
+    "reveal_tooltip": "Show token"
   },
   "workspace": {
     "section_general": "工作區資訊",
@@ -1168,7 +1208,12 @@
     "prefix_new_label": "新字首",
     "prefix_rule": "只能使用字母和數字，最多 10 個字元。",
     "prefix_confirm_action": "修改為 {{prefix}}",
-    "prefix_external_warning": "PR 標題、分支名、文件和聊天裡的舊編號（如 {{oldExample}}）不會自動更新，這些連結會失效。"
+    "prefix_external_warning": "PR 標題、分支名、文件和聊天裡的舊編號（如 {{oldExample}}）不會自動更新，這些連結會失效。",
+    "toast_logo_updated": "Workspace logo updated",
+    "prefix_confirm_title": "Change issue prefix?",
+    "prefix_confirm_description": "All issues will be renumbered from {{oldPrefix}}-N to {{newPrefix}}-N. External references — pull request titles, branch names, links in docs and chat — that use {{oldPrefix}}-N will stop resolving.",
+    "toast_saved": "Workspace settings saved",
+    "manage_hint": "Only admins and owners can update workspace settings."
   },
   "delete_workspace_dialog": {
     "title": "刪除此工作區？",
@@ -1180,7 +1225,9 @@
     "deleting": "刪除中..."
   },
   "labs": {
-    "toast_failed": "更新設定失敗"
+    "toast_failed": "更新設定失敗",
+    "section_placeholder_description": "Experimental settings will land here as they ship. Today this tab is intentionally empty.",
+    "section_placeholder_title": "No experiments yet"
   },
   "github": {
     "master_description_off": "GitHub 功能已暫停，已有資料保留。",
@@ -1222,7 +1269,21 @@
       "bad_workspace": "找不到此次連線的工作區。請開啟目標工作區，從設定 → 程式碼重試。",
       "verification_failed": "無法驗證你對 GitHub 安裝的管理權限。請重新連線；若仍失敗，請聯絡 Multica 維運人員檢查 GitHub App 設定。",
       "persist_failed": "無法儲存 GitHub 連線。請從設定 → 程式碼重試；若仍失敗，請聯絡 Multica 維運人員。"
-    }
+    },
+    "repositories_shortcut_link": "Manage repositories →",
+    "connection_description_prefix": "Link issues to pull requests automatically. A PR links when",
+    "read_only_hint": "Read-only view. Only workspace admins and owners can connect or disconnect GitHub.",
+    "connection_title": "GitHub App",
+    "repositories_shortcut_label": "Repository URLs live in the Repositories tab",
+    "section_master": "Enable GitHub features",
+    "section_repositories": "Repositories",
+    "master_description_on": "Turning this off pauses GitHub features and keeps existing data.",
+    "section_connection": "Connection",
+    "section_features": "Features",
+    "connection_identifier_example": "MUL-123",
+    "connection_description_done": "Done",
+    "connection_description_suffix": "is in its branch name or title, or its body says Closes MUL-123. Merging a PR with that closing keyword also moves the issue to",
+    "connect_disabled_tooltip": "GitHub App is not configured on this server"
   },
   "vcs": {
     "section_title": "自託管 Git",
@@ -1265,7 +1326,9 @@
     "hosts_hint": "GitLab、Gitea 或 Forgejo。",
     "connect_another": "再連線一個",
     "connection_actions": "{{url}} 的操作",
-    "webhook_done": "我已儲存"
+    "webhook_done": "我已儲存",
+    "toast_connected": "Provider connected",
+    "toast_rotated": "Webhook secret regenerated"
   },
   "lark": {
     "section_title": "飛書",
@@ -1299,7 +1362,47 @@
     "install_error_installer_bind": "已安裝 Bot，但未能繫結你的飛書身份。請重試或聯絡管理員。",
     "install_error_session_lost": "安裝會話已失效或丟失，請重新掃碼。",
     "install_error_forbidden": "你已沒有在此工作區安裝飛書 Bot 的權限，請聯絡工作區管理員。",
-    "install_error_generic": "安裝失敗，請重試。"
+    "install_error_generic": "安裝失敗，請重試。",
+    "bind_button_lark": "Bind to Lark",
+    "empty_description_prefix": "Open an Agent in this workspace and click",
+    "install_dialog_description_lark": "Open Lark on your phone and scan the code below to create a PersonalAgent Bot.",
+    "install_success_toast_lark": "Lark Bot installed",
+    "install_success": "Install complete — your Bot is online.",
+    "agent_bot_connected_label": "Connected to Lark",
+    "not_enabled_description_suffix": "on the server to enable Lark Bot installations.",
+    "agent_bot_manage_tooltip_feishu": "Open this Bot's app page in Feishu — manage scopes, edit display name, request additional permissions.",
+    "agent_bot_manage_link": "Manage in Lark",
+    "region_lark": "Lark",
+    "install_open_link_fallback": "Or tap here to open in Lark",
+    "agent_bot_connected_label_lark": "Connected to Lark",
+    "agent_bot_disconnect_tooltip": "Unbind this Lark Bot from the Agent. The Bot will stop receiving Lark messages.",
+    "install_dialog_description": "Open Lark on your phone and scan the code below to create a PersonalAgent Bot.",
+    "install_dialog_title_feishu": "Bind to Feishu",
+    "bind_button_feishu": "Bind to Feishu",
+    "install_dialog_title": "Bind to Lark",
+    "install_success_toast": "Lark Bot installed",
+    "install_dialog_description_for_agent": "Open Lark on your phone and scan the code below to create a Bot for {{agent}}.",
+    "install_dialog_description_for_agent_lark": "Open Lark on your phone and scan the code below to create a Bot for {{agent}}.",
+    "agent_bot_manage_tooltip_lark": "Open this Bot's app page in Lark — manage scopes, edit display name, request additional permissions.",
+    "install_dialog_description_feishu": "Open Feishu on your phone and scan the code below to create a PersonalAgent Bot.",
+    "not_enabled_title": "Lark integration not enabled",
+    "revoked_badge": "revoked",
+    "agent_bot_manage_tooltip": "Open this Bot's app page in Lark — manage scopes, edit display name, request additional permissions.",
+    "install_success_toast_feishu": "Feishu Bot installed",
+    "install_scan_hint": "Lark → Scan → authorize the new PersonalAgent.",
+    "empty_description_suffix": "to install a Bot for it.",
+    "install_dialog_description_for_agent_feishu": "Open Feishu on your phone and scan the code below to create a Bot for {{agent}}.",
+    "bind_button_lark_title": "Bind {{agent}} to a Lark (international) Bot",
+    "not_enabled_description_prefix": "Set",
+    "bind_button": "Bind to Lark",
+    "bind_button_feishu_title": "Bind {{agent}} to a Feishu (mainland) Bot",
+    "not_enabled_self_host_hint": "Self-hosters: see the project README for details.",
+    "install_dialog_title_lark": "Bind to Lark",
+    "empty_description_cta": "Bind to Lark",
+    "installed_at_label": "Installed {{when}}",
+    "agent_bot_connected_label_feishu": "Connected to Feishu",
+    "connected_bots": "Connected bots",
+    "bind_button_title": "Bind {{agent}} to a Lark Bot"
   },
   "slack": {
     "section_title": "Slack",
@@ -1318,7 +1421,31 @@
     "connecting": "正在開啟 Slack…",
     "byo_dialog_title": "連線 Slack 機器人",
     "byo_bot_token_label": "Bot token（xoxb-）",
-    "byo_app_token_label": "App-level token（xapp-）"
+    "byo_app_token_label": "App-level token（xapp-）",
+    "agent_bot_connected_label": "Connected to Slack",
+    "bind_button": "Connect Slack",
+    "byo_failed_toast": "Could not connect the Slack bot",
+    "empty_description_prefix": "Open an Agent in this workspace and click",
+    "byo_submitting": "Connecting…",
+    "agent_bot_manage_link": "Open in Slack",
+    "not_enabled_self_host_hint": "Self-hosters: see the project README for details.",
+    "byo_cancel": "Cancel",
+    "byo_success_toast": "Slack bot connected",
+    "installed_at_label": "Installed {{when}}",
+    "connected_bots": "Connected bots",
+    "empty_description_cta": "Connect Slack",
+    "empty_description_suffix": "to install a bot for it.",
+    "agent_bot_disconnect_tooltip": "Unbind this Slack bot from the Agent. The bot will stop receiving Slack messages.",
+    "not_enabled_description_suffix": "on the server to enable Slack bot installations.",
+    "connect_failed_toast": "Could not start the Slack install",
+    "bind_button_title": "Connect {{agent}} to a Slack bot",
+    "byo_docs_link": "Step-by-step: connect your Multica agent to Slack",
+    "byo_video_cta": "Watch the setup walkthrough",
+    "revoked_badge": "revoked",
+    "not_enabled_title": "Slack integration not enabled",
+    "not_enabled_description_prefix": "Set",
+    "byo_submit": "Connect",
+    "agent_bot_manage_tooltip": "Open this bot's Slack workspace."
   },
   "dingtalk": {
     "section_title": "釘釘",
@@ -1358,7 +1485,30 @@
     "toast_disconnect_failed": "斷開失敗",
     "byo_dialog_title": "連線釘釘機器人",
     "byo_appkey_label": "AppKey（client id）",
-    "byo_appsecret_label": "AppSecret（client secret）"
+    "byo_appsecret_label": "AppSecret（client secret）",
+    "not_enabled_title": "DingTalk integration not enabled",
+    "not_enabled_description_suffix": "on the server to enable DingTalk robot installations.",
+    "not_enabled_self_host_hint": "Self-hosters: see the project README for details.",
+    "byo_failed_toast": "Could not connect the DingTalk bot",
+    "bind_button_title": "Connect {{agent}} to a DingTalk bot",
+    "connections_title": "Connections",
+    "not_enabled_description_prefix": "Set",
+    "byo_submit": "Connect",
+    "bind_button": "Connect DingTalk",
+    "byo_cancel": "Cancel",
+    "agent_bot_disconnect_tooltip": "Unbind this DingTalk bot from the Agent. The bot will stop receiving DingTalk messages.",
+    "revoked_badge": "revoked",
+    "empty_description_cta": "Connect DingTalk",
+    "empty_description_suffix": "to install a robot for it.",
+    "agent_bot_connected_label": "Connected bot:",
+    "empty_description_prefix": "Open an Agent in this workspace and click",
+    "installed_at_label": "Installed {{when}}",
+    "identity_label": "Linked staff ID: {{identity}}",
+    "byo_docs_link": "Step-by-step: connect your Multica agent to DingTalk",
+    "byo_success_toast": "DingTalk bot connected",
+    "agent_page_description": "Chat with this agent in DingTalk or use /issue to create an issue.",
+    "groups_count": "{{count}}",
+    "byo_submitting": "Connecting…"
   },
   "wecom": {
     "section_title": "企業微信",
@@ -1446,7 +1596,49 @@
     "disconnect_confirm_cancel": "取消",
     "toast_disconnected": "已斷開 Telegram 機器人",
     "toast_disconnect_failed": "斷開失敗",
-    "bot_token_label": "機器人 token"
+    "bot_token_label": "機器人 token",
+    "master_key_title": "Enable Telegram",
+    "agent_bot_manage_tooltip": "Open a chat with this bot in Telegram.",
+    "toast_disable_failed": "Could not disable Telegram",
+    "disable_confirm_description": "The master key is cleared and every Telegram bot is disconnected. Chat history in Multica is kept; you can reconnect bots after enabling Telegram again.",
+    "not_enabled_description_prefix": "Set",
+    "empty_description_suffix": "to install a bot for it.",
+    "master_key_label": "Master key",
+    "master_key_saving": "Enabling…",
+    "connect_submitting": "Connecting…",
+    "connect_dialog_title": "Connect a Telegram bot",
+    "revoked_badge": "revoked",
+    "agent_bot_disconnect_tooltip": "Unbind this Telegram bot from the Agent. The bot will stop receiving Telegram messages.",
+    "connect_cancel": "Cancel",
+    "disable_description": "Clear the deployment master key and stop every connected bot. Bots are disconnected but chat history is kept.",
+    "disable_action": "Disable",
+    "master_key_save": "Enable Telegram",
+    "agent_bot_connected_label": "Connected to Telegram",
+    "master_key_saved_toast": "Telegram enabled",
+    "connected_bots": "Connected bots",
+    "disable_title": "Disable Telegram",
+    "master_key_save_failed": "Could not enable Telegram",
+    "not_enabled_self_host_hint": "Self-hosters: see the project README for details.",
+    "installed_at_label": "Installed {{when}}",
+    "connect_dialog_description": "Create a bot with @BotFather in Telegram, then paste its token below. The token is verified live and stored encrypted.",
+    "bind_button": "Connect Telegram",
+    "master_key_hint": "Generate one with: openssl rand -base64 32",
+    "disable_confirm_cancel": "Cancel",
+    "empty_description_cta": "Connect Telegram",
+    "connect_failed_toast": "Could not connect the Telegram bot",
+    "disable_confirm_title": "Disable Telegram?",
+    "toast_disabled": "Telegram disabled",
+    "connect_submit": "Connect",
+    "admin_only_hint": "Telegram is not enabled for this workspace. Ask a workspace owner or admin to configure the deployment master key.",
+    "not_enabled_description_suffix": "on the server to enable Telegram bot installations.",
+    "master_key_description": "Telegram needs a deployment master key to encrypt each bot token at rest. Paste a base64-encoded 32-byte key; it is stored and applied immediately.",
+    "agent_bot_manage_link": "Open in Telegram",
+    "disabling": "Disabling…",
+    "connect_docs_link": "Step-by-step: connect your Multica agent to Telegram",
+    "bind_button_title": "Connect {{agent}} to a Telegram bot",
+    "connect_success_toast": "Telegram bot connected",
+    "not_enabled_title": "Telegram integration not enabled",
+    "empty_description_prefix": "Open an Agent in this workspace and click"
   },
   "repositories": {
     "section_title": "程式碼倉庫",
@@ -1491,7 +1683,14 @@
     "url_label": "倉庫 URL",
     "description_label": "描述",
     "duplicate": "這個倉庫已經新增過了。",
-    "actions_aria": "{{url}} 的操作"
+    "actions_aria": "{{url}} 的操作",
+    "github_not_configured": "GitHub connection is not configured for this deployment.",
+    "toast_saved": "Repositories saved",
+    "saved_hint": "All changes saved",
+    "complete_manual_entry_first": "Complete or remove the empty manual repository before importing.",
+    "cancel_aria": "Cancel edit",
+    "url_empty": "(empty URL)",
+    "delete_aria": "Delete repository"
   },
   "desktop": {
     "tabs": {
@@ -1752,13 +1951,30 @@
     "save_projects": "儲存",
     "toast_projects_updated": "已更新可存取的專案",
     "revoke_invitation_confirm": "撤銷邀請",
-    "remove_member_confirm": "移除成員"
+    "remove_member_confirm": "移除成員",
+    "role_field": "Role:",
+    "pending_status": "Pending",
+    "expiry_field": "Expiry:",
+    "share_links_title": "Share links",
+    "revoke_invitation_tooltip": "Revoke invitation",
+    "cannot_demote_last_owner": "Cannot demote the last owner",
+    "pending_title": "Pending invitations ({{count}})",
+    "section_title": "Members ({{count}})"
   },
   "integrations": {
     "status_connected": "已連線",
     "status_not_connected": "未連線",
     "status_loading": "正在檢查...",
-    "status_unknown": "狀態暫不可用"
+    "status_unknown": "狀態暫不可用",
+    "messaging_title": "Messaging channels",
+    "github_hint": "Connect GitHub and configure pull request linking.",
+    "apps_hint": "Authorize apps for your agents through Composio.",
+    "channel_hint": "Chat with agents and create issues from {{channel}}.",
+    "apps_title": "Your connected apps",
+    "apps_scope": "These app connections belong to your account. Workspace channel connections are managed above.",
+    "back": "All integrations",
+    "code_title": "Code & repositories",
+    "vcs_hint": "Connect GitLab, Gitea, or Forgejo."
   },
   "pr_merge_status": {
     "label": "PR 合併後，任務狀態改為",
@@ -2297,5 +2513,35 @@
     "cancel": "取消",
     "toast_joined": "已加入 {{title}}",
     "toast_failed": "加入專案失敗。"
+  },
+  "composio": {
+    "toast_disconnected": "Disconnected",
+    "section_title": "Composio",
+    "disconnect": "Disconnect",
+    "not_enabled_title": "Composio integration not enabled",
+    "not_enabled_description_prefix": "Set",
+    "connections_load_failed": "Couldn't load your existing connections, so connected status may be incomplete.",
+    "disconnect_confirm_title": "Disconnect this app?",
+    "load_failed": "Failed to load Composio toolkits.",
+    "disconnect_failed": "Couldn't disconnect. Please try again.",
+    "connected": "Connected",
+    "last_used": "Last used {{when}}",
+    "empty_description": "No toolkit has an enabled auth config in your Composio project yet. Enable one in the Composio dashboard to make it available here.",
+    "page_description": "Connect apps your agents can use.",
+    "connect_failed": "Couldn't start the connection. Please try again.",
+    "expired": "Token expired",
+    "connect": "Connect",
+    "empty_title": "No connectable apps yet",
+    "search_placeholder": "Search toolkits…",
+    "disconnect_confirm_cancel": "Cancel",
+    "not_enabled_description_suffix": "on the server to enable Composio toolkit connections.",
+    "toast_connect_failed": "Couldn't complete the connection. Please try again.",
+    "disconnecting": "Disconnecting…",
+    "disconnect_confirm_description": "Your connected account will be revoked at Composio and your agents will lose access to this toolkit. You can reconnect later.",
+    "last_used_never": "Never used",
+    "toast_connected": "Connected",
+    "reconnect": "Reconnect",
+    "loading": "Loading toolkits…",
+    "connecting": "Connecting…"
   }
 }

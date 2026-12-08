@@ -11,11 +11,16 @@
       "mine": "Meus agentes",
       "all": "Todos os agentes",
       "archived": "Agentes arquivados"
-    }
+    },
+    "tagline": "AI teammates that pick up issues, comment, and update status.",
+    "of_total": "{{visible}} of {{total}}",
+    "learn_more": "Learn more →",
+    "search_placeholder": "Search agents…"
   },
   "scope": {
     "mine": "Meus",
-    "all": "Todos"
+    "all": "Todos",
+    "archived": "Archived"
   },
   "availability": {
     "all": "Todos",
@@ -35,7 +40,8 @@
     "overflow_aria_other": "Mais {{count}} agentes"
   },
   "archived": {
-    "title": "Agentes arquivados"
+    "title": "Agentes arquivados",
+    "active_link": "Active agents"
   },
   "empty": {
     "setup": {
@@ -45,7 +51,9 @@
       "issue": "Atribua uma tarefa a ele",
       "done": "(concluído)",
       "connect_runtime": "Conectar"
-    }
+    },
+    "title": "No agents yet",
+    "description": "Create an agent, then assign it issues."
   },
   "no_matches": {
     "title": "Nenhum resultado",
@@ -53,7 +61,9 @@
     "search_active_filtered": "Nenhum agente corresponde a \"{{query}}\" neste filtro.",
     "no_archived": "Nenhum agente arquivado ainda.",
     "search_archived": "Nenhum agente arquivado corresponde a \"{{query}}\".",
-    "no_filter_match": "Nenhum agente corresponde a este filtro."
+    "no_filter_match": "Nenhum agente corresponde a este filtro.",
+    "runtime_filtered": "No agents on \"{{machine}}\".",
+    "search_runtime_filtered": "No agents on \"{{machine}}\" match \"{{query}}\"."
   },
   "columns": {
     "agent": "Agente",
@@ -65,7 +75,8 @@
     "model": "Modelo",
     "created": "Criado",
     "owner": "Proprietário",
-    "access": "Acesso"
+    "access": "Acesso",
+    "activity_7d": "Activity (7d)"
   },
   "row": {
     "you": "Você",
@@ -75,12 +86,18 @@
     "fallback_runtime_cloud": "Nuvem",
     "actions_aria": "Ações da linha",
     "task_count_one": "{{count}} execução",
-    "task_count_other": "{{count}} execuções"
+    "task_count_other": "{{count}} execuções",
+    "fallback_runtime_local": "Local"
   },
   "activity_tooltip": {
     "last_7_days": "Últimos 7 dias",
     "runs_one": "{{count}} execução",
-    "runs_other": "{{count}} execuções"
+    "runs_other": "{{count}} execuções",
+    "no_activity": "No activity",
+    "failed_suffix": " · {{count}} failed ({{percent}}%)",
+    "created_days_ago_one": "Created {{count}} day ago",
+    "created_today": "Created today",
+    "created_days_ago_other": "Created {{count}} days ago"
   },
   "row_actions": {
     "cancel_all_tasks": "Cancelar todas as execuções",
@@ -153,7 +170,9 @@
     "copy_link": "Copiar link",
     "copy_id": "Copiar ID do agente",
     "link_copied_toast": "Link copiado",
-    "id_copied_toast": "ID do agente copiado"
+    "id_copied_toast": "ID do agente copiado",
+    "updated": "Updated {{when}}",
+    "back_to_agents": "Agents"
   },
   "inspector": {
     "section_profile": "Perfil",
@@ -174,11 +193,27 @@
     "rename_title": "Renomear agente",
     "rename_required": "O nome é obrigatório",
     "description_placeholder": "O que este agente faz?",
-    "cancel": "Cancelar"
+    "cancel": "Cancelar",
+    "rename_placeholder": "Agent name",
+    "prop_visibility": "Visibility",
+    "prop_updated": "Updated",
+    "section_skills": "Skills",
+    "section_details": "Details",
+    "no_description_placeholder": "No description",
+    "avatar_upload_failed_toast": "Failed to upload avatar",
+    "section_integrations": "Integrations",
+    "save": "Save",
+    "section_details_hint": "Read-only ownership and lifecycle information.",
+    "edit_description_title": "Edit description",
+    "avatar_updated_toast": "Avatar updated",
+    "change_avatar_aria": "Change avatar"
   },
   "overview": {
     "attention_queued_one": "{{count}} execução está na fila enquanto o runtime está indisponível.",
-    "attention_queued_other": "{{count}} execuções estão na fila enquanto o runtime está indisponível."
+    "attention_queued_other": "{{count}} execuções estão na fila enquanto o runtime está indisponível.",
+    "attention_title": "Runs need attention",
+    "access": "Access",
+    "agent_context": "Agent"
   },
   "sections": {
     "runs_count_one": "{{count}} execução",
@@ -240,7 +275,8 @@
     "service_tier_standard_description": "Velocidade padrão e uso padrão",
     "service_tier_tooltip": "Velocidade · {{value}}",
     "service_tier_clear": "Padrão do runtime",
-    "service_tier_clear_title": "Limpar a substituição de velocidade e deixar a configuração local do Codex decidir"
+    "service_tier_clear_title": "Limpar a substituição de velocidade e deixar a configuração local do Codex decidir",
+    "concurrency_tooltip": "Concurrency · {{value}} max concurrent runs"
   },
   "model_dropdown": {
     "label": "Modelo",
@@ -273,7 +309,9 @@
     "discard_dialog_title": "Descartar alterações não salvas?",
     "discard_dialog_description": "Você tem alterações não salvas nesta aba. Sair agora vai descartá-las.",
     "discard_keep": "Continuar editando",
-    "discard_confirm": "Descartar alterações"
+    "discard_confirm": "Descartar alterações",
+    "page_navigation_aria": "Agent page",
+    "overview": "Overview"
   },
   "creation_studio": {
     "title": "Criar um agente",
@@ -282,7 +320,16 @@
     "step_ai": "Criar por conversa",
     "modes": {
       "ai": {
-        "title": "Criar com IA"
+        "title": "Criar com IA",
+        "description": "Create an editable configuration through conversation."
+      },
+      "blank": {
+        "title": "Start blank",
+        "description": "Set the name, instructions, and runtime yourself."
+      },
+      "template": {
+        "description": "Start from curated instructions and skills, then adapt every detail to your workspace.",
+        "title": "Use a template"
       }
     },
     "sections": {
@@ -328,7 +375,11 @@
       "prompt_assistant": "Ajudar nossa equipe a planejar e escrever projetos",
       "thinking": "Atualizando o rascunho...",
       "placeholder": "Descreva o agente de que você precisa...",
-      "send": "Enviar mensagem"
+      "send": "Enviar mensagem",
+      "connect_runtime": "Connect a runtime",
+      "setup_description": "This runtime powers setup and is the default for the new agent.",
+      "start": "Start conversation",
+      "setup_title": "Choose a runtime for Agent Builder"
     },
     "live_draft": "Configuração do agente",
     "live_draft_hint": "Você pode editar o rascunho diretamente.",
@@ -348,7 +399,8 @@
       "discard_cancel": "Continuar editando",
       "pick_hint": "Escolha um para continuar.",
       "banner_one": "Você tem {{count}} rascunho não finalizado",
-      "banner_other": "Você tem {{count}} rascunhos não finalizados"
+      "banner_other": "Você tem {{count}} rascunhos não finalizados",
+      "banner": "You have {{count}} unfinished draft(s)"
     },
     "close": "Fechar",
     "steps": {
@@ -418,7 +470,16 @@
       "footer_selected": "Selecionado:",
       "cancel": "Cancelar",
       "next": "Avançar"
-    }
+    },
+    "choose_title": "How would you like to start?",
+    "back": "Go back",
+    "create_and_open": "Create & open agent",
+    "recommended": "Recommended",
+    "eyebrow": "Agent creation",
+    "step_configure": "Review and configure",
+    "created": "{{name}} was created",
+    "step_choose": "Choose a starting point",
+    "continue": "Continue"
   },
   "create_dialog": {
     "name_label": "Nome",
@@ -427,7 +488,14 @@
     "description_placeholder": "O que este agente faz?",
     "access": {
       "private_title": "Somente eu",
-      "private_desc": "Somente você pode executar este agente"
+      "private_desc": "Somente você pode executar este agente",
+      "public_desc": "Choose who can run this agent",
+      "public_title": "Public",
+      "public_members_empty": "No workspace members to choose from",
+      "label": "Access",
+      "public_workspace_option": "Everyone in this workspace",
+      "public_members_group": "Specific people",
+      "public_targets_empty_hint": "Pick at least one option below — otherwise the agent stays private."
     },
     "runtime_label": "Runtime",
     "runtime_filter_mine": "Meus",
@@ -444,7 +512,10 @@
     "squad_join_failed_toast": "O agente \"{{name}}\" foi criado, mas não conseguiu entrar no squad: {{error}}. Você pode adicioná-lo manualmente em Membros.",
     "instructions": {
       "label": "Instruções",
-      "editor_placeholder": "Escreva o que este agente deve fazer, no que focar, o que evitar..."
+      "editor_placeholder": "Escreva o que este agente deve fazer, no que focar, o que evitar...",
+      "placeholder_duplicate": "Click to view or edit the duplicated instructions",
+      "placeholder_blank": "Click to write instructions…",
+      "collapse": "Collapse"
     },
     "skills_section": {
       "label": "Skills",
@@ -460,8 +531,20 @@
     },
     "avatar": {
       "change_aria": "Alterar avatar",
-      "remove_aria": "Remover avatar"
-    }
+      "remove_aria": "Remover avatar",
+      "select_image_toast": "Please select an image file.",
+      "upload_aria": "Upload avatar",
+      "upload_failed_toast": "Avatar upload failed"
+    },
+    "title_duplicate": "Duplicate Agent",
+    "cancel": "Cancel",
+    "visibility_label": "Visibility",
+    "skill_attach_failed_toast": "Agent created, but failed to attach skills: {{error}}",
+    "create": "Create",
+    "description_duplicate": "Create a new agent based on \"{{name}}\". Instructions, env, and skills are copied for you.",
+    "title_create": "Create Agent",
+    "create_failed_toast": "Failed to create agent",
+    "creating": "Creating..."
   },
   "conversation_starters": {
     "label": "Sugestões de conversa",
@@ -537,7 +620,9 @@
       "reveal_action": "Revelar e editar",
       "revealing": "Revelando...",
       "reveal_failed_toast": "Falha ao carregar os valores das variáveis",
-      "empty_editable": "Nenhuma variável de ambiente configurada."
+      "empty_editable": "Nenhuma variável de ambiente configurada.",
+      "intro_readonly": "Injected into the agent process at launch. Only workspace owners and admins can read or edit values; every reveal and edit is recorded in the workspace audit log.",
+      "empty_readonly": "No environment variables configured."
     },
     "custom_args": {
       "intro": "Adicione argumentos de CLI passados quando este agente inicia.",
@@ -718,7 +803,9 @@
       "add_dialog_confirm_one": "Adicionar {{count}} skill",
       "add_dialog_confirm_other": "Adicionar {{count}} skills",
       "add_dialog_cancel": "Cancelar",
-      "add_failed_toast": "Falha ao adicionar skill"
+      "add_failed_toast": "Falha ao adicionar skill",
+      "add_dialog_search_placeholder": "Search skills",
+      "add_dialog_no_match": "No skills match your search."
     },
     "activity": {
       "status": {
@@ -767,7 +854,16 @@
       "cancel_failed_toast": "Falha ao cancelar execução",
       "started_prefix": "Iniciada {{when}}",
       "dispatched_prefix": "Enviada {{when}}",
-      "queued_prefix": "Na fila {{when}}"
+      "queued_prefix": "Na fila {{when}}",
+      "subtitle_active_one": "{{count}} active run",
+      "avg_duration": "avg {{value}}",
+      "subtitle_recent_latest": "{{count}} latest runs",
+      "subtitle_no_active": "No active work",
+      "failed_count": "{{count}} failed",
+      "subtitle_performance": "Performance",
+      "subtitle_active_other": "{{count}} active runs",
+      "subtitle_recent_progress": "{{shown}} of {{total}} runs",
+      "subtitle_no_recent": "Nothing finished yet"
     },
     "connected_apps": {
       "loading": "Carregando apps...",
@@ -785,6 +881,24 @@
       "account_for": "Conta para {{app}}",
       "connect_hint": "Conecte outra conta em Configurações se você não vir o app de que precisa.",
       "available_personal": "Sua conta"
+    },
+    "composio_mcp": {
+      "connected": "Connected",
+      "subtitle": "Check a toolkit to let this agent mount it as an MCP server — but only when you (its creator) are the one who triggered the run, directly or down a sub-agent chain.",
+      "saving": "Saving…",
+      "save_failed_toast": "Couldn't save — please try again",
+      "toggle_aria": "Allow {{toolkit}} for this agent",
+      "redacted_title": "Configured — hidden from your view",
+      "workspace_warning": "Public to workspace: any workspace member may use these Composio apps through this agent.",
+      "empty_link_to_settings": "Connect one in Settings → Integrations",
+      "load_failed": "Couldn't load your connected apps. Try again shortly.",
+      "empty_title": "No connected apps yet",
+      "redacted_hint": "Only the agent's creator can view or change which apps it may use.",
+      "shared_warning": "This agent is shared. People who can run this agent may use the Composio apps you enable here. Use Private or narrow the access list if these apps expose sensitive data.",
+      "loading": "Loading your connections…"
+    },
+    "integrations": {
+      "members_note": "Only workspace owners and admins can manage this connection. You can view connected bots in Settings → Integrations."
     }
   },
   "char_counter": {
@@ -828,7 +942,16 @@
     "trigger_members_count_other": "{{count}} pessoas",
     "run_logs_title": "Logs de execução",
     "restrict_tool_details_label": "Restringir detalhes de ferramentas",
-    "restrict_tool_details_desc": "Apenas o proprietário do agente e os administradores do espaço de trabalho podem ver as entradas e saídas das ferramentas nas execuções. Os demais veem quais ferramentas foram executadas e quanto tempo levaram."
+    "restrict_tool_details_desc": "Apenas o proprietário do agente e os administradores do espaço de trabalho podem ver as entradas e saídas das ferramentas nas execuções. Os demais veem quais ferramentas foram executadas e quanto tempo levaram.",
+    "shared_desc": "Choose the workspace or specific people who can run this agent",
+    "team_desc": "Grant access to a whole team",
+    "trigger_team": "Team",
+    "team_coming_soon": "Coming soon",
+    "shared_title": "Shared",
+    "trigger_workspace": "Workspace",
+    "public_group": "Public access",
+    "trigger_private": "Only me",
+    "trigger_members_count": "{{count}} people"
   },
   "profile_card": {
     "unavailable": "Agente indisponível",
@@ -988,7 +1111,9 @@
     "tool_details_hidden_title": "A entrada e a saída da ferramenta estão ocultas",
     "tool_details_hidden_body": "Apenas o proprietário deste agente e os administradores do espaço de trabalho podem vê-las.",
     "tool_details_hidden_toolbar": "Detalhes de ferramentas ocultos",
-    "tool_details_restricted_toolbar": "Detalhes de ferramentas visíveis apenas para o proprietário e administradores"
+    "tool_details_restricted_toolbar": "Detalhes de ferramentas visíveis apenas para o proprietário e administradores",
+    "fact_created": "Created {{time}}",
+    "antigravity_live_unavailable": "Antigravity does not currently provide live execution events. The transcript will be available after the run completes."
   },
   "task_failure": {
     "cancelled_by_system": "Cancelada pelo sistema",
@@ -1048,7 +1173,17 @@
     "section_access": "Acesso",
     "section_runtime": "Runtime",
     "section_owner": "Proprietário",
-    "section_model": "Modelo"
+    "section_model": "Modelo",
+    "direction_asc": "Ascending",
+    "section_columns": "Columns",
+    "direction_desc": "Descending",
+    "result_count_title": "Matching agents / agents in scope",
+    "filter_active_count_one": "{{count}} filter",
+    "sort_by": "Sort by",
+    "clear_filters": "Clear filters",
+    "display": "Display",
+    "filter_label": "Filter",
+    "filter_active_count_other": "{{count}} filters"
   },
   "intro": {
     "title": "Contrate seu primeiro colega de equipe com IA",
@@ -1108,5 +1243,75 @@
   "lifecycle": {
     "danger_zone": "Zona de perigo",
     "restore_label": "Restaurar agente"
+  },
+  "export_import": {
+    "export_batch_action_other": "Export ({{count}})",
+    "import_error": "Import failed: {{message}}",
+    "import_action": "Import agents",
+    "import_submitting": "Importing…",
+    "export_submitting": "Exporting…",
+    "export_downloading": "Exporting…",
+    "import_cancel": "Cancel",
+    "import_conflict_fail": "Stop and report",
+    "import_invalid_file": "That file doesn't look like a multica agent export.",
+    "import_file_empty": "No file chosen",
+    "export_dialog_description": "Choose the agents to write into the export file. Custom environment variables and MCP config are exported in plaintext, so treat the file like a credential.",
+    "import_runtime_label": "Default runtime (optional)",
+    "import_conflict_skip": "Skip it",
+    "export_action": "Export agents",
+    "menu": "Import / Export",
+    "export_row_action": "Export",
+    "export_submit_other": "Export {{count}} agents",
+    "export_batch_action_one": "Export ({{count}})",
+    "import_conflict_label": "If an agent name already exists",
+    "export_done_other": "Exported {{count}} agents",
+    "export_list_no_match": "No agents match your search.",
+    "export_clear_selection": "Clear",
+    "import_status_renamed": "Renamed",
+    "import_report_done": "Done",
+    "import_report_title": "Import results",
+    "export_select_all": "Select all",
+    "export_agents_label_other": "{{count}} agents selected",
+    "export_none_to_export": "There was nothing to export.",
+    "import_submit": "Import {{count}} agents",
+    "export_list_empty": "There is nothing to export yet.",
+    "import_file_label": "Export file",
+    "export_done_one": "Exported {{count}} agent",
+    "import_conflict_rename": "Append “(imported)” to the new agent's name",
+    "import_dialog_description": "Choose a multica-agent-export JSON file to restore agents into this workspace. Agent configuration, including custom environment variables and MCP config, is restored as-is.",
+    "import_status_created": "Created",
+    "export_dialog_title": "Export agents",
+    "import_runtime_placeholder": "Use each agent's own runtime",
+    "import_status_failed": "Failed",
+    "export_error": "Export failed: {{message}}",
+    "export_search_placeholder": "Search agents",
+    "export_agents_label_one": "{{count}} agent selected",
+    "import_dialog_title": "Import agents",
+    "export_submit_one": "Export {{count}} agent",
+    "import_status_skipped": "Skipped"
+  },
+  "runtime_filter": {
+    "all": "All runtimes",
+    "empty": "No machines yet",
+    "agent_count_one": "{{count}} agent",
+    "agent_count_other": "{{count}} agents",
+    "section_cloud": "Cloud",
+    "section_local": "Local",
+    "section_remote": "Remote"
+  },
+  "skill_attach": {
+    "trigger_label": "Attach",
+    "trigger_aria": "Attach a workspace skill"
+  },
+  "sort": {
+    "label_created": "Recently created",
+    "label_runs": "Most runs",
+    "label_recent": "Recent activity",
+    "label_name": "Name"
+  },
+  "actions": {
+    "selected_other": "{{count}} selected",
+    "clear_selection": "Clear selection",
+    "selected_one": "{{count}} selected"
   }
 }

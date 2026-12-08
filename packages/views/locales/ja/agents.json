@@ -1,32 +1,26 @@
 {
   "page": {
     "title": "エージェント",
-    "tagline": "タスクを引き受け、コメントし、ステータスを更新する AI チームメイトです。",
-    "learn_more": "詳細はこちら →",
     "new_agent": "新規エージェント",
-    "search_placeholder": "エージェントを検索...",
+    "search": "エージェントを検索",
     "show_archived": "アーカイブ済みを表示 ({{count}}) →",
-    "of_total": "{{total}} 件中 {{visible}} 件",
     "list_load_failed": "エージェントを読み込めませんでした",
     "list_load_failed_default": "エージェント一覧の取得中に問題が発生しました。",
     "try_again": "再試行",
-    "search": "エージェントを検索",
     "scope_title": {
       "mine": "自分のエージェント",
       "all": "すべてのエージェント",
       "archived": "アーカイブ済みのエージェント"
-    }
+    },
+    "tagline": "タスクを引き受け、コメントし、ステータスを更新する AI チームメイトです。",
+    "learn_more": "詳細はこちら →",
+    "search_placeholder": "エージェントを検索...",
+    "of_total": "{{total}} 件中 {{visible}} 件"
   },
   "scope": {
     "mine": "自分のもの",
     "all": "すべて",
     "archived": "アーカイブ済み"
-  },
-  "sort": {
-    "label_recent": "最近のアクティビティ",
-    "label_name": "名前",
-    "label_runs": "実行回数の多い順",
-    "label_created": "最近作成"
   },
   "availability": {
     "all": "すべて",
@@ -45,12 +39,10 @@
     "overflow_aria_other": "他 {{count}} 件のエージェント"
   },
   "archived": {
-    "active_link": "アクティブなエージェント",
-    "title": "アーカイブ済みエージェント"
+    "title": "アーカイブ済みエージェント",
+    "active_link": "アクティブなエージェント"
   },
   "empty": {
-    "title": "まだエージェントがいません",
-    "description": "エージェントを作成してタスクを割り当てましょう。",
     "setup": {
       "label": "セットアップ手順",
       "runtime": "ランタイムを接続する",
@@ -58,14 +50,16 @@
       "issue": "タスクを割り当てる",
       "done": "（完了）",
       "connect_runtime": "接続"
-    }
+    },
+    "title": "まだエージェントがいません",
+    "description": "エージェントを作成してタスクを割り当てましょう。"
   },
   "no_matches": {
     "title": "一致する結果なし",
-    "search_archived": "\"{{query}}\" に一致するアーカイブ済みエージェントがありません。",
-    "no_archived": "まだアーカイブ済みのエージェントはありません。",
     "search_active": "\"{{query}}\" に一致するエージェントがありません。",
     "search_active_filtered": "このフィルターで \"{{query}}\" に一致するエージェントがありません。",
+    "no_archived": "まだアーカイブ済みのエージェントはありません。",
+    "search_archived": "\"{{query}}\" に一致するアーカイブ済みエージェントがありません。",
     "no_filter_match": "このフィルターに一致するエージェントがありません。",
     "search_runtime_filtered": "\"{{machine}}\" 上に \"{{query}}\" に一致するエージェントがありません。",
     "runtime_filtered": "\"{{machine}}\" 上にエージェントがありません。"
@@ -75,13 +69,13 @@
     "status": "ステータス",
     "workload": "作業量",
     "runtime": "ランタイム",
-    "activity_7d": "アクティビティ（7日）",
     "runs": "実行",
     "last_active": "最終アクティブ",
     "model": "モデル",
     "created": "作成日時",
     "owner": "オーナー",
-    "access": "アクセス"
+    "access": "アクセス",
+    "activity_7d": "アクティビティ（7日）"
   },
   "row": {
     "you": "あなた",
@@ -89,16 +83,16 @@
     "needs_runtime": "ランタイム未設定",
     "no_description": "説明なし",
     "fallback_runtime_cloud": "クラウド",
-    "fallback_runtime_local": "ローカル",
     "actions_aria": "行の操作",
-    "task_count_other": "{{count}} 件の実行"
+    "task_count_other": "{{count}} 件の実行",
+    "fallback_runtime_local": "ローカル"
   },
   "activity_tooltip": {
+    "last_7_days": "過去7日",
+    "runs_other": "{{count}} 回実行",
     "created_today": "今日作成",
     "created_days_ago_other": "{{count}} 日前に作成",
-    "last_7_days": "過去7日",
     "no_activity": "アクティビティなし",
-    "runs_other": "{{count}} 回実行",
     "failed_suffix": " · {{count}} 回失敗（{{percent}}%）"
   },
   "row_actions": {
@@ -129,13 +123,12 @@
     "cancel_dialog_confirm": "すべての実行をキャンセル",
     "archive_dialog_title": "\"{{name}}\" をアーカイブしますか？",
     "archive_dialog_description": "このエージェントは割り当てやメンションができなくなり、アクティブな実行はすべてキャンセルされます。履歴はすべて保持され、後で復元できます。",
+    "archive_dialog_mika_note": "Mika を復元するまで「Mika と始める」は表示されなくなります。",
     "archive_dialog_cancel": "キャンセル",
     "archive_dialog_confirm": "アーカイブ",
-    "archive_dialog_mika_note": "Mika を復元するまで「Mika と始める」は表示されなくなります。",
     "set_access_applies_to_other": "{{count}} 件の agent に適用します。"
   },
   "detail": {
-    "back_to_agents": "エージェント",
     "back_to_agents_full": "エージェントに戻る",
     "not_found_title": "エージェントが見つかりません",
     "not_found_default": "このエージェントはアーカイブまたは削除された可能性があります。",
@@ -149,7 +142,7 @@
     "bind_runtime": "ランタイムを設定",
     "restore": "復元",
     "archive_dialog_title": "エージェントをアーカイブしますか？",
-    "archive_dialog_description": "\"{{name}}\" がアーカイブされます。割り当てやメンションはできなくなりますが、履歴はすべて保持されます。後で復元できます。",
+    "archive_dialog_description": "「{{name}}」はアーカイブされ、割り当てやメンションができなくなります。進行中の実行はキャンセルされますが、履歴は保持されます。あとから復元できます。",
     "archive_dialog_cancel": "キャンセル",
     "archive_dialog_confirm": "アーカイブ",
     "more_archive": "エージェントをアーカイブ",
@@ -164,59 +157,76 @@
     "runtime_required_toast": "このエージェントを実行する前にランタイムを設定してください。",
     "assign_work": "作業を割り当てる",
     "more_actions_aria": "エージェントの操作",
-    "updated": "{{when}}に更新",
     "settings": "設定",
     "copy_link": "リンクをコピー",
     "copy_id": "エージェント ID をコピー",
     "link_copied_toast": "リンクをコピーしました",
-    "id_copied_toast": "エージェント ID をコピーしました"
+    "id_copied_toast": "エージェント ID をコピーしました",
+    "back_to_agents": "エージェント",
+    "updated": "{{when}}に更新"
   },
   "inspector": {
     "section_profile": "プロフィール",
     "section_execution": "実行設定",
+    "qoder_execution_note": "モデル、ツール、スキルは Qoder Cloud Agents のエージェントで設定します。",
     "section_access": "アクセス",
     "section_properties": "プロパティ",
-    "section_details": "詳細",
-    "section_details_hint": "所有者とライフサイクルに関する読み取り専用情報です。",
-    "section_skills": "スキル",
-    "section_integrations": "連携",
     "prop_runtime": "ランタイム",
     "prop_model": "モデル",
     "prop_thinking": "思考",
     "prop_speed": "速度",
-    "prop_visibility": "公開範囲",
     "prop_concurrency": "同時実行数",
     "prop_owner": "オーナー",
     "prop_created": "作成日",
-    "prop_updated": "更新日",
-    "no_description_placeholder": "説明なし",
     "avatar_label": "アバター",
     "name_label": "名前",
     "description_label": "説明",
+    "rename_title": "エージェント名を変更",
+    "rename_required": "名前は必須です",
+    "description_placeholder": "このエージェントは何をしますか？",
+    "cancel": "キャンセル",
+    "section_details": "詳細",
+    "section_details_hint": "所有者とライフサイクルに関する読み取り専用情報です。",
+    "section_skills": "スキル",
+    "section_integrations": "連携",
+    "prop_visibility": "公開範囲",
+    "prop_updated": "更新日",
+    "no_description_placeholder": "説明なし",
     "change_avatar_aria": "アバターを変更",
     "avatar_updated_toast": "アバターを更新しました",
     "avatar_upload_failed_toast": "アバターをアップロードできませんでした",
-    "rename_title": "エージェント名を変更",
     "rename_placeholder": "エージェント名",
-    "rename_required": "名前は必須です",
     "edit_description_title": "説明を編集",
-    "description_placeholder": "このエージェントは何をしますか？",
-    "save": "保存",
-    "cancel": "キャンセル",
-    "qoder_execution_note": "モデル、ツール、スキルは Qoder Cloud Agents のエージェントで設定します。"
+    "save": "保存"
   },
   "overview": {
+    "attention_queued_other": "ランタイムが利用できないため、{{count}}件の実行が待機中です。",
     "agent_context": "エージェント",
     "access": "アクセス",
-    "attention_title": "対応が必要な実行",
-    "attention_queued_other": "ランタイムが利用できないため、{{count}}件の実行が待機中です。"
+    "attention_title": "対応が必要な実行"
   },
-  "skill_attach": {
-    "trigger_aria": "ワークスペースのスキルを追加",
-    "trigger_label": "追加"
+  "sections": {
+    "runs_count_other": "{{count}} 件の実行",
+    "recent_this_week_other": "今週 {{count}} 件",
+    "view_all": "すべて表示",
+    "open": "開く",
+    "edit": "編集",
+    "add": "追加",
+    "manage": "管理",
+    "instructions_empty": "まだ指示はありません。"
+  },
+  "panel": {
+    "status": "ステータス",
+    "runs_7d": "実行 (7日)",
+    "edit_access_aria": "アクセス: {{value}}。アクセスを変更",
+    "all_settings": "すべての設定",
+    "apps": "アプリ",
+    "apps_needs_account_other": "{{count}} 件が自分のアカウントを必要としています",
+    "apps_count_other": "{{count}} 個のアプリ",
+    "apps_none": "なし",
+    "apps_aria": "アプリ: {{value}}。アプリを表示"
   },
   "pickers": {
-    "concurrency_tooltip": "同時実行数 · 最大 {{value}} 件",
     "concurrency_range": "最大同時実行数（{{min}}–{{max}}）",
     "runtime_none": "ランタイムなし",
     "runtime_tooltip": "ランタイム · {{name}} · {{status}}",
@@ -245,13 +255,14 @@
     "thinking_default": "CLI 設定に従う",
     "thinking_tooltip": "思考 · {{value}}",
     "thinking_clear": "CLI 設定に従う",
-    "thinking_clear_title": "上書きをクリアし、推論レベルをローカルの CLI 設定（claude/codex）に任せます",
+    "thinking_clear_title": "上書きを解除して、ランタイムのデフォルトの推論設定を使用する",
     "service_tier_default": "ランタイムのデフォルト",
     "service_tier_standard": "標準",
     "service_tier_standard_description": "通常速度と標準使用量",
     "service_tier_tooltip": "速度 · {{value}}",
     "service_tier_clear": "ランタイムのデフォルト",
-    "service_tier_clear_title": "速度の上書きをクリアし、ローカルの Codex 設定に任せます"
+    "service_tier_clear_title": "速度の上書きをクリアし、ローカルの Codex 設定に任せます",
+    "concurrency_tooltip": "同時実行数 · 最大 {{value}} 件"
   },
   "model_dropdown": {
     "label": "モデル",
@@ -264,13 +275,11 @@
     "clear_full": "選択をクリア（プロバイダーのデフォルトを使用）"
   },
   "tabs": {
-    "overview": "概要",
     "work": "作業",
     "capabilities": "機能",
     "settings": "設定",
     "general": "一般",
     "access": "アクセス",
-    "page_navigation_aria": "エージェントページ",
     "section_navigation_aria": "エージェントセクション",
     "activity": "アクティビティ",
     "tasks": "実行",
@@ -279,28 +288,26 @@
     "environment": "環境",
     "custom_args": "カスタム引数",
     "mcp_config": "MCP",
-    "composio_mcp": "MCP アプリ",
+    "composio_mcp": "アプリ",
     "integrations": "連携",
     "runtime_config": "ルーティング",
+    "qoder_agent": "Qoder Cloud Agents",
     "discard_dialog_title": "保存していない変更を破棄しますか？",
     "discard_dialog_description": "このタブに保存していない変更があります。今移動すると変更は破棄されます。",
     "discard_keep": "編集を続ける",
     "discard_confirm": "変更を破棄",
-    "qoder_agent": "Qoder Cloud Agents"
+    "overview": "概要",
+    "page_navigation_aria": "エージェントページ"
   },
   "create_dialog": {
-    "title_create": "エージェントを作成",
-    "title_duplicate": "エージェントを複製",
-    "description_duplicate": "\"{{name}}\" を基に新しいエージェントを作成します。指示、環境変数、スキルがコピーされます。",
     "name_label": "名前",
     "name_placeholder": "例: ディープリサーチエージェント",
     "description_label": "説明",
     "description_placeholder": "このエージェントは何をしますか？",
-    "visibility_label": "公開範囲",
     "access": {
-      "label": "アクセス",
-      "private_title": "プライベート",
+      "private_title": "自分のみ",
       "private_desc": "このエージェントを実行できるのはあなただけです",
+      "label": "アクセス",
       "public_title": "公開",
       "public_desc": "このエージェントを実行できる人を選択します",
       "public_workspace_option": "ワークスペース全員",
@@ -320,18 +327,13 @@
     "runtime_no_results": "一致するマシンがありません",
     "runtime_group_online": "{{online}}/{{total}} オンライン",
     "duplicate_copy_suffix": " (コピー)",
-    "create": "作成",
-    "creating": "作成中...",
-    "cancel": "キャンセル",
-    "create_failed_toast": "エージェントを作成できませんでした",
-    "skill_attach_failed_toast": "エージェントは作成されましたが、スキルを追加できませんでした: {{error}}",
     "squad_join_failed_toast": "エージェント \"{{name}}\" は作成されましたが、スクワッドに参加できませんでした: {{error}}。メンバーから手動で追加できます。",
     "instructions": {
       "label": "指示",
+      "editor_placeholder": "このエージェントが何をすべきか、何に集中すべきか、何を避けるべきかを記述してください...",
       "placeholder_blank": "クリックして指示を作成...",
       "placeholder_duplicate": "クリックして複製された指示を表示または編集",
-      "collapse": "折りたたむ",
-      "editor_placeholder": "このエージェントが何をすべきか、何に集中すべきか、何を避けるべきかを記述してください..."
+      "collapse": "折りたたむ"
     },
     "skills_section": {
       "label": "スキル",
@@ -346,15 +348,24 @@
     },
     "avatar": {
       "change_aria": "アバターを変更",
-      "upload_aria": "アバターをアップロード",
       "remove_aria": "アバターを削除",
+      "upload_aria": "アバターをアップロード",
       "select_image_toast": "画像ファイルを選択してください。",
       "upload_failed_toast": "アバターのアップロードに失敗しました"
-    }
+    },
+    "title_create": "エージェントを作成",
+    "title_duplicate": "エージェントを複製",
+    "description_duplicate": "\"{{name}}\" を基に新しいエージェントを作成します。指示、環境変数、スキルがコピーされます。",
+    "visibility_label": "公開範囲",
+    "create": "作成",
+    "creating": "作成中...",
+    "cancel": "キャンセル",
+    "create_failed_toast": "エージェントを作成できませんでした",
+    "skill_attach_failed_toast": "エージェントは作成されましたが、スキルを追加できませんでした: {{error}}"
   },
   "conversation_starters": {
     "label": "会話の開始例",
-    "hint": "最大3件。選択すると入力欄に入り、送信はされません。",
+    "hint": "このエージェントとの新しいチャットに表示されます。選択すると入力欄に入り、送信はされません。",
     "add": "候補を追加",
     "item_label": "候補 {{number}} のラベル",
     "prompt_label": "候補 {{number}} のプロンプト",
@@ -363,7 +374,7 @@
     "incomplete": "各候補を完成させるか削除してから保存してください。",
     "remove": "候補 {{number}} を削除",
     "preview_label": "新しいチャットのプレビュー",
-    "preview_defaults": "これは組み込みの初期値です。上で候補を1件追加すると3件すべて置き換わります。",
+    "preview_defaults": "これは組み込みの候補です。独自の候補を追加すると3件すべて置き換わります。",
     "create_hint": "任意。このエージェントとの新しいチャットに表示されます。",
     "edit": "候補 {{number}} を編集",
     "remove_short": "削除",
@@ -380,8 +391,8 @@
       "discard": "破棄"
     },
     "instructions": {
-      "intro": "すべての実行で使用する System Prompt を設定します。Markdown に対応しています。",
-      "system_prompt_label": "System Prompt",
+      "intro": "このエージェントが毎回の実行でどのように作業するかを指示します。Markdown に対応しています。",
+      "system_prompt_label": "指示",
       "placeholder": "このエージェントの役割、専門分野、作業スタイルを定義してください。\n\n# 例\nあなたは React と TypeScript を専門とするフロントエンドエンジニアです。\n\n## 作業スタイル\n- 小さく焦点を絞った PR を作成する — 論理的な変更ごとに1コミット\n- 継承よりコンポジションを優先する\n- 新しいコンポーネントには必ずユニットテストを追加する\n\n## 制約\n- 明示的な承認なしに shared/ の型を変更しない\n- features/ の既存のコンポーネントパターンに従う",
       "system_layer_label": "Multica が管理",
       "system_layer_hint": "Multica のリリースごとに更新されます。編集はできず、下に書いた内容が上書きされることもありません。",
@@ -397,8 +408,6 @@
       "char_count_other": "{{count}} 文字"
     },
     "env": {
-      "intro_readonly": "エージェントプロセスの起動時に注入されます。値の読み取りや編集ができるのはワークスペースのオーナーと admin のみで、すべての表示と編集はワークスペースの監査ログに記録されます。",
-      "empty_readonly": "設定された環境変数はありません。",
       "intro_prefix": "エージェントプロセスの起動時に注入されます（例: ",
       "intro_separator": ", ",
       "intro_suffix": "）。",
@@ -407,6 +416,7 @@
       "bulk_placeholder": "API_KEY=値\nBASE_URL=https://example.com",
       "bulk_plaintext_notice": "一括編集中は値が平文で表示されます。",
       "bulk_unsupported_toast": "\"{{key}}\" の値はテキストで表現できません。個別編集で変更してください",
+      "bulk_invalid_key_toast": "一括編集では API_KEY のような変数名のみ使えます。\"{{key}}\" は個別編集で変更してください",
       "parse_error_malformed": "{{line}} 行目が KEY=value 形式ではありません",
       "parse_error_duplicate": "{{line}} 行目のキー \"{{key}}\" が重複しています",
       "paste_invalid_toast": "貼り付けた環境変数を解析できませんでした",
@@ -425,7 +435,8 @@
       "revealing": "表示中...",
       "reveal_failed_toast": "環境変数の値を読み込めませんでした",
       "empty_editable": "環境変数は設定されていません。",
-      "bulk_invalid_key_toast": "一括編集では API_KEY のような変数名のみ使えます。\"{{key}}\" は個別編集で変更してください"
+      "intro_readonly": "エージェントプロセスの起動時に注入されます。値の読み取りや編集ができるのはワークスペースのオーナーと admin のみで、すべての表示と編集はワークスペースの監査ログに記録されます。",
+      "empty_readonly": "設定された環境変数はありません。"
     },
     "custom_args": {
       "intro": "エージェントの起動時に渡す CLI 引数を追加します。",
@@ -463,7 +474,7 @@
       "workspace_none_assigned": "このエージェントにはまだワークスペース MCP サーバーが割り当てられていません。",
       "workspace_add_action": "ワークスペースから追加",
       "workspace_loading": "割り当て済みサーバーを読み込み中…",
-      "dialog_name_locked": "ここでは名前を変更できません。変更すると別のサーバーが追加され、元のサーバーが残ります。削除してから追加し直してください。",
+      "dialog_name_locked": "サーバー名はここでは変更できません。サーバーメニューの「名前を変更」を使うか、削除して追加し直してください。",
       "workspace_overridden_badge": "上書き",
       "workspace_disabled_badge": "無効",
       "runtime_title": "ランタイムから継承",
@@ -545,27 +556,15 @@
       "redacted_hint": "この config を読み取れるのは、エージェントのオーナーまたはワークスペースの admin のみです。",
       "dialog_json_help": "サーバー設定全体を JSON で編集します。"
     },
-    "composio_mcp": {
-      "subtitle": "ツールキットにチェックを入れると、あなた（この agent の作成者）が直接または下位 agent のチェーン経由でこの agent をトリガーしたときに限り、MCP サーバーとしてマウントされます。",
-      "loading": "接続を読み込み中…",
-      "load_failed": "接続済みアプリを読み込めませんでした。しばらくしてから再試行してください。",
-      "empty_title": "接続済みのアプリがありません",
-      "empty_link_to_settings": "設定 → 連携 で接続する",
-      "connected": "接続済み",
-      "toggle_aria": "この agent に {{toolkit}} を許可",
-      "saving": "保存中…",
-      "save_failed_toast": "保存できませんでした。もう一度お試しください",
-      "redacted_title": "設定済み — あなたには非表示",
-      "redacted_hint": "この agent が使用できるアプリを閲覧・変更できるのは作成者のみです。",
-      "shared_warning": "このエージェントは共有されています。このエージェントを実行できる人は、ここで有効化した Composio アプリを利用できます。これらのアプリが機微なデータを扱う場合は、Private にするかアクセス範囲を絞ってください。",
-      "workspace_warning": "ワークスペースに公開：ワークスペースの全メンバーがこのエージェントを通じてこれらの Composio アプリを利用できます。"
-    },
     "runtime_config": {
       "mode_label": "ルーティングモード",
       "mode_local": "Local",
       "mode_gateway": "Gateway",
+      "model_override_label": "基底モデルのオーバーライド",
+      "model_override_hint": "変更またはクリアするまで、このエージェントが受け取るすべての実行に適用されます。空欄にすると、同じ OpenClaw エージェントのまま、紐づくモデルに戻ります。",
+      "model_override_placeholder": "openrouter/@preset/agent-reasoning",
       "mode_local_hint": "このコンピュータで実行します。",
-      "mode_gateway_hint": "daemon は OpenClaw Gateway にダイヤルします。エンドポイントフィールドを空欄のままにすると daemon ホストの `~/.openclaw/openclaw.json` から継承します。",
+      "mode_gateway_hint": "OpenClaw Gateway に接続します。エンドポイント欄を空欄にすると、マシン上の `~/.openclaw/openclaw.json` の設定を引き継ぎます。",
       "gateway_legend": "Gateway エンドポイント",
       "host_label": "Host",
       "host_placeholder": "gw.internal",
@@ -575,12 +574,9 @@
       "token_placeholder": "Gateway が発行する bearer トークン",
       "token_masked_placeholder": "保存済み — ローテーションするには新しい値を入力。空欄のままだと保持されます",
       "tls_label": "TLS を使用",
-      "tls_hint": "http:// の代わりに https:// でダイヤル",
+      "tls_hint": "http:// ではなく https:// で接続する",
       "saved_toast": "ルーティング設定を保存しました",
-      "save_failed_toast": "ルーティング設定の保存に失敗しました",
-      "model_override_label": "基底モデルのオーバーライド",
-      "model_override_hint": "変更またはクリアするまで、このエージェントが受け取るすべての実行に適用されます。空欄にすると、同じ OpenClaw エージェントのまま、紐づくモデルに戻ります。",
-      "model_override_placeholder": "openrouter/@preset/agent-reasoning"
+      "save_failed_toast": "ルーティング設定の保存に失敗しました"
     },
     "skills": {
       "assigned_title": "エージェントに割り当て済み",
@@ -614,24 +610,21 @@
       "empty_title": "割り当てられたスキルがありません",
       "remove_failed_toast": "スキルを削除できませんでした",
       "add_dialog_title": "スキルを追加",
-      "add_dialog_search_placeholder": "スキルを検索",
       "add_dialog_empty": "すべてのワークスペースのスキルがすでに割り当てられています。",
-      "add_dialog_no_match": "検索条件に一致するスキルがありません。",
       "add_dialog_empty_partial": "追加できるスキルがありません。このエージェントにはすでにすべてのスキルが割り当てられています。",
       "add_dialog_saving": "追加中...",
       "add_dialog_confirm_default": "追加",
       "add_dialog_confirm_other": "スキル {{count}} 件を追加",
       "add_dialog_cancel": "キャンセル",
-      "add_failed_toast": "スキルを追加できませんでした"
-    },
-    "integrations": {
-      "members_note": "この接続を管理できるのはワークスペースのオーナーと管理者のみです。接続済みの Bot は「設定 → 連携」で確認できます。"
+      "add_failed_toast": "スキルを追加できませんでした",
+      "add_dialog_search_placeholder": "スキルを検索",
+      "add_dialog_no_match": "検索条件に一致するスキルがありません。"
     },
     "activity": {
       "status": {
         "queued": "待機中",
         "dispatched": "ディスパッチ済み",
-        "waiting_local_directory": "ディレクトリ待機中",
+        "waiting_local_directory": "ローカルフォルダー待ち",
         "running": "実行中",
         "completed": "成功",
         "failed": "失敗",
@@ -640,12 +633,6 @@
       "section_now": "現在",
       "section_last_30d": "過去30日",
       "section_recent": "最近の作業",
-      "subtitle_no_active": "アクティブな作業なし",
-      "subtitle_active_other": "アクティブな実行 {{count}} 件",
-      "subtitle_performance": "パフォーマンス",
-      "subtitle_no_recent": "まだ完了した実行はありません",
-      "subtitle_recent_progress": "{{total}} 回の実行中 {{shown}} 回",
-      "subtitle_recent_latest": "最新 {{count}} 回の実行",
       "empty_now": "このエージェントは現在何も実行していません。",
       "empty_30d": "過去30日間に完了した作業はありません。",
       "empty_recent": "このエージェントはまだ何も完了していません。",
@@ -656,18 +643,18 @@
       "success_hint": "完了した実行数を、完了と失敗の実行数の合計で割った割合です。キャンセルした実行は含みません。",
       "success_unavailable": "この期間に完了または失敗した実行がないため、成功率を計算できません。",
       "cancelled_count": "{{count}} 件キャンセル",
-      "avg_duration": "平均 {{value}}",
       "avg_duration_label": "平均時間",
-      "failed_count": "{{count}} 回失敗",
       "failed_label": "失敗",
       "source_issue": "タスク",
       "source_chat": "チャット",
       "source_autopilot": "オートパイロット",
+      "source_doc": "ドキュメント",
       "source_untracked": "未追跡",
       "source_quick_create": "クイック作成",
       "source_creating_issue": "タスクを作成中",
       "source_chat_session": "チャットセッション",
       "source_autopilot_run": "オートパイロット実行",
+      "source_doc_comment": "ドキュメントのコメント",
       "issue_short_fallback": "タスク {{prefix}}...",
       "triggered_by": "トリガーした人",
       "open_issue_aria": "タスクを開く",
@@ -680,8 +667,14 @@
       "started_prefix": "{{when}} に開始",
       "dispatched_prefix": "{{when}} にディスパッチ",
       "queued_prefix": "{{when}} に待機開始",
-      "source_doc": "ドキュメント",
-      "source_doc_comment": "ドキュメントのコメント"
+      "subtitle_no_active": "アクティブな作業なし",
+      "subtitle_active_other": "アクティブな実行 {{count}} 件",
+      "subtitle_performance": "パフォーマンス",
+      "subtitle_no_recent": "まだ完了した実行はありません",
+      "subtitle_recent_progress": "{{total}} 回の実行中 {{shown}} 回",
+      "subtitle_recent_latest": "最新 {{count}} 回の実行",
+      "avg_duration": "平均 {{value}}",
+      "failed_count": "{{count}} 回失敗"
     },
     "connected_apps": {
       "loading": "アプリを読み込み中…",
@@ -699,6 +692,24 @@
       "account_for": "{{app}} のアカウント",
       "connect_hint": "必要なアプリがない場合は、設定からアカウントを接続してください。",
       "available_personal": "自分のアカウント"
+    },
+    "composio_mcp": {
+      "subtitle": "ツールキットにチェックを入れると、あなた（この agent の作成者）が直接または下位 agent のチェーン経由でこの agent をトリガーしたときに限り、MCP サーバーとしてマウントされます。",
+      "loading": "接続を読み込み中…",
+      "load_failed": "接続済みアプリを読み込めませんでした。しばらくしてから再試行してください。",
+      "empty_title": "接続済みのアプリがありません",
+      "empty_link_to_settings": "設定 → 連携 で接続する",
+      "connected": "接続済み",
+      "toggle_aria": "この agent に {{toolkit}} を許可",
+      "saving": "保存中…",
+      "save_failed_toast": "保存できませんでした。もう一度お試しください",
+      "redacted_title": "設定済み — あなたには非表示",
+      "redacted_hint": "この agent が使用できるアプリを閲覧・変更できるのは作成者のみです。",
+      "shared_warning": "このエージェントは共有されています。このエージェントを実行できる人は、ここで有効化した Composio アプリを利用できます。これらのアプリが機微なデータを扱う場合は、Private にするかアクセス範囲を絞ってください。",
+      "workspace_warning": "ワークスペースに公開：ワークスペースの全メンバーがこのエージェントを通じてこれらの Composio アプリを利用できます。"
+    },
+    "integrations": {
+      "members_note": "この接続を管理できるのはワークスペースのオーナーと管理者のみです。接続済みの Bot は「設定 → 連携」で確認できます。"
     }
   },
   "char_counter": {
@@ -709,52 +720,52 @@
   },
   "visibility": {
     "private": {
-      "label": "個人",
-      "tooltip": "個人 · オーナーとオーナーが許可した人のみがこのエージェントを実行できます"
+      "label": "自分のみ",
+      "tooltip": "非公開 · 所有者と許可されたメンバーのみがこのエージェントを実行できます"
     },
     "workspace": {
-      "label": "ワークスペース",
+      "label": "ワークスペース全体",
       "tooltip": "ワークスペース · このワークスペースの全員がこのエージェントを使用できます"
     }
   },
   "access": {
     "section_title": "このエージェントを実行できるユーザー",
     "tooltip": "アクセス · 誰がこのエージェントを実行できるか",
-    "trigger_private": "自分のみ",
-    "trigger_workspace": "ワークスペース",
     "scope_labels": {
       "workspace": "ワークスペース",
       "specific_people": "特定のメンバー",
       "owner_only": "オーナーのみ"
     },
-    "trigger_members_count": "{{count}} 人",
     "trigger_members_empty": "特定のメンバー",
-    "trigger_team": "チーム",
     "private_title": "プライベート",
     "private_desc": "あなただけがこのエージェントを実行できます",
-    "shared_title": "共有",
-    "shared_desc": "このエージェントを実行できるワークスペースまたはメンバーを選択します",
     "shared_target_required": "保存する前に、ワークスペースまたは1人以上のメンバーを選択してください。",
     "workspace_title": "ワークスペースに公開",
     "workspace_desc": "このワークスペースの全員がこのエージェントを実行できます",
     "members_title": "特定のメンバーに公開",
-    "members_desc": "選択した人だけがこのエージェントを実行できます",
+    "members_desc": "あなたと選択した人がこのエージェントを実行できます",
     "team_title": "チームに公開",
-    "team_desc": "チーム全体にアクセス権を付与します",
-    "team_coming_soon": "近日公開",
     "members_group": "メンバー",
-    "public_group": "公開アクセス",
     "owner_only_readonly": "このエージェントを実行できる相手は、オーナーのみが変更できます。",
     "members_empty": "選択できるワークスペースメンバーがいません",
-    "composio_switch_hint": "ご注意 — このエージェントは Composio アプリが有効です。共有すると、アクセス権を持つ全員がこのエージェントを通じてこれらのアプリを利用できます。",
+    "composio_switch_hint": "注意: このエージェントでは連携アプリが有効になっています。共有すると、アクセス権を持つメンバーがこのエージェント経由でそれらのアプリを利用できるようになります。",
     "trigger_members_count_other": "{{count}} 人",
     "run_logs_title": "実行ログ",
     "restrict_tool_details_label": "ツールの詳細を制限",
-    "restrict_tool_details_desc": "実行中のツールの入力と出力は、エージェントのオーナーとワークスペース管理者のみが閲覧できます。他のメンバーには、実行されたツールと所要時間のみが表示されます。"
+    "restrict_tool_details_desc": "実行中のツールの入力と出力は、エージェントのオーナーとワークスペース管理者のみが閲覧できます。他のメンバーには、実行されたツールと所要時間のみが表示されます。",
+    "trigger_private": "自分のみ",
+    "trigger_workspace": "ワークスペース",
+    "trigger_members_count": "{{count}} 人",
+    "trigger_team": "チーム",
+    "shared_title": "共有",
+    "shared_desc": "このエージェントを実行できるワークスペースまたはメンバーを選択します",
+    "team_desc": "チーム全体にアクセス権を付与します",
+    "team_coming_soon": "近日公開",
+    "public_group": "公開アクセス"
   },
   "profile_card": {
     "unavailable": "エージェントを利用できません",
-    "detail_link": "詳細 →",
+    "detail_link": "詳細を見る →",
     "runtime_label": "ランタイム",
     "skills_label": "スキル",
     "owner_label": "オーナー",
@@ -780,7 +791,6 @@
     "copy_filtered": "フィルター結果をコピー",
     "copied": "コピーしました",
     "waiting_events": "イベントを待機中...",
-    "antigravity_live_unavailable": "Antigravity は現在、リアルタイム実行イベントを提供していません。実行完了後に実行記録を確認できます。",
     "no_data": "記録された実行データがありません。",
     "sort_chronological": "古い順",
     "sort_newest_first": "新しい順",
@@ -796,11 +806,13 @@
     "status_cancelled": "キャンセル",
     "status_waiting": "待機中",
     "trigger_initial": "初回実行",
+    "trigger_text": "トリガー",
     "trigger_comment": "コメントから",
     "trigger_autopilot": "オートパイロット",
     "trigger_retry": "再試行",
     "trigger_chat": "チャットから",
     "trigger_quick_create": "クイック作成",
+    "trigger_doc_comment": "ドキュメントのコメントから",
     "trigger_direct": "直接アサイン",
     "run_info": "実行の詳細",
     "details_runtime": "ランタイム",
@@ -814,7 +826,6 @@
     "copy_workdir": "作業ディレクトリをコピー",
     "copy_project_directory": "プロジェクトディレクトリをコピー",
     "close": "閉じる",
-    "fact_created": "作成 {{time}}",
     "fact_took": "所要 {{duration}}",
     "details_input": "入力",
     "details_output": "出力",
@@ -834,6 +845,15 @@
     "search_placeholder": "この実行を検索…",
     "no_matches": "一致するステップはありません。",
     "more_actions": "その他",
+    "purge_log": "実行ログを消去",
+    "purge_confirm_title": "この実行のログを消去しますか？",
+    "purge_confirm_body": "すべてのステップ、ツールの入力と出力、エージェントの最終出力が削除され、誰も閲覧できなくなります。実行のステータス、所要時間、使用量は残ります。この操作は元に戻せません。",
+    "purge_confirm_action": "ログを消去",
+    "purge_cancel": "キャンセル",
+    "purge_done": "実行ログを消去しました",
+    "purge_failed": "実行ログを消去できませんでした",
+    "purged_by": "{{name}} が実行ログを消去しました · {{time}}",
+    "kind_text": "エージェント",
     "kind_tool": "ツール",
     "kind_thinking": "思考",
     "kind_error": "エラー",
@@ -853,17 +873,6 @@
     "tool_kind_write": "編集",
     "tool_kind_read": "読み取り",
     "tool_kind_misc": "その他",
-    "trigger_text": "トリガー",
-    "trigger_doc_comment": "ドキュメントのコメントから",
-    "purge_log": "実行ログを消去",
-    "purge_confirm_title": "この実行のログを消去しますか？",
-    "purge_confirm_body": "すべてのステップ、ツールの入力と出力、エージェントの最終出力が削除され、誰も閲覧できなくなります。実行のステータス、所要時間、使用量は残ります。この操作は元に戻せません。",
-    "purge_confirm_action": "ログを消去",
-    "purge_cancel": "キャンセル",
-    "purge_done": "実行ログを消去しました",
-    "purge_failed": "実行ログを消去できませんでした",
-    "purged_by": "{{name}} が実行ログを消去しました · {{time}}",
-    "kind_text": "エージェント",
     "trigger_wakeup": "起動",
     "context_receipt_title": "受け取ったコンテキスト",
     "context_receipt_summary_other": "{{count}} 件のソース",
@@ -907,7 +916,9 @@
     "tool_details_hidden_title": "ツールの入力と出力は非表示です",
     "tool_details_hidden_body": "このエージェントのオーナーとワークスペース管理者のみが閲覧できます。",
     "tool_details_hidden_toolbar": "ツールの詳細は非表示",
-    "tool_details_restricted_toolbar": "ツールの詳細はオーナーと管理者のみに表示"
+    "tool_details_restricted_toolbar": "ツールの詳細はオーナーと管理者のみに表示",
+    "antigravity_live_unavailable": "Antigravity は現在、リアルタイム実行イベントを提供していません。実行完了後に実行記録を確認できます。",
+    "fact_created": "作成 {{time}}"
   },
   "task_failure": {
     "cancelled_by_system": "システムによってキャンセルされました",
@@ -917,7 +928,10 @@
       "runtime_offline": "デーモンがオフライン",
       "runtime_reconnect_timeout": "デーモンが時間内に再接続しませんでした",
       "runtime_recovery": "デーモンが再起動しました",
+      "runtime_access_revoked": "ランタイムへのアクセスが取り消されました",
       "timeout": "実行がタイムアウトしました",
+      "cleanup_unconfirmed": "エージェントプロセスの終了を確認できませんでした",
+      "cleanup_blocked": "前回の実行が未終了の可能性。手動で再実行",
       "iteration_limit": "反復回数の上限に達しました",
       "agent_blocked": "人による入力を待機中",
       "api_invalid_request": "モデル API に拒否されました",
@@ -931,38 +945,27 @@
       "agent_error_provider_capacity_or_rate_limit": "プロバイダーによるレート制限",
       "agent_error_provider_server_error": "プロバイダーのサーバーエラー",
       "agent_error_provider_network": "プロバイダーへの接続でネットワークエラー",
+      "agent_error_provider_content_filter": "プロバイダーのコンテンツフィルターによるブロック",
       "agent_error_process_failure": "エージェントプロセスがクラッシュしました",
       "agent_error_empty_or_unparseable_output": "エージェントから使用可能な出力がありません",
       "agent_error_agent_timeout": "エージェントがタイムアウトしました",
       "agent_error_context_overflow": "コンテキストウィンドウを超過しました",
       "agent_error_missing_config": "API キーまたは設定がありません",
       "agent_error_model_not_found_or_unavailable": "モデルを利用できません",
-      "agent_error_runtime_version_unsupported": "ランナー CLI のバージョンはサポートされていません",
-      "agent_error_runtime_missing_executable": "ランナー CLI がインストールされていません",
+      "agent_error_runtime_version_unsupported": "エージェント CLI のバージョンが非対応です",
+      "agent_error_runtime_missing_executable": "エージェント CLI がインストールされていません",
       "agent_error_unknown": "エージェント実行エラー",
-      "agent_fallback_message": "エージェントがフォールバックメッセージを返しました",
+      "agent_fallback_message": "エージェントが有効な返信を生成できませんでした",
       "codex_resume_oversized": "セッションが大きすぎて再開できません",
       "idle_watchdog": "エージェントが長時間応答しなかったため停止しました",
       "local_directory_error": "ローカルディレクトリエラー",
+      "local_directory_missing": "プロジェクトのローカルフォルダが見つかりません",
       "cancelled": "システムによってキャンセルされました",
       "agent_error": "エージェント実行エラー",
-      "codex_semantic_inactivity": "Codex に進行がないままタイムアウトしました",
+      "codex_semantic_inactivity": "Codex の処理が進まなくなりました",
       "manual": "ユーザーがキャンセルしました",
-      "user_cancelled": "ユーザーがキャンセルしました",
-      "runtime_access_revoked": "ランタイムへのアクセスが取り消されました",
-      "cleanup_unconfirmed": "エージェントプロセスの終了を確認できませんでした",
-      "cleanup_blocked": "前回の実行が未終了の可能性。手動で再実行",
-      "agent_error_provider_content_filter": "プロバイダーのコンテンツフィルターによるブロック",
-      "local_directory_missing": "プロジェクトのローカルフォルダが見つかりません"
+      "user_cancelled": "ユーザーがキャンセルしました"
     }
-  },
-  "runtime_filter": {
-    "all": "すべてのランタイム",
-    "section_local": "ローカル",
-    "section_remote": "リモート",
-    "section_cloud": "クラウド",
-    "agent_count_other": "エージェント {{count}} 件",
-    "empty": "まだマシンがありません"
   },
   "last_active": {
     "today": "今日",
@@ -970,34 +973,31 @@
     "none": "30 日間アクティビティなし"
   },
   "toolbar": {
+    "section_availability": "可用性",
+    "section_access": "アクセス",
+    "section_runtime": "ランタイム",
+    "section_owner": "オーナー",
+    "section_model": "モデル",
     "result_count_title": "該当エージェント / スコープ内全体",
     "filter_label": "フィルター",
     "filter_active_count_other": "{{count}} 件のフィルター",
     "clear_filters": "フィルターをクリア",
-    "section_availability": "可用性",
-    "section_access": "アクセス",
-    "section_runtime": "ランタイム",
     "display": "表示",
     "sort_by": "並び替え",
     "direction_asc": "昇順",
     "direction_desc": "降順",
-    "section_columns": "列",
-    "section_owner": "オーナー",
-    "section_model": "モデル"
+    "section_columns": "列"
   },
   "creation_studio": {
     "title": "エージェントを作成",
     "squad_title": "このスクワッド用のエージェントを作成",
     "duplicate_title": "{{name}} を複製",
-    "back": "戻る",
-    "eyebrow": "エージェント作成",
-    "choose_title": "どの方法で始めますか？",
-    "recommended": "おすすめ",
-    "continue": "続ける",
-    "step_choose": "開始方法を選択",
-    "step_configure": "確認して設定",
     "step_ai": "会話で作成",
     "modes": {
+      "ai": {
+        "title": "AI で作成",
+        "description": "対話で編集可能な設定の下書きを作成します。"
+      },
       "blank": {
         "title": "空白から始める",
         "description": "名前、指示、ランタイムを自分で設定します。"
@@ -1005,10 +1005,6 @@
       "template": {
         "title": "テンプレートを使用",
         "description": "整理された指示とスキルを基に、ワークスペースに合わせて詳細を調整します。"
-      },
-      "ai": {
-        "title": "AI で作成",
-        "description": "対話で編集可能な設定の下書きを作成します。"
       }
     },
     "sections": {
@@ -1036,40 +1032,39 @@
       }
     },
     "builder": {
-      "setup_title": "Agent Builder のランタイムを選択",
-      "setup_description": "このランタイムは作成時の対話と、新しいエージェントの既定値に使われます。",
-      "start": "会話を開始",
-      "connect_runtime": "ランタイムを接続",
+      "draft_parse_failed": "この返信からフォームを入力できませんでした。エージェントに下書きの再生成を依頼するか、手動で入力してください。",
       "start_failed": "Agent Builder を開始できませんでした。",
       "send_failed": "メッセージを送信できませんでした。",
       "stop_failed": "現在の生成を停止できませんでした。",
       "switch_runtime_failed": "ランタイムを切り替えられませんでした。会話は引き続き元のランタイムで実行されています。",
       "switch_runtime_pending": "現在の返信を停止するとランタイムを切り替えられます。",
       "switch_runtime_success": "ランタイムを切り替えました。下書き設定はそのまま残り、以降の会話は新しいランタイムで新しいモデルセッションとして続きます。",
+      "conversation_tab": "会話",
       "chat_title": "Agent Builder",
       "runtime_online": "ランタイムはオンライン",
       "runtime_offline": "ランタイムはオフライン",
       "empty_title": "このエージェントに何をさせますか？",
-      "empty_description": "このエージェントに任せたいことを説明してください。",
+      "empty_description": "役割、ワークフロー、使用するツールを説明してください。設定の下書きを作成します。",
       "prompt_review": "フロントエンドの Pull Request をレビュー",
       "prompt_research": "競合を調査して結果を要約",
       "prompt_assistant": "チームのプロジェクト計画と文章作成を支援",
       "thinking": "下書きを更新中…",
       "placeholder": "必要なエージェントを説明…",
       "send": "メッセージを送信",
-      "draft_parse_failed": "この返信からフォームを入力できませんでした。エージェントに下書きの再生成を依頼するか、手動で入力してください。",
-      "conversation_tab": "会話"
+      "setup_title": "Agent Builder のランタイムを選択",
+      "setup_description": "このランタイムは作成時の対話と、新しいエージェントの既定値に使われます。",
+      "start": "会話を開始",
+      "connect_runtime": "ランタイムを接続"
     },
     "live_draft": "エージェント設定",
     "live_draft_hint": "下書きは直接編集できます。",
     "duplicate_env_notice": "指示、スキル、コマンド引数がコピーされます。環境変数、MCP サーバー、マシンローカルのランタイム設定はコピーされません。",
     "duplicate_runtime_reset_notice": "元のランタイムが利用できないため、このコピーは別のランタイムで実行されます。モデル・思考レベル・速度は選択したランタイムでのみ有効なため、クリアされました。",
-    "create_and_open": "作成して開く",
+    "create_agent": "エージェントを作成",
     "create_and_add": "作成してスクワッドに追加",
     "creating": "エージェントを作成中…",
     "create_failed": "エージェントを作成できませんでした。",
     "name_conflict": "同じ名前のエージェントがすでに存在します。",
-    "created": "{{name}} を作成しました",
     "drafts": {
       "title": "下書き",
       "untitled": "無題の下書き",
@@ -1077,11 +1072,10 @@
       "discard_confirm": "会話と右側の設定は完全に削除されます。",
       "discard_title": "この作成を破棄しますか？",
       "discard_cancel": "編集を続ける",
-      "banner": "未完了の下書きが {{count}} 件あります",
       "pick_hint": "続きを選んでください。",
-      "banner_other": "未完了の下書きが {{count}} 件あります"
+      "banner_other": "未完了の下書きが {{count}} 件あります",
+      "banner": "未完了の下書きが {{count}} 件あります"
     },
-    "create_agent": "エージェントを作成",
     "close": "閉じる",
     "steps": {
       "runtime": "ランタイムを選択",
@@ -1147,74 +1141,16 @@
       "footer_selected": "選択中：",
       "cancel": "キャンセル",
       "next": "次へ"
-    }
-  },
-  "actions": {
-    "selected_other": "{{count}} 件選択中",
-    "clear_selection": "選択を解除"
-  },
-  "export_import": {
-    "menu": "インポート / エクスポート",
-    "export_action": "エージェントをエクスポート",
-    "export_downloading": "エクスポート中…",
-    "export_error": "エクスポートに失敗しました：{{message}}",
-    "export_dialog_title": "エージェントをエクスポート",
-    "export_dialog_description": "エクスポートファイルに書き込むエージェントを選択します。カスタム環境変数と MCP 設定は平文でエクスポートされるため、資格情報として扱ってください。",
-    "export_agents_label_other": "{{count}} 件選択中",
-    "export_select_all": "すべて選択",
-    "export_clear_selection": "クリア",
-    "export_search_placeholder": "エージェントを検索",
-    "export_list_empty": "エクスポートできるエージェントがありません。",
-    "export_list_no_match": "一致するエージェントがありません。",
-    "export_submit_other": "エージェントを {{count}} 件エクスポート",
-    "export_submitting": "エクスポート中…",
-    "export_done_other": "エージェントを {{count}} 件エクスポートしました",
-    "export_none_to_export": "エクスポートする内容がありませんでした。",
-    "export_row_action": "エクスポート",
-    "export_batch_action_other": "エクスポート（{{count}}）",
-    "import_action": "エージェントをインポート",
-    "import_dialog_title": "エージェントをインポート",
-    "import_dialog_description": "multica-agent-export JSON ファイルを選択して、エージェントをこのワークスペースに復元します。カスタム環境変数と MCP 設定を含むエージェント構成はそのまま復元されます。",
-    "import_file_label": "エクスポートファイル",
-    "import_file_empty": "ファイルが選択されていません",
-    "import_invalid_file": "multica のエージェントエクスポートファイルではないようです。",
-    "import_conflict_label": "エージェント名が既に存在する場合",
-    "import_conflict_skip": "スキップ",
-    "import_conflict_fail": "停止して報告",
-    "import_conflict_rename": "「（imported）」を付けて作成",
-    "import_runtime_label": "デフォルトのランタイム（任意）",
-    "import_runtime_placeholder": "各エージェントのランタイムを使用",
-    "import_submit": "エージェントを {{count}} 件インポート",
-    "import_submitting": "インポート中…",
-    "import_report_title": "インポート結果",
-    "import_report_done": "完了",
-    "import_status_created": "作成済み",
-    "import_status_renamed": "名前変更済み",
-    "import_status_skipped": "スキップ済み",
-    "import_status_failed": "失敗",
-    "import_error": "インポートに失敗しました：{{message}}",
-    "import_cancel": "キャンセル"
-  },
-  "sections": {
-    "runs_count_other": "{{count}} 件の実行",
-    "recent_this_week_other": "今週 {{count}} 件",
-    "view_all": "すべて表示",
-    "open": "開く",
-    "edit": "編集",
-    "add": "追加",
-    "manage": "管理",
-    "instructions_empty": "まだ指示はありません。"
-  },
-  "panel": {
-    "status": "ステータス",
-    "runs_7d": "実行 (7日)",
-    "edit_access_aria": "アクセス: {{value}}。アクセスを変更",
-    "all_settings": "すべての設定",
-    "apps": "アプリ",
-    "apps_needs_account_other": "{{count}} 件が自分のアカウントを必要としています",
-    "apps_count_other": "{{count}} 個のアプリ",
-    "apps_none": "なし",
-    "apps_aria": "アプリ: {{value}}。アプリを表示"
+    },
+    "back": "戻る",
+    "eyebrow": "エージェント作成",
+    "choose_title": "どの方法で始めますか？",
+    "recommended": "おすすめ",
+    "continue": "続ける",
+    "step_choose": "開始方法を選択",
+    "step_configure": "確認して設定",
+    "create_and_open": "作成して開く",
+    "created": "{{name}} を作成しました"
   },
   "intro": {
     "title": "最初の AI チームメイトを迎える",
@@ -1273,5 +1209,69 @@
   "lifecycle": {
     "danger_zone": "危険な操作",
     "restore_label": "エージェントを復元"
+  },
+  "sort": {
+    "label_recent": "最近のアクティビティ",
+    "label_name": "名前",
+    "label_runs": "実行回数の多い順",
+    "label_created": "最近作成"
+  },
+  "skill_attach": {
+    "trigger_aria": "ワークスペースのスキルを追加",
+    "trigger_label": "追加"
+  },
+  "runtime_filter": {
+    "all": "すべてのランタイム",
+    "section_local": "ローカル",
+    "section_remote": "リモート",
+    "section_cloud": "クラウド",
+    "agent_count_other": "エージェント {{count}} 件",
+    "empty": "まだマシンがありません"
+  },
+  "actions": {
+    "selected_other": "{{count}} 件選択中",
+    "clear_selection": "選択を解除"
+  },
+  "export_import": {
+    "menu": "インポート / エクスポート",
+    "export_action": "エージェントをエクスポート",
+    "export_downloading": "エクスポート中…",
+    "export_error": "エクスポートに失敗しました：{{message}}",
+    "export_dialog_title": "エージェントをエクスポート",
+    "export_dialog_description": "エクスポートファイルに書き込むエージェントを選択します。カスタム環境変数と MCP 設定は平文でエクスポートされるため、資格情報として扱ってください。",
+    "export_agents_label_other": "{{count}} 件選択中",
+    "export_select_all": "すべて選択",
+    "export_clear_selection": "クリア",
+    "export_search_placeholder": "エージェントを検索",
+    "export_list_empty": "エクスポートできるエージェントがありません。",
+    "export_list_no_match": "一致するエージェントがありません。",
+    "export_submit_other": "エージェントを {{count}} 件エクスポート",
+    "export_submitting": "エクスポート中…",
+    "export_done_other": "エージェントを {{count}} 件エクスポートしました",
+    "export_none_to_export": "エクスポートする内容がありませんでした。",
+    "export_row_action": "エクスポート",
+    "export_batch_action_other": "エクスポート（{{count}}）",
+    "import_action": "エージェントをインポート",
+    "import_dialog_title": "エージェントをインポート",
+    "import_dialog_description": "multica-agent-export JSON ファイルを選択して、エージェントをこのワークスペースに復元します。カスタム環境変数と MCP 設定を含むエージェント構成はそのまま復元されます。",
+    "import_file_label": "エクスポートファイル",
+    "import_file_empty": "ファイルが選択されていません",
+    "import_invalid_file": "multica のエージェントエクスポートファイルではないようです。",
+    "import_conflict_label": "エージェント名が既に存在する場合",
+    "import_conflict_skip": "スキップ",
+    "import_conflict_fail": "停止して報告",
+    "import_conflict_rename": "「（imported）」を付けて作成",
+    "import_runtime_label": "デフォルトのランタイム（任意）",
+    "import_runtime_placeholder": "各エージェントのランタイムを使用",
+    "import_submit": "エージェントを {{count}} 件インポート",
+    "import_submitting": "インポート中…",
+    "import_report_title": "インポート結果",
+    "import_report_done": "完了",
+    "import_status_created": "作成済み",
+    "import_status_renamed": "名前変更済み",
+    "import_status_skipped": "スキップ済み",
+    "import_status_failed": "失敗",
+    "import_error": "インポートに失敗しました：{{message}}",
+    "import_cancel": "キャンセル"
   }
 }

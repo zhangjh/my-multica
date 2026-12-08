@@ -7,14 +7,14 @@ import {
   AlertCircle,
   ArrowDownToLine,
   ArrowLeftRight,
-  ArrowUpFromLine,
+  ArrowUp as ArrowUpFromLine,
   CheckCircle2,
   Loader2,
   RefreshCw,
   Search,
   SkipForward,
   Upload,
-} from "lucide-react";
+} from "@multica/ui/icons";
 import type {
   Agent,
   AgentExportFile,

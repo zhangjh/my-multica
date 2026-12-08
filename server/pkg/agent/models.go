@@ -549,6 +549,19 @@ func ModelKnownIncompatibleWithProvider(providerType, model string) bool {
 		if strings.HasPrefix(lookupID, "gpt-") || isOpenAIReasoningSeriesID(lookupID) {
 			return false
 		}
+	case "qwen", "gemini":
+		// Fork capability: these runtimes have static catalogs. A model that is
+		// a known native model of another provider must be rejected, while an
+		// account-specific ID outside our catalog is left alone (cannot classify).
+		if accepted, ok := acceptedModelIDsForProvider(providerType); ok {
+			if accepted[lookupID] {
+				return false
+			}
+			if isRuntimeSpecificModelID(model) {
+				return true
+			}
+		}
+		return false
 	default:
 		return false
 	}
