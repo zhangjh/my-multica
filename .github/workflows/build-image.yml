@@ -1,0 +1,104 @@
+name: Build Backend Image
+
+# 二开自用镜像流水线。
+#
+# 目的：把所有 Go 编译都放在 GitHub Actions 上完成，VPS 只负责 docker pull
+# 和 docker compose up。这样 2 核 VPS 不会因为 go build 打满 IO 而卡死 SSH。
+#
+# 触发：
+#   - push 到 trunk，且改动了后端相关文件（server/、Dockerfile、docker/）
+#   - 手动 workflow_dispatch
+#
+# 产物：
+#   ghcr.io/<owner>/multica-backend:latest     滚动指针
+#   ghcr.io/<owner>/multica-backend:trunk      分支名
+#   ghcr.io/<owner>/multica-backend:sha-<7位>  精确对应提交，用于回滚
+#
+# 只构建 linux/amd64（VPS 架构），不做多架构，单 job 分钟级完成。
+
+on:
+  push:
+    branches: [trunk]
+    paths:
+      - 'server/**'
+      - 'Dockerfile'
+      - 'docker/**'
+      - '.github/workflows/build-image.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: build-backend-image-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  IMAGE: ghcr.io/${{ github.repository_owner }}/multica-backend
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build timestamp
+        run: echo "BUILD_DATE=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_ENV"
+
+      - name: Compute image tags
+        id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ${{ env.IMAGE }}
+          tags: |
+            type=raw,value=latest,enable=${{ github.ref == 'refs/heads/trunk' }}
+            type=raw,value=trunk,enable=${{ github.ref == 'refs/heads/trunk' }}
+            type=sha,prefix=sha-,format=short
+          labels: |
+            org.opencontainers.image.title=Multica Backend
+            org.opencontainers.image.description=Multica self-hosted backend (fork)
+
+      - name: Setup Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Login to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and push
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: Dockerfile
+          platforms: linux/amd64
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          build-args: |
+            VERSION=trunk-${{ github.run_number }}
+            COMMIT=${{ github.sha }}
+            DATE=${{ env.BUILD_DATE }}
+          cache-from: type=gha,scope=backend-trunk
+          cache-to: type=gha,mode=max,scope=backend-trunk
+          # 单架构用途不需要 provenance/SBOM，省一次 manifest 推送
+          provenance: false
+          sbom: false
+
+      - name: Summary
+        run: |
+          {
+            echo "### 后端镜像已推送"
+            echo ""
+            echo '```'
+            echo "${{ steps.meta.outputs.tags }}"
+            echo '```'
+            echo ""
+            echo "提交: \`${{ github.sha }}\`"
+            echo ""
+            echo "VPS 部署: \`docker compose pull backend && docker compose up -d --no-deps backend\`"
+          } >> "$GITHUB_STEP_SUMMARY"
