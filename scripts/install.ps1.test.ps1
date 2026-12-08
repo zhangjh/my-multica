@@ -220,10 +220,15 @@ function docker {
                 $global:LASTEXITCODE = 1
                 return
             }
+            # Only the backend service exists: this fork's selfhost file
+            # publishes no frontend container (the web app runs on Cloudflare
+            # Workers), and Compose omits services the file does not define.
+            # Listing a phantom frontend here made Get-ComposeConfiguredPort
+            # throw on a service that is not in the file, which silently turned
+            # the occupied-port preflight off for every case.
             $config = @{
                 services = @{
-                    backend  = @{ ports = @(@{ mode = "ingress"; host_ip = "127.0.0.1"; target = 8080; published = "$(Get-StubBackendPort)"; protocol = "tcp" }) }
-                    frontend = @{ ports = @(@{ mode = "ingress"; host_ip = "127.0.0.1"; target = 3000; published = "$(Get-StubFrontendPort)"; protocol = "tcp" }) }
+                    backend = @{ ports = @(@{ mode = "ingress"; host_ip = "127.0.0.1"; target = 8080; published = "$(Get-StubBackendPort)"; protocol = "tcp" }) }
                 }
             }
             return (($config | ConvertTo-Json -Depth 6) -split "`n")
