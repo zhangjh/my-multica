@@ -116,21 +116,26 @@ if ($null -ne $failureResult) {
 # ---------------------------------------------------------------------------
 # 3. End to end: the probed URL and the printed URLs are the published ports
 # ---------------------------------------------------------------------------
+# This fork's self-host stack publishes no frontend container (the web app runs
+# on Cloudflare Workers), so the installer never prints a Frontend line and the
+# expected value for every case is $null there.
+$expectedFrontend = if (Select-String -Path (Join-Path $RepoRoot "docker-compose.selfhost.yml") -Pattern '^  frontend:' -Quiet) { "3000" } else { $null }
+
 $cases = @(
-    @{ Label = "defaults"; Env = @{}; Mutation = $null; Backend = "8080" }
-    @{ Label = "env-file PORT"; Env = @{}; Mutation = @{ PORT = "9100" }; Backend = "9100" }
-    @{ Label = "env-file BACKEND_PORT"; Env = @{}; Mutation = @{ BACKEND_PORT = "9200" }; Backend = "9200" }
-    @{ Label = "env-file API_PORT"; Env = @{}; Mutation = @{ API_PORT = "9300" }; Backend = "9300" }
-    @{ Label = "env-file SERVER_PORT"; Env = @{}; Mutation = @{ SERVER_PORT = "9400" }; Backend = "9400" }
-    @{ Label = "ambient PORT beats .env"; Env = @{ PORT = "9500" }; Mutation = @{ PORT = "9100" }; Backend = "9500" }
-    @{ Label = "ambient BACKEND_PORT beats .env"; Env = @{ BACKEND_PORT = "9600" }; Mutation = @{ PORT = "9100" }; Backend = "9600" }
-    @{ Label = "ambient API_PORT beats .env"; Env = @{ API_PORT = "9700" }; Mutation = @{ PORT = "9100" }; Backend = "9700" }
-    @{ Label = "ambient SERVER_PORT beats .env"; Env = @{ SERVER_PORT = "9800" }; Mutation = @{ PORT = "9100" }; Backend = "9800" }
+    @{ Label = "defaults"; Env = @{}; Mutation = $null; Backend = "8080"; Frontend = $expectedFrontend }
+    @{ Label = "env-file PORT"; Env = @{}; Mutation = @{ PORT = "9100" }; Backend = "9100"; Frontend = $expectedFrontend }
+    @{ Label = "env-file BACKEND_PORT"; Env = @{}; Mutation = @{ BACKEND_PORT = "9200" }; Backend = "9200"; Frontend = $expectedFrontend }
+    @{ Label = "env-file API_PORT"; Env = @{}; Mutation = @{ API_PORT = "9300" }; Backend = "9300"; Frontend = $expectedFrontend }
+    @{ Label = "env-file SERVER_PORT"; Env = @{}; Mutation = @{ SERVER_PORT = "9400" }; Backend = "9400"; Frontend = $expectedFrontend }
+    @{ Label = "ambient PORT beats .env"; Env = @{ PORT = "9500" }; Mutation = @{ PORT = "9100" }; Backend = "9500"; Frontend = $expectedFrontend }
+    @{ Label = "ambient BACKEND_PORT beats .env"; Env = @{ BACKEND_PORT = "9600" }; Mutation = @{ PORT = "9100" }; Backend = "9600"; Frontend = $expectedFrontend }
+    @{ Label = "ambient API_PORT beats .env"; Env = @{ API_PORT = "9700" }; Mutation = @{ PORT = "9100" }; Backend = "9700"; Frontend = $expectedFrontend }
+    @{ Label = "ambient SERVER_PORT beats .env"; Env = @{ SERVER_PORT = "9800" }; Mutation = @{ PORT = "9100" }; Backend = "9800"; Frontend = $expectedFrontend }
     # An explicitly empty higher-priority alias contributes no port, so the chain
     # continues. Expressed through .env because whether an *ambient* empty value
     # survives into a child process is platform-dependent; the Bash suite covers
     # the ambient-empty case on POSIX.
-    @{ Label = "env-file empty BACKEND_PORT falls back"; Env = @{}; Mutation = @{ BACKEND_PORT = ""; PORT = "9100" }; Backend = "9100" }
+    @{ Label = "env-file empty BACKEND_PORT falls back"; Env = @{}; Mutation = @{ BACKEND_PORT = ""; PORT = "9100" }; Backend = "9100"; Frontend = $expectedFrontend }
 )
 
 $runnerScript = Join-Path ([System.IO.Path]::GetTempPath()) "multica-install-ps1-case.ps1"
@@ -324,11 +329,6 @@ function Invoke-InstallerCase {
     Remove-Item $workDir -Recurse -Force -ErrorAction SilentlyContinue
     return @{ ExitCode = $exitCode; Output = ($output | Out-String); Probes = $probes }
 }
-
-# This fork's self-host stack publishes no frontend container (the web app runs
-# on Cloudflare Workers), so the installer never prints a Frontend line and the
-# expected value for those cases is $null.
-$expectedFrontend = if (Select-String -Path (Join-Path $RepoRoot "docker-compose.selfhost.yml") -Pattern '^  frontend:' -Quiet) { "3000" } else { $null }
 
 function Assert-PublishedPorts {
     param([hashtable]$Case, [hashtable]$Result)
