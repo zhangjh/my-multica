@@ -1,0 +1,95 @@
+name: Build Web Image
+
+# 前端镜像流水线。
+#
+# 背景：前端原先跑在 Cloudflare Workers 免费版，每请求 10 ms CPU。这个 Next.js
+# 应用（首页约 370 KB HTML / 262 个内联 SVG，登录页 24 KB）稳定超预算，表现为
+# "Error 1102 / HTTP 503"。搬到 VPS 常驻 Node 进程后没有 CPU 配额，问题消失。
+#
+# 和 build-image.yml 一样，编译只在 GitHub Actions 上做，VPS 只 pull。
+#
+# 产物：
+#   ghcr.io/<owner>/multica-web:latest     滚动指针
+#   ghcr.io/<owner>/multica-web:trunk      分支名
+#   ghcr.io/<owner>/multica-web:sha-<7位>  精确对应提交，用于回滚
+
+on:
+  push:
+    branches: [trunk]
+    paths:
+      - 'apps/web/**'
+      - 'packages/**'
+      - 'pnpm-lock.yaml'
+      - 'pnpm-workspace.yaml'
+      - 'Dockerfile.web'
+      - '.github/workflows/build-web-image.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: build-web-image-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  IMAGE: ghcr.io/${{ github.repository_owner }}/multica-web
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Compute image tags
+        id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ${{ env.IMAGE }}
+          tags: |
+            type=raw,value=latest,enable=${{ github.ref == 'refs/heads/trunk' }}
+            type=raw,value=trunk,enable=${{ github.ref == 'refs/heads/trunk' }}
+            type=sha,prefix=sha-,format=short
+          labels: |
+            org.opencontainers.image.title=Multica Web
+            org.opencontainers.image.description=Multica self-hosted web frontend (fork)
+
+      - name: Setup Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Login to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and push
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: Dockerfile.web
+          platforms: linux/amd64
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          build-args: |
+            NEXT_PUBLIC_APP_VERSION=trunk-${{ github.run_number }}
+          cache-from: type=gha,scope=web-trunk
+          cache-to: type=gha,mode=max,scope=web-trunk
+          provenance: false
+          sbom: false
+
+      - name: Summary
+        run: |
+          {
+            echo "### 前端镜像已推送"
+            echo ""
+            echo '```'
+            echo "${{ steps.meta.outputs.tags }}"
+            echo '```'
+            echo ""
+            echo "提交: \`${{ github.sha }}\`"
+          } >> "$GITHUB_STEP_SUMMARY"
