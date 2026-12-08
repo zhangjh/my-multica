@@ -7,6 +7,7 @@ import {
   resolveDocsUrl,
   resolveRemoteApiUrl,
 } from "./config/runtime-urls";
+import { LANDING_PATH_PREFIXES, LANDING_ROUTES } from "./lib/landing-locale-path";
 import { createMDX } from "fumadocs-mdx/next";
 
 // Load root .env so local next.config.ts rewrites see REMOTE_API_URL / DOCS_URL.
@@ -38,6 +39,32 @@ const allowedDevOrigins = process.env.CORS_ALLOWED_ORIGINS
       .filter(Boolean)
   : undefined;
 
+// Marketing pages are anonymous and identical for every visitor of the same
+// URL — the language lives in the path (`/`, `/zh`, `/ko`, `/ja`) and anything
+// personalized happens in the client after hydration. Marking them cacheable
+// lets Cloudflare serve them from the edge without invoking the Worker at all.
+//
+// Without this every view re-renders ~370 KB of HTML inside the Worker, which
+// costs ~600 ms of CPU against the Workers Free plan's 10 ms per-request
+// budget and surfaces as "Error 1102 Worker exceeded CPU time limit". App
+// routes are deliberately absent from this list and keep Next's
+// `private, no-store`, so session-scoped pages are never shared between
+// visitors.
+const MARKETING_CACHE_CONTROL = "public, s-maxage=3600, stale-while-revalidate=86400";
+
+function marketingCacheSources(): string[] {
+  const sources = new Set<string>();
+  for (const prefix of ["", ...Object.keys(LANDING_PATH_PREFIXES)]) {
+    const base = prefix ? `/${prefix}` : "";
+    sources.add(base || "/");
+    for (const route of LANDING_ROUTES) {
+      sources.add(`${base}/${route}`);
+      sources.add(`${base}/${route}/:path*`);
+    }
+  }
+  return [...sources];
+}
+
 const nextConfig: NextConfig = {
   ...(process.env.STANDALONE === "true" ? { output: "standalone" as const } : {}),
   // Otherwise `next dev` writes a generic apps/web/AGENTS.md; agent guidance
@@ -68,6 +95,12 @@ const nextConfig: NextConfig = {
       { pathname: "/images/**", search: "" },
       { pathname: "/usecases/**", search: "" },
     ],
+  },
+  async headers() {
+    return marketingCacheSources().map((source) => ({
+      source,
+      headers: [{ key: "Cache-Control", value: MARKETING_CACHE_CONTROL }],
+    }));
   },
   async rewrites() {
     return {

@@ -346,36 +346,6 @@ describe("proxy marketing-site language URLs", () => {
 });
 
 
-describe("edge caching for marketing pages", () => {
-  const cacheControl = (res: Response) => res.headers.get("cache-control");
-
-  // A marketing page is anonymous and its language is in the URL, so the edge
-  // may serve it without running the Worker. That is the only way the site
-  // fits the Free plan's 10 ms CPU budget per request.
-  it.each(["/", "/download", "/zh", "/ko/usecases/auto-data-analysis", "/ja/about"])(
-    "lets Cloudflare cache %s at the edge",
-    (path) => {
-      expect(cacheControl(middleware(makeRequest(path, { "multica-locale": "en" })))).toContain("s-maxage=3600");
-    },
-  );
-
-  it("keeps app routes out of the cache", () => {
-    expect(cacheControl(middleware(makeRequest("/login")))).toBeNull();
-    expect(cacheControl(middleware(makeRequest("/acme/issues")))).toBeNull();
-    expect(cacheControl(middleware(makeRequest("/zh/issues")))).toBeNull();
-  });
-
-  it("does not cache the redirect a picked language needs on the root URL", () => {
-    // `/` with a locale cookie must keep redirecting to that language's URL.
-    // A cached English copy would freeze the root on one language at the edge.
-    const res = middleware(makeRequest("/", { "multica-locale": "zh-Hans" }, "www.multica.ai"));
-
-    expect(res.headers.get("location")).toBe("https://www.multica.ai/zh");
-    expect(cacheControl(res)).toBeNull();
-  });
-});
-
-
 describe("upload route bypasses the buffering proxy", () => {
   it.each(["/api/upload-file", "/api/upload-file/"])(
     "excludes %s from Proxy matching",

@@ -26,3 +26,34 @@ describe("image optimization paths", () => {
     },
   );
 });
+
+describe("edge cache headers", () => {
+  const headerRoutes = () => nextConfig.headers?.() ?? Promise.resolve([]);
+
+  // A marketing page is anonymous and its language is in the URL, so the edge
+  // may serve it without invoking the Worker. That is what keeps the site
+  // inside the Workers Free plan's 10 ms CPU budget.
+  it("marks marketing pages in every language as cacheable", async () => {
+    const sources = (await headerRoutes()).map((route) => route.source);
+
+    for (const source of ["/", "/about", "/zh", "/zh/download", "/ko", "/ja/usecases/:path*"]) {
+      expect(sources).toContain(source);
+    }
+  });
+
+  it("keeps app routes on Next's private, no-store default", async () => {
+    const sources = (await headerRoutes()).map((route) => route.source);
+
+    for (const source of ["/login", "/acme/issues", "/zh/issues", "/:workspaceSlug", "/api/:path*"]) {
+      expect(sources).not.toContain(source);
+    }
+  });
+
+  it("sets one hour of edge cache with a stale window", async () => {
+    const rule = (await headerRoutes()).find((route) => route.source === "/zh");
+
+    expect(rule?.headers).toEqual([
+      { key: "Cache-Control", value: "public, s-maxage=3600, stale-while-revalidate=86400" },
+    ]);
+  });
+});

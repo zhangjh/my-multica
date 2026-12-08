@@ -48,33 +48,7 @@ function resolveLocale(req: NextRequest): SupportedLocale {
 function nextWithLocale(req: NextRequest, locale = resolveLocale(req)): NextResponse {
   const headers = new Headers(req.headers);
   headers.set(MULTICA_LOCALE_HEADER, locale);
-  const response = NextResponse.next({ request: { headers } });
-  return isLandingPath(req.nextUrl.pathname) ? withEdgeCache(response, req) : response;
-}
-
-/**
- * Let Cloudflare cache a rendered marketing page at the edge.
- *
- * Without this the response carries Next's `private, no-store`, so the Worker
- * re-renders the whole React tree on every view — 370 KB of HTML and ~600 ms of
- * CPU for the home page, against the Free plan's 10 ms per-request budget, which
- * is what surfaces as "Error 1102 Worker exceeded CPU time limit". A marketing
- * page is anonymous and identical for every visitor of the same URL, so caching
- * it costs nothing in correctness: the locale is in the URL (`/`, `/zh`, `/ko`,
- * `/ja`) rather than only in a cookie, and anything personalized happens in the
- * client after hydration.
- *
- * App routes deliberately keep `private, no-store` — they carry session-scoped
- * data and must never be shared between visitors.
- */
-function withEdgeCache(response: NextResponse, req: NextRequest): NextResponse {
-  if (req.method === "GET") {
-    response.headers.set(
-      "Cache-Control",
-      "public, s-maxage=3600, stale-while-revalidate=86400",
-    );
-  }
-  return response;
+  return NextResponse.next({ request: { headers } });
 }
 
 // Kept as the classic `middleware.ts` (edge runtime) instead of Next 16's
@@ -100,9 +74,7 @@ function routeLandingLocale(
     url.pathname = prefixed.path;
     const headers = new Headers(req.headers);
     headers.set(MULTICA_LOCALE_HEADER, prefixed.locale);
-    // `splitLandingLocale` only returns a prefix when the rest is a marketing
-    // page, so this rewrite never covers an app route.
-    return withEdgeCache(NextResponse.rewrite(url, { request: { headers } }), req);
+    return NextResponse.rewrite(url, { request: { headers } });
   }
   if (!isLandingPath(pathname)) return null;
 
