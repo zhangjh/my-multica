@@ -163,19 +163,20 @@ function routeRequest(req: NextRequest): NextResponse {
     return NextResponse.redirect(url);
   }
 
-  // --- Root path: redirect logged-in users to their last workspace ---
-  // The official cloud host also serves the public marketing site. Visiting
-  // https://multica.ai/ must remain a public-site navigation even when a local
-  // desktop/runtime session has fresh auth cookies; explicit app routes such
-  // as /acme/issues and legacy /issues still route to the workspace app.
-  if (
-    pathname === "/" &&
-    hasSession &&
-    lastSlug &&
-    !isOfficialMarketingHost(req.nextUrl.hostname)
-  ) {
+  // --- Root path: the app's front door, not the marketing home page ---
+  //
+  // The marketing home page renders ~370 KB of HTML (262 inline SVGs) on every
+  // view. Measured against the Workers Free plan that is ~600 ms of CPU per
+  // request, against a 10 ms budget, so it surfaced as "Error 1102" whenever it
+  // was not served from cache. Every other marketing page stays well inside the
+  // budget, so only the root moves: it sends visitors into the app — their last
+  // workspace when the cookies tell us, the login page otherwise — and the other
+  // marketing routes (/about, /download, …) remain reachable at their own URLs.
+  // The official marketing host is exempt: it keeps serving its public home page.
+  if (pathname === "/" && !isOfficialMarketingHost(req.nextUrl.hostname)) {
     const url = req.nextUrl.clone();
-    url.pathname = `/${lastSlug}/issues`;
+    url.pathname = hasSession && lastSlug ? `/${lastSlug}/issues` : "/login";
+    url.search = "";
     return NextResponse.redirect(url);
   }
 

@@ -279,6 +279,13 @@ describe("proxy root and locale handling", () => {
     );
   });
 
+  it("sends logged-out root visits to the login page", () => {
+    const res = middleware(makeRequest("/"));
+
+    expect(res.status).toBe(307);
+    expect(res.headers.get("location")).toBe("https://app.multica.test/login");
+  });
+
   it("forwards locale on login requests", () => {
     const res = middleware(makeRequest("/login", { "multica-locale": "zh-Hans" }));
 
@@ -309,7 +316,6 @@ describe("proxy marketing-site language URLs", () => {
   });
 
   it.each([
-    ["/", { "multica-locale": "en" }],
     ["/download", { "multica-locale": "ko" }],
     ["/about", { "multica-locale": "ja" }],
   ])("serves %s in Simplified Chinese whatever the visitor picked", (path, cookies) => {
