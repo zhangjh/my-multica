@@ -325,6 +325,11 @@ function Invoke-InstallerCase {
     return @{ ExitCode = $exitCode; Output = ($output | Out-String); Probes = $probes }
 }
 
+# This fork's self-host stack publishes no frontend container (the web app runs
+# on Cloudflare Workers), so the installer never prints a Frontend line and the
+# expected value for those cases is $null.
+$expectedFrontend = if (Select-String -Path (Join-Path $RepoRoot "docker-compose.selfhost.yml") -Pattern '^  frontend:' -Quiet) { "3000" } else { $null }
+
 function Assert-PublishedPorts {
     param([hashtable]$Case, [hashtable]$Result)
 
@@ -337,6 +342,7 @@ function Assert-PublishedPorts {
     $probed = ($Result.Probes | Select-Object -First 1)
     $probedPort = if ($probed -match "localhost:(\d+)/health") { $Matches[1] } else { $null }
     $printedBackend = if ($rendered -match "Backend:\s+http://localhost:(\d+)") { $Matches[1] } else { $null }
+    $printedFrontend = if ($rendered -match "Frontend:\s+http://localhost:(\d+)") { $Matches[1] } else { $null }
 
     if ($probedPort -ne $Case.Backend -or $printedBackend -ne $Case.Backend -or $printedFrontend -ne $Case.Frontend) {
         Write-Host $rendered
@@ -391,7 +397,7 @@ try {
 
     # Re-running over this installation's own running stack: the port is busy
     # only because Compose already publishes it for us, which is not a conflict.
-    $ownStack = @{ Label = "own running stack"; Env = @{ MULTICA_TEST_COMPOSE_CONFIG = "1"; MULTICA_TEST_STACK_RUNNING = "1" }; Mutation = @{ PORT = $held }; Backend = $held; Frontend = "3000" }
+    $ownStack = @{ Label = "own running stack"; Env = @{ MULTICA_TEST_COMPOSE_CONFIG = "1"; MULTICA_TEST_STACK_RUNNING = "1" }; Mutation = @{ PORT = $held }; Backend = $held; Frontend = $expectedFrontend }
     Assert-PublishedPorts -Case $ownStack -Result (Invoke-InstallerCase -Case $ownStack)
 } finally {
     $listener.Stop()
@@ -402,7 +408,7 @@ $probe = New-Object System.Net.Sockets.TcpListener ([System.Net.IPAddress]::Loop
 $probe.Start()
 $free = "$($probe.LocalEndpoint.Port)"
 $probe.Stop()
-$freeCase = @{ Label = "free port"; Env = @{ MULTICA_TEST_COMPOSE_CONFIG = "1" }; Mutation = @{ PORT = $free }; Backend = $free; Frontend = "3000" }
+$freeCase = @{ Label = "free port"; Env = @{ MULTICA_TEST_COMPOSE_CONFIG = "1" }; Mutation = @{ PORT = $free }; Backend = $free; Frontend = $expectedFrontend }
 Assert-PublishedPorts -Case $freeCase -Result (Invoke-InstallerCase -Case $freeCase)
 
 # ---------------------------------------------------------------------------
