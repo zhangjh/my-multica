@@ -1,10 +1,10 @@
 import { render, screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-import { createEnDict } from "../../i18n/en";
+import { createZhDict } from "../../i18n/zh";
 import { AllPlatforms } from "./all-platforms";
 
 vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn() }) }));
-vi.mock("../../i18n", () => ({ useLocale: () => ({ t: { download: createEnDict().download } }) }));
+vi.mock("../../i18n", () => ({ useLocale: () => ({ t: { download: createZhDict().download } }) }));
 
 const ASSETS = {
   macArm64Dmg: "https://downloads.test/mac-arm64.dmg",
@@ -27,10 +27,12 @@ describe("AllPlatforms", () => {
   });
 
   it("marks the visitor's platform and disables formats the release lacks", () => {
+    const thisDevice = createZhDict().download.allPlatforms.thisDevice;
+
     render(<AllPlatforms assets={ASSETS} current="macArm64Dmg" />);
 
-    expect(within(row("Apple Silicon")).getByText("This computer")).toBeInTheDocument();
-    expect(within(row("Intel")).queryByText("This computer")).toBeNull();
+    expect(within(row("Apple Silicon")).getByText(thisDevice)).toBeInTheDocument();
+    expect(within(row("Intel")).queryByText(thisDevice)).toBeNull();
     const windows = screen.getAllByText("Windows")[0]!.closest("li")!;
     expect(within(windows).queryByRole("link")).toBeNull();
   });

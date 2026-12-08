@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { landingAlternates } from "@/lib/landing-locale-path";
-import { createEnDict } from "@/features/landing/i18n/en";
+import { createZhDict } from "@/features/landing/i18n/zh";
 import { isLiveRoute, siteRoutes } from "@/features/landing/site/sitemap";
 import { SITE_ORIGIN } from "@/features/landing/structured-data";
 
@@ -20,7 +20,7 @@ const HINTS: Readonly<Record<string, SitemapHints>> = {
 const RELEASE_PAGES = new Set(["/", "/changelog"]);
 
 function latestReleaseDate(): Date | undefined {
-  const dates = createEnDict().changelog.entries.map((entry) => entry.date).sort();
+  const dates = createZhDict().changelog.entries.map((entry) => entry.date).sort();
   const latest = dates.at(-1);
   return latest ? new Date(latest) : undefined;
 }

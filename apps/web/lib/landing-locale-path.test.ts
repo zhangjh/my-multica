@@ -3,12 +3,12 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { isReservedSlug } from "@multica/core/paths";
 import {
-  LANDING_PATH_PREFIXES,
   LANDING_ROUTES,
+  RETIRED_LOCALE_PREFIXES,
   landingAlternates,
   landingPathLocale,
   localizeHref,
-  splitLandingLocale,
+  splitRetiredLocale,
   stripLandingLocale,
 } from "./landing-locale-path";
 
@@ -21,53 +21,45 @@ describe("landing locale paths", () => {
     expect([...LANDING_ROUTES].sort()).toEqual(routes.sort());
   });
 
-  it("reserves every prefix as a workspace slug", () => {
-    for (const prefix of Object.keys(LANDING_PATH_PREFIXES)) expect(isReservedSlug(prefix)).toBe(true);
+  it("keeps every retired prefix reserved as a workspace slug", () => {
+    for (const prefix of RETIRED_LOCALE_PREFIXES) expect(isReservedSlug(prefix)).toBe(true);
   });
 
-  it("splits prefixed marketing URLs", () => {
-    expect(splitLandingLocale("/zh")).toEqual({ locale: "zh-Hans", path: "/" });
-    expect(splitLandingLocale("/ko/download")).toEqual({ locale: "ko", path: "/download" });
-    expect(splitLandingLocale("/ja/usecases/auto-data-analysis")).toEqual({
-      locale: "ja",
+  it("redirects retired language URLs to the page they now live on", () => {
+    expect(splitRetiredLocale("/zh")).toEqual({ path: "/" });
+    expect(splitRetiredLocale("/ko/download")).toEqual({ path: "/download" });
+    expect(splitRetiredLocale("/ja/usecases/auto-data-analysis")).toEqual({
       path: "/usecases/auto-data-analysis",
     });
   });
 
   it("leaves app and unprefixed URLs alone", () => {
-    expect(splitLandingLocale("/download")).toBeNull();
-    expect(splitLandingLocale("/zh/issues")).toBeNull();
-    expect(splitLandingLocale("/zhong/download")).toBeNull();
+    expect(splitRetiredLocale("/download")).toBeNull();
+    expect(splitRetiredLocale("/zh/issues")).toBeNull();
+    expect(splitRetiredLocale("/zhong/download")).toBeNull();
     expect(stripLandingLocale("/acme/issues")).toBe("/acme/issues");
     expect(stripLandingLocale("/zh/about")).toBe("/about");
   });
 
-  it("maps locales onto the languages the site has", () => {
-    expect(landingPathLocale("zh-Hant")).toBe("zh-Hans");
-    expect(landingPathLocale("fr")).toBe("en");
-    expect(landingPathLocale("ja")).toBe("ja");
+  it("renders the site in Simplified Chinese for every locale", () => {
+    for (const locale of ["en", "zh-Hans", "zh-Hant", "ko", "ja", "fr"] as const) {
+      expect(landingPathLocale(locale)).toBe("zh-Hans");
+    }
   });
 
-  it("prefixes marketing links only", () => {
-    expect(localizeHref("zh-Hans", "/")).toBe("/zh");
-    expect(localizeHref("zh-Hans", "/download?started=mac#top")).toBe("/zh/download?started=mac#top");
-    expect(localizeHref("ko", "/usecases/x")).toBe("/ko/usecases/x");
+  it("leaves internal links unprefixed", () => {
+    expect(localizeHref("zh-Hans", "/")).toBe("/");
+    expect(localizeHref("zh-Hans", "/download?started=mac#top")).toBe("/download?started=mac#top");
+    expect(localizeHref("ko", "/usecases/x")).toBe("/usecases/x");
     expect(localizeHref("ja", "/login")).toBe("/login");
     expect(localizeHref("ja", "/docs/ja")).toBe("/docs/ja");
     expect(localizeHref("ja", "https://github.com/multica-ai/multica")).toBe("https://github.com/multica-ai/multica");
-    expect(localizeHref("ja", "/zh/about")).toBe("/zh/about");
-    expect(localizeHref("en", "/about")).toBe("/about");
-    expect(localizeHref("fr", "/about")).toBe("/about");
   });
 
-  it("lists every language's URL with English as the default", () => {
+  it("declares one language, pointing at the page's own URL", () => {
     expect(landingAlternates("/", "https://www.multica.ai")).toEqual({
-      en: "https://www.multica.ai/",
-      "zh-Hans": "https://www.multica.ai/zh",
-      ko: "https://www.multica.ai/ko",
-      ja: "https://www.multica.ai/ja",
-      "x-default": "https://www.multica.ai/",
+      "zh-Hans": "https://www.multica.ai/",
     });
-    expect(landingAlternates("/download")).toMatchObject({ "zh-Hans": "/zh/download", "x-default": "/download" });
+    expect(landingAlternates("/download")).toEqual({ "zh-Hans": "/download" });
   });
 });

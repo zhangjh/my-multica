@@ -1,27 +1,22 @@
 import type { SupportedLocale } from "@multica/core/i18n";
 
 /*
- * Language prefixes for the marketing site. English lives at the root
- * (`/download`); every other language the site is translated into has its own
- * prefix (`/zh/download`), which the proxy rewrites onto the same page with
- * the locale fixed. The prefixes match the docs (`/docs/zh`), and are reserved
- * as workspace slugs.
+ * The marketing site is published in Simplified Chinese only: every page lives
+ * on its unprefixed URL (`/`, `/download`, `/usecases/:slug`).
+ *
+ * It used to be translated into English (at the root), Korean and Japanese
+ * (under `/ko` and `/ja`), with Simplified Chinese under `/zh`. Those prefixes
+ * are now retired: `splitRetiredLocale` recognises them so the middleware can
+ * 301 old bookmarks, inbound links and search results to the unprefixed page
+ * instead of 404ing them. The prefixes stay reserved as workspace slugs, so the
+ * redirect never fires for a workspace that happens to own one.
  */
 
-/** Prefix → the locale its pages render in. */
-export const LANDING_PATH_PREFIXES = { zh: "zh-Hans", ko: "ko", ja: "ja" } as const satisfies Record<
-  string,
-  SupportedLocale
->;
+/** The site's only language. */
+export type LandingPathLocale = "zh-Hans";
 
-type LandingPathPrefix = keyof typeof LANDING_PATH_PREFIXES;
-/** The languages the marketing site has a URL for. */
-export type LandingPathLocale = "en" | (typeof LANDING_PATH_PREFIXES)[LandingPathPrefix];
-
-const PREFIX_FOR: Record<LandingPathLocale, string> = { en: "", "zh-Hans": "zh", ko: "ko", ja: "ja" };
-
-/** `hreflang` value (BCP 47) for each language's URL. */
-export const HREFLANG: Record<LandingPathLocale, string> = { en: "en", "zh-Hans": "zh-Hans", ko: "ko", ja: "ja" };
+/** `hreflang` value (BCP 47) for the site's URL. */
+export const HREFLANG: Record<LandingPathLocale, string> = { "zh-Hans": "zh-Hans" };
 
 /** First path segments served by `app/(landing)`, besides the root. */
 export const LANDING_ROUTES: ReadonlySet<string> = new Set([
@@ -43,12 +38,15 @@ export const LANDING_ROUTES: ReadonlySet<string> = new Set([
   "usecases",
 ]);
 
+/**
+ * Language prefixes the site used to serve before it became Chinese-only.
+ * `/zh` used to be Chinese and `/ko`, `/ja` Korean and Japanese; all three now
+ * redirect to the unprefixed page.
+ */
+export const RETIRED_LOCALE_PREFIXES: ReadonlySet<string> = new Set(["zh", "ko", "ja"]);
+
 function firstSegment(pathname: string): string {
   return pathname.split("/")[1] ?? "";
-}
-
-function isPrefix(segment: string): segment is LandingPathPrefix {
-  return Object.hasOwn(LANDING_PATH_PREFIXES, segment);
 }
 
 /** Whether an unprefixed path is a marketing page. */
@@ -57,55 +55,36 @@ export function isLandingPath(pathname: string): boolean {
 }
 
 /**
- * A language-prefixed marketing URL, split into its locale and the page path
- * it shows (`/zh/download` → zh-Hans, `/download`). Null when the path has no
- * prefix or the rest is not a marketing page.
+ * The page a retired language-prefixed URL pointed at (`/zh/download` →
+ * `/download`). Null when the path has no retired prefix or the rest is not a
+ * marketing page, so a workspace slug that shadows one is left alone.
  */
-export function splitLandingLocale(pathname: string): { locale: LandingPathLocale; path: string } | null {
+export function splitRetiredLocale(pathname: string): { path: string } | null {
   const prefix = firstSegment(pathname);
-  if (!isPrefix(prefix)) return null;
+  if (!RETIRED_LOCALE_PREFIXES.has(prefix)) return null;
   const path = pathname.slice(prefix.length + 1) || "/";
-  return isLandingPath(path) ? { locale: LANDING_PATH_PREFIXES[prefix], path } : null;
+  return isLandingPath(path) ? { path } : null;
 }
 
-/** The marketing-site language a locale reads: Traditional Chinese reads the Chinese pages, untranslated locales English. */
-export function landingPathLocale(locale: SupportedLocale): LandingPathLocale {
-  if (locale === "zh-Hans" || locale === "zh-Hant") return "zh-Hans";
-  if (locale === "ko" || locale === "ja") return locale;
-  return "en";
-}
-
-/** `path` (unprefixed) in `locale`'s URL space. */
-function withPrefix(locale: LandingPathLocale, path: string): string {
-  const prefix = PREFIX_FOR[locale];
-  if (!prefix) return path;
-  return path === "/" ? `/${prefix}` : `/${prefix}${path}`;
+/** The marketing site's language — Simplified Chinese, whatever locale is asked for. */
+export function landingPathLocale(_locale: SupportedLocale): LandingPathLocale {
+  return "zh-Hans";
 }
 
 /**
- * An internal href in `locale`'s URL space. Marketing pages gain the language
- * prefix; anything else — the app, docs, external and already-prefixed links —
- * is returned unchanged.
+ * An internal href in `locale`'s URL space. The site has a single language and
+ * no prefixes, so every internal href is already final.
  */
-export function localizeHref(locale: SupportedLocale, href: string): string {
-  if (!href.startsWith("/") || href.startsWith("//")) return href;
-  const cut = href.search(/[?#]/);
-  const path = cut === -1 ? href : href.slice(0, cut);
-  if (splitLandingLocale(path) || !isLandingPath(path)) return href;
-  return withPrefix(landingPathLocale(locale), path) + (cut === -1 ? "" : href.slice(cut));
+export function localizeHref(_locale: SupportedLocale, href: string): string {
+  return href;
 }
 
-/** The page path behind a marketing URL, with any language prefix removed. */
+/** The page path behind a marketing URL, with a retired language prefix removed. */
 export function stripLandingLocale(pathname: string): string {
-  return splitLandingLocale(pathname)?.path ?? pathname;
+  return splitRetiredLocale(pathname)?.path ?? pathname;
 }
 
-/** Every language's URL for an unprefixed page, keyed by `hreflang`, with English as `x-default`. */
+/** Every language's URL for a page. There is one, so `hreflang` is a single entry. */
 export function landingAlternates(path: string, origin = ""): Record<string, string> {
-  const languages: Record<string, string> = {};
-  for (const locale of Object.keys(PREFIX_FOR) as LandingPathLocale[]) {
-    languages[HREFLANG[locale]] = origin + withPrefix(locale, path);
-  }
-  languages["x-default"] = origin + path;
-  return languages;
+  return { [HREFLANG["zh-Hans"]]: origin + path };
 }

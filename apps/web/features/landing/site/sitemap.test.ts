@@ -3,7 +3,7 @@ import { existsSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { RESERVED_SLUGS } from "@multica/core/paths";
-import { enSiteCopy } from "../i18n/site-en";
+import { zhSiteCopy } from "../i18n/site-zh";
 import {
   PRODUCT_GROUPS,
   SOLUTION_GROUPS,
@@ -14,7 +14,7 @@ import {
   type SiteLink,
 } from "./sitemap";
 
-const nav = enSiteCopy.site.nav;
+const nav = zhSiteCopy.site.nav;
 const preview = () => true;
 
 const landingRoutes = resolve(__dirname, "../../../app/(landing)");
@@ -82,7 +82,7 @@ describe("site map", () => {
   it.each(["/docs", "/docs/zh", "/docs/ja"])("links documentation to the %s docs", (docsHref) => {
     const footerDocs = buildFooterGroups(docsHref, nav)
       .flatMap((group) => group.links)
-      .find((link) => link.label === "Documentation");
+      .find((link) => link.label === nav.documentation);
     expect(footerDocs?.href).toBe(docsHref);
   });
 });

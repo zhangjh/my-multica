@@ -2,66 +2,34 @@
 import { describe, expect, it } from "vitest";
 import { HERO_CARD_IDS } from "../site/demo/hero-demo";
 import { createLandingDict } from "./dictionary";
+import { toLandingDictionaryLocale } from "./types";
 
 describe("createLandingDict", () => {
-  it("reuses the English copy for locales without their own dictionary", () => {
-    expect(createLandingDict("fr")).toEqual(createLandingDict("en"));
-  });
-
-  it("serves translated copy for locales with a dictionary", () => {
-    const en = createLandingDict("en");
-    for (const locale of ["zh-Hans", "ja", "ko"] as const) {
-      expect(createLandingDict(locale).faq.headline).not.toBe(en.faq.headline);
+  it("serves the same Simplified Chinese copy for every locale", () => {
+    const zh = createLandingDict("zh-Hans");
+    for (const locale of ["en", "zh-Hant", "ko", "ja", "fr"] as const) {
+      expect(toLandingDictionaryLocale(locale)).toBe("zh");
+      expect(createLandingDict(locale)).toBe(zh);
     }
   });
 
-  it("translates the home page and site chrome instead of inheriting English", () => {
-    const en = createLandingDict("en");
-    for (const locale of ["zh-Hans", "ja", "ko"] as const) {
-      const t = createLandingDict(locale);
-      expect(t.home.hero.headline).not.toBe(en.home.hero.headline);
-      expect(t.home.hero.lead).not.toBe(en.home.hero.lead);
-      expect(t.site.footer.tagline).not.toBe(en.site.footer.tagline);
-      expect(t.home.features.items.skills.body).not.toBe(en.home.features.items.skills.body);
-      expect(t.home.logoWall.title).not.toBe(en.home.logoWall.title);
-      expect(t.site.nav.resources).not.toBe(en.site.nav.resources);
-      expect(t.site.cta.title).not.toBe(en.site.cta.title);
+  it("builds the dictionary once per isolate", () => {
+    expect(createLandingDict("zh-Hans")).toBe(createLandingDict("zh-Hans"));
+  });
+
+  it("gives every hero card a title", () => {
+    const t = createLandingDict("zh-Hans");
+    for (const key of ["ship", "triage", "checks"] as const) {
+      expect(Object.keys(t.demo.hero[key].cards).sort()).toEqual([...new Set(HERO_CARD_IDS[key])].sort());
     }
   });
 
-  it("gives every locale the same mockup copy as English, with a title for every hero card", () => {
-    const en = createLandingDict("en");
-    for (const locale of ["en", "zh-Hans", "ja", "ko"] as const) {
-      const t = createLandingDict(locale);
-      expect(shape(t.demo)).toEqual(shape(en.demo));
-      for (const key of ["ship", "triage", "checks"] as const) {
-        expect(Object.keys(t.demo.hero[key].cards).sort()).toEqual([...new Set(HERO_CARD_IDS[key])].sort());
-      }
-      if (locale !== "en") {
-        expect(t.demo.hero.ship.focus.title).not.toBe(en.demo.hero.ship.focus.title);
-        expect(t.demo.app.leaveComment).not.toBe(en.demo.app.leaveComment);
-      }
-    }
-  });
-
-  it("translates every page's title and share card", () => {
-    const en = createLandingDict("en");
-    for (const locale of ["zh-Hans", "ja", "ko"] as const) {
-      const meta = createLandingDict(locale).meta;
-      for (const [page, copy] of Object.entries(meta)) {
-        const english = en.meta[page as keyof typeof meta];
-        expect(copy.description).not.toBe(english.description);
-        expect(copy.ogDescription).not.toBe(english.ogDescription);
-      }
-    }
+  it("carries Chinese copy where the page shows text", () => {
+    const t = createLandingDict("zh-Hans");
+    expect(t.meta.home.title).toMatch(/[\u4e00-\u9fff]/);
+    expect(t.home.hero.headline).toMatch(/[\u4e00-\u9fff]/);
+    expect(t.site.nav.resources).toMatch(/[\u4e00-\u9fff]/);
+    expect(t.site.cta.title).toMatch(/[\u4e00-\u9fff]/);
+    expect(t.faq.items.length).toBeGreaterThan(0);
   });
 });
-
-/** Every key path and array length, without the strings. */
-function shape(value: unknown): unknown {
-  if (Array.isArray(value)) return value.map(shape);
-  if (value && typeof value === "object") {
-    return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, shape(item)]));
-  }
-  return typeof value;
-}

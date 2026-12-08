@@ -296,45 +296,42 @@ describe("proxy marketing-site language URLs", () => {
     new NextRequest(`https://www.multica.ai${path}`, { headers: { "accept-language": acceptLanguage } });
 
   it.each([
-    ["/zh", "/", "zh-Hans"],
-    ["/zh/download", "/download", "zh-Hans"],
-    ["/ko/usecases/auto-data-analysis", "/usecases/auto-data-analysis", "ko"],
-    ["/ja/about?ref=x", "/about?ref=x", "ja"],
-  ])("serves %s as %s in its language", (path, page, locale) => {
+    ["/zh", "/"],
+    ["/zh/download", "/download"],
+    ["/ko/usecases/auto-data-analysis", "/usecases/auto-data-analysis"],
+    ["/ja/about?ref=x", "/about?ref=x"],
+  ])("redirects the retired language URL %s to %s", (path, page) => {
     const res = middleware(makeRequest(path, { "multica-locale": "en" }));
 
-    expect(res.headers.get("location")).toBeNull();
-    expect(res.headers.get("x-middleware-rewrite")).toBe(`https://app.multica.test${page}`);
-    expect(localeOf(res)).toBe(locale);
-  });
-
-  it("keeps English URLs English for visitors who have not picked a language", () => {
-    const res = middleware(withAcceptLanguage("/download", "zh-CN,zh;q=0.9"));
-
-    expect(res.headers.get("location")).toBeNull();
+    expect(res.status).toBe(301);
+    expect(res.headers.get("location")).toBe(`https://app.multica.test${page}`);
     expect(res.headers.get("x-middleware-rewrite")).toBeNull();
-    expect(localeOf(res)).toBe("en");
-  });
-
-  it("keeps locales without a translated site on the English URL", () => {
-    const res = middleware(makeRequest("/about", { "multica-locale": "fr" }));
-
-    expect(res.headers.get("location")).toBeNull();
-    expect(localeOf(res)).toBe("fr");
   });
 
   it.each([
-    ["/", { "multica-locale": "zh-Hans" }, "/zh"],
-    ["/download?started=mac", { "multica-locale": "ko" }, "/ko/download?started=mac"],
-    ["/about", { "multica-locale": "zh-Hant" }, "/zh/about"],
-  ])("sends %s to the language the visitor picked", (path, cookies, location) => {
-    expect(redirectLocation(path, cookies, "www.multica.ai")).toBe(`https://www.multica.ai${location}`);
+    ["/", { "multica-locale": "en" }],
+    ["/download", { "multica-locale": "ko" }],
+    ["/about", { "multica-locale": "ja" }],
+  ])("serves %s in Simplified Chinese whatever the visitor picked", (path, cookies) => {
+    const res = middleware(makeRequest(path, cookies));
+
+    expect(res.headers.get("location")).toBeNull();
+    expect(res.headers.get("x-middleware-rewrite")).toBeNull();
+    expect(localeOf(res)).toBe("zh-Hans");
+  });
+
+  it("serves the marketing site in Simplified Chinese to a Chinese browser", () => {
+    const res = middleware(withAcceptLanguage("/download", "zh-CN,zh;q=0.9"));
+
+    expect(res.headers.get("location")).toBeNull();
+    expect(localeOf(res)).toBe("zh-Hans");
   });
 
   it("leaves app routes under a language-like slug to the app", () => {
     const res = middleware(makeRequest("/zh/issues", { "multica-locale": "ja" }));
 
     expect(res.headers.get("x-middleware-rewrite")).toBeNull();
+    expect(res.headers.get("location")).toBeNull();
     expect(localeOf(res)).toBe("ja");
   });
 
@@ -342,6 +339,7 @@ describe("proxy marketing-site language URLs", () => {
     const res = middleware(makeRequest("/ko", { multica_logged_in: "1", last_workspace_slug: "ko" }));
 
     expect(res.headers.get("x-middleware-rewrite")).toBeNull();
+    expect(res.headers.get("location")).toBeNull();
   });
 });
 
@@ -415,8 +413,8 @@ describe("proxy AI visit log", () => {
 
   it("records the redirect status the proxy answers with", () => {
     const info = vi.spyOn(console, "info").mockImplementation(() => {});
-    visit("/about", { "user-agent": "GPTBot/1.1", cookie: "multica-locale=ko" });
-    expect(loggedLines(info)).toEqual([expect.objectContaining({ path: "/about", status: 307 })]);
+    visit("/zh/about", { "user-agent": "GPTBot/1.1" });
+    expect(loggedLines(info)).toEqual([expect.objectContaining({ path: "/zh/about", status: 301 })]);
   });
 
   it("skips browsers, app routes, docs, and other hosts", () => {

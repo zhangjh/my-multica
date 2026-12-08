@@ -19,12 +19,10 @@ describe("sitemap.xml", () => {
     expect(dated).toEqual(["https://www.multica.ai", "https://www.multica.ai/changelog"]);
   });
 
-  it("declares every language version", () => {
+  it("declares each page's own URL as its only language version", () => {
     const download = entries.find((entry) => entry.url.endsWith("/download"));
-    expect(download?.alternates?.languages).toMatchObject({
-      en: "https://www.multica.ai/download",
-      "zh-Hans": "https://www.multica.ai/zh/download",
-      "x-default": "https://www.multica.ai/download",
+    expect(download?.alternates?.languages).toEqual({
+      "zh-Hans": "https://www.multica.ai/download",
     });
   });
 });

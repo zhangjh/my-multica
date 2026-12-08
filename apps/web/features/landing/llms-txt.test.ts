@@ -1,16 +1,16 @@
 // @vitest-environment node
 import { describe, expect, it } from "vitest";
-import { createEnDict } from "./i18n/en";
+import { createZhDict } from "./i18n/zh";
 import { buildLlmsTxt } from "./llms-txt";
 
-const dict = createEnDict();
+const dict = createZhDict();
 
 describe("buildLlmsTxt", () => {
   const text = buildLlmsTxt();
 
   it("follows the llms.txt shape: title, summary, then sections", () => {
     expect(text.startsWith(`# Multica\n\n> ${dict.meta.home.description}\n`)).toBe(true);
-    for (const section of ["Core capabilities", "Get started", "Documentation", "FAQ", "Pages"]) {
+    for (const section of ["核心能力", "上手", "文档", "常见问题", "页面"]) {
       expect(text).toContain(`\n## ${section}\n`);
     }
   });
@@ -18,8 +18,8 @@ describe("buildLlmsTxt", () => {
   it("states the product facts from the site copy", () => {
     for (const item of dict.faq.items) expect(text).toContain(`### ${item.question}`);
     for (const feature of Object.values(dict.home.features.items)) expect(text).toContain(feature.body);
-    expect(text).toMatch(/supports \d+ coding tools/);
-    expect(text).toContain("Using Multica inside your own organization is free");
+    expect(text).toMatch(/支持 \d+ 款/);
+    expect(text).toContain("在你自己的组织内部使用 Multica 是免费的");
   });
 
   it("links the docs Markdown and the agent install guide", () => {

@@ -1,6 +1,6 @@
 import { parseInlineLinks } from "./components/inline-links";
 import { githubUrl } from "./components/shared";
-import { createEnDict } from "./i18n/en";
+import { createZhDict } from "./i18n/zh";
 import type { LandingDict, MetaPage } from "./i18n/types";
 import { isLiveRoute, siteRoutes } from "./site/sitemap";
 import { SITE_ORIGIN } from "./structured-data";
@@ -31,10 +31,10 @@ function markdownText(text: string): string {
 /**
  * `/llms.txt` for the marketing site (llmstxt.org): what Multica is, how to
  * start, and where the Markdown docs live. Every product fact comes from the
- * English dictionary the pages render, so the two cannot drift apart.
+ * dictionary the pages render, so the two cannot drift apart.
  */
 export function buildLlmsTxt(
-  dict: LandingDict = createEnDict(),
+  dict: LandingDict = createZhDict(),
   isLive: (href: string) => boolean = isLiveRoute,
 ): string {
   const { meta, home, faq } = dict;
@@ -54,28 +54,28 @@ export function buildLlmsTxt(
     "",
     home.hero.lead,
     "",
-    "## Core capabilities",
+    "## 核心能力",
     "",
     ...capabilities,
     "",
-    "## Get started",
+    "## 上手",
     "",
-    `- **Multica Cloud**: Hosted by Multica. Sign in at ${SITE_ORIGIN} and follow the [Quickstart](${DOCS_URL}/cloud-quickstart.md).`,
-    `- **Desktop app**: ${meta.download.description} [Download](${SITE_ORIGIN}/download) · [Desktop docs](${DOCS_URL}/desktop-app.md)`,
-    `- **Self-host**: Run Multica on your own infrastructure with Docker Compose or Kubernetes. [Self-host quickstart](${DOCS_URL}/self-host-quickstart.md)`,
-    `- **For AI agents installing Multica**: [Self-hosting setup for AI agents](${DOCS_URL}/self-hosting-ai.md) lists the exact commands to run.`,
+    `- **Multica 云版本**：由 Multica 托管。在 ${SITE_ORIGIN} 登录，按[快速开始](${DOCS_URL}/cloud-quickstart.md)操作。`,
+    `- **桌面应用**：${meta.download.description} [下载](${SITE_ORIGIN}/download) · [桌面端文档](${DOCS_URL}/desktop-app.md)`,
+    `- **自托管**：用 Docker Compose 或 Kubernetes 在自己的基础设施上运行 Multica。[自托管快速开始](${DOCS_URL}/self-host-quickstart.md)`,
+    `- **给安装 Multica 的 AI 智能体**：[面向 AI 智能体的自托管安装指引](${DOCS_URL}/self-hosting-ai.md)列出了需要执行的具体命令。`,
     "",
-    "## Documentation",
+    "## 文档",
     "",
-    `- [Docs index](${DOCS_URL}/llms.txt): Every documentation page, as Markdown.`,
-    `- [Full documentation](${DOCS_URL}/llms-full.txt): All English docs in one Markdown file.`,
-    `- [Supported AI coding tools](${DOCS_URL}/providers.md): The coding tools Multica runs and what each supports.`,
-    `- [Source code](${githubUrl}): The public repository.`,
+    `- [文档索引](${DOCS_URL}/llms.txt)：每个文档页面，Markdown 格式。`,
+    `- [完整文档](${DOCS_URL}/llms-full.txt)：所有文档汇总在一个 Markdown 文件里。`,
+    `- [支持的 AI 编码工具](${DOCS_URL}/providers.md)：Multica 能运行的编码工具，以及各自支持的能力。`,
+    `- [源代码](${githubUrl})：公开仓库。`,
     "",
-    "## FAQ",
+    "## 常见问题",
     "",
     ...questions,
-    "## Pages",
+    "## 页面",
     "",
     ...pages,
     "",

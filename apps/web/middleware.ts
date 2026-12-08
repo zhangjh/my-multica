@@ -2,15 +2,12 @@ import { NextResponse, type NextFetchEvent, type NextRequest } from "next/server
 import { buildAiVisitRecord, reportAiVisit, type AiVisitFormat } from "@multica/core/ai-traffic";
 import { LOCALE_COOKIE, type SupportedLocale } from "@multica/core/i18n";
 import {
-  isSupportedLocale,
   MULTICA_LOCALE_HEADER,
   resolveLocaleFromSignals,
 } from "./lib/locale-routing";
 import {
   isLandingPath,
-  landingPathLocale,
-  localizeHref,
-  splitLandingLocale,
+  splitRetiredLocale,
   stripLandingLocale,
 } from "./lib/landing-locale-path";
 import { runtimeRewriteDestination } from "./config/runtime-urls";
@@ -56,40 +53,32 @@ function nextWithLocale(req: NextRequest, locale = resolveLocale(req)): NextResp
 // (@opennextjs/cloudflare) can run it: the adapter only supports edge
 // middleware and errors on node runtime proxies (opennextjs/opennextjs-
 // cloudflare#1082). Routing behavior matches the official implementation.
-// The marketing site has one URL per language: English at the root, the
-// others under /zh, /ko and /ja (lib/landing-locale-path). Returns null for
-// paths that are not marketing pages.
+//
+// The marketing site is published in Simplified Chinese on unprefixed URLs
+// (`/`, `/download`). It used to have one URL per language — English at the
+// root, Chinese under /zh, Korean under /ko, Japanese under /ja — so those
+// prefixes now only ever mark a retired URL. Returns null for paths that are
+// not marketing pages.
 function routeLandingLocale(
   req: NextRequest,
   hasSession: boolean,
   lastSlug: string | undefined,
 ): NextResponse | null {
   const { pathname } = req.nextUrl;
-  const prefixed = splitLandingLocale(pathname);
-  if (prefixed) {
+  const retired = splitRetiredLocale(pathname);
+  if (retired) {
     // A workspace that took a language prefix as its slug before the prefix
     // was reserved keeps its bare root for its members.
-    if (prefixed.path === "/" && hasSession && lastSlug === pathname.slice(1)) return null;
+    if (retired.path === "/" && hasSession && lastSlug === pathname.slice(1)) return null;
     const url = req.nextUrl.clone();
-    url.pathname = prefixed.path;
-    const headers = new Headers(req.headers);
-    headers.set(MULTICA_LOCALE_HEADER, prefixed.locale);
-    return NextResponse.rewrite(url, { request: { headers } });
+    url.pathname = retired.path;
+    return NextResponse.redirect(url, 301);
   }
   if (!isLandingPath(pathname)) return null;
 
-  // A remembered language choice goes to that language's URL. Without one the
-  // root URL stays English — the same page crawlers index — and the page
-  // offers the browser's language rather than switching to it.
-  const cookie = req.cookies.get(LOCALE_COOKIE)?.value ?? null;
-  const chosen = isSupportedLocale(cookie) ? landingPathLocale(cookie) : "en";
-  if (chosen !== "en") {
-    const url = req.nextUrl.clone();
-    url.pathname = localizeHref(chosen, pathname);
-    return NextResponse.redirect(url);
-  }
-  const resolved = resolveLocale(req);
-  return nextWithLocale(req, landingPathLocale(resolved) === "en" ? resolved : "en");
+  // Every marketing page is Chinese, whatever language the visitor's cookie or
+  // browser asks for; the header is what the RSC layouts read.
+  return nextWithLocale(req, "zh-Hans");
 }
 
 /** Root files AI crawlers read; they pass through untouched and are only observed. */

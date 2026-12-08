@@ -584,5 +584,7 @@ describe("text contrast", () => {
       violations,
       `Transparency standing in for a text tone:\n${violations.join("\n")}`,
     ).toEqual([]);
-  });
+    // Scans every source file in the repo; on a loaded machine that is well
+    // past vitest's 5s default.
+  }, 30_000);
 });

@@ -7,7 +7,7 @@ import {
   resolveDocsUrl,
   resolveRemoteApiUrl,
 } from "./config/runtime-urls";
-import { LANDING_PATH_PREFIXES, LANDING_ROUTES } from "./lib/landing-locale-path";
+import { LANDING_ROUTES } from "./lib/landing-locale-path";
 import { createMDX } from "fumadocs-mdx/next";
 
 // Load root .env so local next.config.ts rewrites see REMOTE_API_URL / DOCS_URL.
@@ -40,9 +40,10 @@ const allowedDevOrigins = process.env.CORS_ALLOWED_ORIGINS
   : undefined;
 
 // Marketing pages are anonymous and identical for every visitor of the same
-// URL — the language lives in the path (`/`, `/zh`, `/ko`, `/ja`) and anything
-// personalized happens in the client after hydration. Marking them cacheable
-// lets Cloudflare serve them from the edge without invoking the Worker at all.
+// URL — the site is published in Simplified Chinese only, so the language is
+// not even part of the URL (`/`, `/download`). Anything personalized happens in
+// the client after hydration. Marking them cacheable lets Cloudflare serve them
+// from the edge without invoking the Worker at all.
 //
 // Without this every view re-renders ~370 KB of HTML inside the Worker, which
 // costs ~600 ms of CPU against the Workers Free plan's 10 ms per-request
@@ -52,15 +53,23 @@ const allowedDevOrigins = process.env.CORS_ALLOWED_ORIGINS
 // visitors.
 const MARKETING_CACHE_CONTROL = "public, s-maxage=3600, stale-while-revalidate=86400";
 
+// Cloudflare refuses to cache any response whose `Vary` lists a value other
+// than `Accept-Encoding` — it bypasses the cache entirely, so the Cache Rule
+// never gets to apply and the Worker keeps rendering every view. Next marks
+// every App Router page with its RSC variants (`rsc`,
+// `next-router-state-tree`, …), which is exactly that case. Collapsing `Vary`
+// to the encoding is safe here because RSC requests are told apart by their own
+// `?_rsc=` URL and by the `RSC` header, which the edge cache rule excludes.
+const MARKETING_HEADERS = [
+  { key: "Cache-Control", value: MARKETING_CACHE_CONTROL },
+  { key: "Vary", value: "Accept-Encoding" },
+];
+
 function marketingCacheSources(): string[] {
-  const sources = new Set<string>();
-  for (const prefix of ["", ...Object.keys(LANDING_PATH_PREFIXES)]) {
-    const base = prefix ? `/${prefix}` : "";
-    sources.add(base || "/");
-    for (const route of LANDING_ROUTES) {
-      sources.add(`${base}/${route}`);
-      sources.add(`${base}/${route}/:path*`);
-    }
+  const sources = new Set<string>(["/"]);
+  for (const route of LANDING_ROUTES) {
+    sources.add(`/${route}`);
+    sources.add(`/${route}/:path*`);
   }
   return [...sources];
 }
@@ -99,7 +108,7 @@ const nextConfig: NextConfig = {
   async headers() {
     return marketingCacheSources().map((source) => ({
       source,
-      headers: [{ key: "Cache-Control", value: MARKETING_CACHE_CONTROL }],
+      headers: MARKETING_HEADERS,
     }));
   },
   async rewrites() {
