@@ -77,6 +77,7 @@ jobs:
           labels: ${{ steps.meta.outputs.labels }}
           build-args: |
             NEXT_PUBLIC_APP_VERSION=trunk-${{ github.run_number }}
+            BUILD_HEAP_MB=4096
           cache-from: type=gha,scope=web-trunk
           cache-to: type=gha,mode=max,scope=web-trunk
           provenance: false

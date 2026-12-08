@@ -57,8 +57,11 @@ ENV STANDALONE=true
 # Build the web app (standalone output for minimal runtime)
 # Bound the build-time heap: a full monorepo Next build otherwise spikes
 # far above what a small self-host box (4GB-ish with several other
-# containers) can absorb without the host OOM-killing services.
-ENV NODE_OPTIONS=--max-old-space-size=1024
+# containers) can absorb without the host OOM-killing services. CI runners have
+# far more headroom and pass a larger ceiling, because the default blows the
+# heap limit partway through the build ("Reached heap limit Allocation failed").
+ARG BUILD_HEAP_MB=1024
+ENV NODE_OPTIONS=--max-old-space-size=${BUILD_HEAP_MB}
 RUN pnpm --filter @multica/web build
 
 # --- Runtime ---
