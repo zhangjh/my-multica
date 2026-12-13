@@ -255,7 +255,7 @@ describe("TelegramTab", () => {
   it("shows a loading state without claiming Telegram is disabled", () => {
     telegramQueryLoadingRef.current = true;
     renderUI(<TelegramTab />);
-    expect(screen.getByText("Loading…")).toBeTruthy();
+    expect(screen.getByText("Loading...")).toBeTruthy();
     expect(screen.queryByText(/Telegram integration not enabled/i)).toBeNull();
   });
 
