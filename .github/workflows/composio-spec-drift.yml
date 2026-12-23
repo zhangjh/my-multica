@@ -6,11 +6,10 @@ name: Composio spec drift
 # them. This regenerates the snapshot from the live spec and fails, with the
 # diff and the test results in the job summary, when it no longer matches.
 # Deliberately not part of ci.yml: an outage at Composio must not block merges.
+# Triggered manually on demand rather than on a schedule.
 
 on:
   workflow_dispatch:
-  schedule:
-    - cron: "41 3 * * *"
 
 permissions:
   contents: read
@@ -37,7 +36,7 @@ jobs:
           node-version: 22
 
       # An unreachable or erroring Composio is not drift: warn and skip, and let
-      # the next scheduled run try again. A 404/410 fails, since a spec that is
+      # the next manual run try again. A 404/410 fails, since a spec that is
       # gone from its URL would otherwise leave this check skipping forever.
       - name: Fetch Composio's live spec
         id: fetch
@@ -58,7 +57,7 @@ jobs:
             exit 0
           fi
           echo "::warning::could not fetch Composio's spec from $url (HTTP $code); drift was not checked"
-          echo "Could not fetch Composio's spec from $url (HTTP $code). Drift was not checked; the next scheduled run tries again." >> "$GITHUB_STEP_SUMMARY"
+          echo "Could not fetch Composio's spec from $url (HTTP $code). Drift was not checked; the next manual run tries again." >> "$GITHUB_STEP_SUMMARY"
           echo "ok=false" >> "$GITHUB_OUTPUT"
 
       # `update` throws, before writing anything, when an endpoint or schema the

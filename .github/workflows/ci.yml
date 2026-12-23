@@ -5,8 +5,6 @@ on:
     branches: [trunk]
   pull_request:
     branches: [trunk]
-  schedule:
-    - cron: "23 3 * * *"
   workflow_dispatch:
 
 # Only a PR's runs supersede each other. A push filters paths against the
@@ -19,8 +17,8 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  # PRs and main pushes use the same paths. Scheduled/manual runs validate all
-  # scopes, including platform stress tests, without charging every merge for them.
+  # PRs and main pushes use the same paths. Manual runs validate all scopes,
+  # including platform stress tests, without charging every merge for them.
   changes:
     runs-on: ubuntu-latest
     permissions:
